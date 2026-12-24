@@ -8,7 +8,10 @@ import TarjetaServicio from '../components/TarjetaServicio.astro';
 import Pasos from '../components/Pasos.astro';
 import Preguntas from '../components/Preguntas.astro';
 import Cierre from '../components/Cierre.astro';
-import astro from '../assets/img/astro.webp';
+import Revistero from '../components/Revistero.astro';
+import Mundo from '../components/Mundo.astro';
+import Flotantes from '../components/Flotantes.astro';
+import { videoDe } from '../data/videos';
 import robot from '../assets/img/robot.webp';
 import desarrollo from '../assets/img/ai-10.webp';
 import produccion from '../assets/img/ai-04.webp';
@@ -28,10 +31,10 @@ import { SERVICIOS, enlace, type Pregunta } from '../data/servicios';
 import type { NombreIcono } from '../data/iconos';
 
 const frases = [
-  { v: 'Desarrollamos.', t: 'Páginas, tiendas y sistemas a la medida.', img: desarrollo },
-  { v: 'Producimos.', t: 'Contenido que se graba, se produce y se publica.', img: produccion },
-  { v: 'Automatizamos.', t: 'Procesos que responden, gestionan y hacen seguimiento solos.', img: automatiza },
-  { v: 'Enseñamos.', t: 'Formación presencial y virtual, aplicada a tu negocio.', img: ensena },
+  { k: 'desarrollamos', v: 'Desarrollamos.', t: 'Páginas, tiendas y sistemas a la medida.', img: desarrollo },
+  { k: 'producimos', v: 'Producimos.', t: 'Contenido que se graba, se produce y se publica.', img: produccion },
+  { k: 'automatizamos', v: 'Automatizamos.', t: 'Procesos que responden, gestionan y hacen seguimiento solos.', img: automatiza },
+  { k: 'ensenamos', v: 'Enseñamos.', t: 'Formación presencial y virtual, aplicada a tu negocio.', img: ensena },
 ];
 const modulos: { i: NombreIcono; n: string; t: string; img: ImageMetadata }[] = [
   { i: 'carrito', n: 'Punto de venta', t: 'Venta guiada por teclado, tres listas de precios y pagos mixtos.', img: pos },
@@ -51,24 +54,19 @@ const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type'
 ---
 <Base titulo="PubliFuturo · Desarrollo web, publicidad e IA en Ibagué" descripcion="Desarrollo web, sistemas administrativos, verificación de pagos, contenido, publicidad e inteligencia artificial para negocios de Ibagué y toda Colombia." datos={datos}>
   <script is:inline>(function () { var h = location.hash; if (h.indexOf('#/') !== 0) return; var r = h.slice(2).split('?')[0].replace(/\/+$/, ''); var ok = /^(sistema|contacto|servicios(\/(desarrollo-web|verificacion-pagos|editor-video|redes-sociales|campanas|inteligencia-artificial|campanas-masivas|cursos))?)$/; location.replace(ok.test(r) ? '/' + r + '/' : '/'); })();</script>
-  <section class="hero" data-luz>
+  <section class="hero hero--o" data-luz>
     <span class="hero__luz" aria-hidden="true"></span>
-    <div class="wrap hero__g">
+    <Revistero />
+    <div class="wrap hero__g hero__g--o">
       <div class="hero__t">
         <h1 aria-label="Hacemos crecer tu negocio digital."><span class="pal"><i>Hacemos</i></span> <span class="pal"><i>crecer</i></span><br /><span class="pal"><i>tu</i></span> <span class="pal"><i>negocio</i></span> <span class="pal pal--az"><i>digital.</i></span></h1>
         <p class="hero__p entra" style="--d:.55s">Tecnología, contenido, publicidad e inteligencia artificial en un solo aliado: desarrollamos, producimos, automatizamos y enseñamos.</p>
         <div class="fila entra" style="--d:.7s"><a class="btn" href={wa(MENSAJE.general)} target="_blank" rel="noopener"><WaIcono />Cotizar por WhatsApp</a><a class="btn btn--v" href="#servicios">Ver servicios<ArrowRight size={18} aria-hidden="true" /></a></div>
       </div>
-      <div class="hero__v" aria-hidden="true" data-sube="-12">
-        <svg class="orbita" viewBox="0 0 600 600" fill="none"><circle cx="300" cy="300" r="210" /><circle cx="300" cy="300" r="282" stroke-dasharray="2 10" /><g class="gira"><circle cx="300" cy="90" r="6" class="punto" /></g><g class="gira gira--r"><circle cx="582" cy="300" r="5" class="punto" /></g></svg>
-        <Image src={astro} alt="" widths={[360, 560, 800]} sizes="(max-width: 999px) 300px, 520px" loading="eager" fetchpriority="high" class="flota" />
-        <span class="placa placa--1"><Icono n="web" t={26} /></span><span class="placa placa--2"><Icono n="ia" t={26} /></span><span class="placa placa--3"><Icono n="campanas" t={26} /></span>
-      </div>
-      <ul class="chips" aria-label="Accesos a servicios">{SERVICIOS.map((s, i) => <li class="entra" style={`--d:${(0.85 + i * 0.05).toFixed(2)}s`}><a href={enlace(s)}><Icono n={s.icono} t={17} />{s.corto}</a></li>)}</ul>
     </div>
   </section>
 
-  <section class="sec hielo" id="servicios">
+  <section class="sec hielo con-flo" id="servicios"><Flotantes piezas={[{ t: 'esfera', x: 88, y: 6, m: 150, s: -60 }, { t: 'aro', x: 72, y: 13, m: 74, s: -130 }, { t: 'esfera', x: -3, y: 62, m: 110, s: -90 }, { t: 'placa', x: 94, y: 74, m: 84, s: -150, i: 'crece' }]} />
     <div class="wrap">
       <div class="cab" data-reveal><h2>Todo lo que hacemos,<br />en una sola mirada.</h2><p>Los valores son «desde» y se ajustan al alcance de cada negocio.</p></div>
       <div class="servs">{SERVICIOS.map((s, i) => <div data-reveal style={`--i:${i % 5}`}><TarjetaServicio s={s} /></div>)}</div>
@@ -77,10 +75,12 @@ const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type'
 
   <section class="escena frases" data-escena style="--n:4" aria-label="Lo que hacemos">
     <div class="escena__fija"><div class="wrap frases__g">
-      {frases.map((f, i) => <div class:list={['frase', { 'is-on': i === 0 }]} data-paso><div class="frase__t"><h2><span>{f.v}</span></h2><p>{f.t}</p></div><div class="frase__i"><Image src={f.img} alt="" widths={[420, 800]} sizes="(max-width: 760px) 92vw, 620px" /></div></div>)}
+      {frases.map((f, i) => <div class:list={['frase', { 'is-on': i === 0 }]} data-paso><div class="frase__t"><h2><span>{f.v}</span></h2><p>{f.t}</p></div><div class="frase__i">{videoDe(f.k) ? <video class="frase__m" src={videoDe(f.k)} poster={`/video/inicio/${f.k}.webp`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video></video> : <Image src={f.img} alt="" widths={[420, 800]} sizes="(max-width: 760px) 92vw, 620px" />}</div></div>)}
       <span class="avance" aria-hidden="true"><i></i></span>
     </div></div>
   </section>
+
+  <Mundo />
 
   <section class="escena sistema" id="sistema" data-escena style="--n:5">
     <div class="escena__fija"><div class="wrap sistema__g">

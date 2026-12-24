@@ -1,0 +1,7 @@
+---
+// Piezas de vidrio que flotan con profundidad al bajar. Decorativas: ocultas a lectores y quietas con movimiento reducido.
+import Icono from './Icono.astro';
+import type { NombreIcono } from '../data/iconos';
+interface Props { piezas: { t: 'esfera' | 'aro' | 'placa'; x: number; y: number; m: number; s: number; i?: NombreIcono }[] }
+---
+<div class="flo" aria-hidden="true">{Astro.props.piezas.map((p, k) => <span class="flo__p" data-sube={p.s} style={`left:${p.x}%;top:${p.y}%;--m:${p.m}px;--k:${-k * 1.3}s`}><span class={`vid vid--${p.t}`}>{p.i && <Icono n={p.i} t={Math.round(p.m * 0.42)} />}</span></span>)}</div>

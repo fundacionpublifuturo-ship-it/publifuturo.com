@@ -1,0 +1,28 @@
+---
+// Revistas en órbita: una edición por servicio, con el astronauta y el robot viajando entre ellas.
+// La posición inicial sale de CSS (funciona sin JS y con movimiento reducido); scripts/orbita.ts la pone a girar.
+import { Image } from 'astro:assets';
+import logo from '../assets/img/logo-white.webp';
+import logoAzul from '../assets/img/logo-color.webp';
+import astro from '../assets/img/astro.webp';
+import robot from '../assets/img/robot.webp';
+import sistema from '../assets/img/sys-m-pos.webp';
+import masivas from '../assets/img/ai-13.webp';
+import web from '../assets/img/ai-10.webp';
+import auto from '../assets/img/ai-12.webp';
+import { SERVICIOS, enlace } from '../data/servicios';
+const IMG: Record<string, ImageMetadata> = { 'desarrollo-web': web, 'sistema-contable': sistema, automatizacion: auto, 'campanas-masivas': masivas };
+const VAR = ['noche', 'hielo', 'azul', 'noche', 'cielo', 'noche', 'azul', 'hielo', 'noche', 'cielo'];
+const piezas = SERVICIOS.map((s, i) => ({ s, v: VAR[i % VAR.length], n: String(i + 1).padStart(2, '0'), img: IMG[s.slug] ?? s.pagina?.imagen ?? web }));
+const total = piezas.length + 2, medio = Math.ceil(piezas.length / 2);
+const vuelta = [{ viajero: astro, k: 'astro' }, ...piezas.slice(0, medio), { viajero: robot, k: 'robot' }, ...piezas.slice(medio)] as any[];
+---
+<div class="orb" data-orbita>
+  {vuelta.map((p, i) => { const a = (i / total) * Math.PI * 2 - Math.PI / 2, st = `--a:${(((a + 0.2 * Math.sin(2 * a)) * 180) / Math.PI).toFixed(2)}deg;--g:${((i * 37) % 19) - 9}deg`; return p.viajero
+    ? <div class={`orb__p orb__v orb__v--${p.k}`} style={st} aria-hidden="true"><Image src={p.viajero} alt="" widths={[200, 360]} sizes="(max-width: 999px) 110px, 200px" loading="eager" draggable="false" /></div>
+    : <a class={`orb__p rv rv--${p.v}`} style={st} href={enlace(p.s)} draggable="false" aria-label={p.s.nombre}><span class="rv__in">
+        <Image src={p.img} alt="" widths={[200, 340]} sizes="(max-width: 999px) 96px, 170px" loading="eager" class="rv__f" draggable="false" />
+        <span class="rv__c"><Image src={p.v === 'hielo' ? logoAzul : logo} alt="" width={110} height={20} loading="eager" draggable="false" /><i>{p.n}</i></span>
+        <b class:list={{ 'es-l': p.s.corto.split(' ').some((w: string) => w.length > 10) }}>{p.s.corto}</b><small>{p.s.necesidad}</small></span></a>; })}
+</div>
+<script>import '../scripts/orbita';</script>

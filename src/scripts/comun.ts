@@ -53,3 +53,9 @@ if (import.meta.env.PUBLIC_FORMULARIO === '1') {
   const u = Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => /^utm_(source|medium|campaign|content|term)$/.test(k)).map(([k, v]) => [k, v.slice(0, 120)]));
   if (Object.keys(u).length) try { sessionStorage.setItem('pf_campana', JSON.stringify(u)); } catch { /* sin almacenamiento */ }
 }
+
+// Videos de fondo, siempre mudos: se descargan al acercarse. Con movimiento reducido queda la imagen de portada.
+if (mov) {
+  const vv = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target as HTMLVideoElement; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { rootMargin: '20% 0px' });
+  $$('[data-video]').forEach((v) => vv.observe(v));
+}
