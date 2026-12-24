@@ -14,7 +14,7 @@ const mapa = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICompo
 <Base titulo="Contacto · PubliFuturo en Ibagué, Tolima" descripcion="Escríbenos por WhatsApp al 312 842 2225 y un asesor te responde el mismo día hábil. Estamos en la Cra. 6 #18-49, Ibagué, Tolima." datos={[migas(['Contacto', '/contacto/'])]}>
   <Portada ruta={[['Contacto']]} titulo="Hablemos de tu negocio." texto="Escríbenos por WhatsApp y un asesor te responde el mismo día hábil." />
   <section class="sec hielo"><div class="wrap cont">
-    <form class="card form" data-contacto data-wa={SITIO.whatsapp} {...guarda} novalidate>
+    <form class="card form" data-contacto data-wa={SITIO.whatsapp} {...(guarda ?? {})} novalidate>
       <h2>Cuéntanos qué necesitas</h2>
       <p class="form__n">{guarda ? 'Un asesor te responde el mismo día hábil.' : 'Armamos el mensaje y lo abrimos en tu WhatsApp. Esta página no guarda lo que escribes.'}</p>
       <div class="campo"><label for="c-nombre">Tu nombre</label><input id="c-nombre" name="nombre" autocomplete="name" maxlength="80" required aria-describedby="e-nombre" /><p class="campo__e" id="e-nombre" hidden>Escribe tu nombre.</p></div>
