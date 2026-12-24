@@ -2,7 +2,8 @@
 import Portal from '../../layouts/Portal.astro';
 ---
 <Portal titulo="Empresa">
-  <header class="cabz"><div><h1>Empresa</h1><p class="sub">Estos datos salen en las cotizaciones.</p></div></header>
-  <div class="dos"><form class="caja" data-f novalidate></form><section class="caja"><h2>Precios «desde»</h2><p class="sub">Se usan al armar cotizaciones. No cambian la página web.</p><div data-cat></div></section></div>
+  <header class="cabz"><div><h1>Empresa</h1><p class="sub">Estos datos salen en las cotizaciones y los certificados.</p></div></header>
+  <div class="dos"><form class="caja" data-f novalidate></form><section class="caja"><h2>Precios «desde»</h2><p class="sub">Se usan al armar cotizaciones. Los de la página web se cambian en Contenido web.</p><div data-cat></div></section></div>
+  <section class="caja" style="margin-top:18px"><h2>Firma de los certificados</h2><p class="sub">Imagen PNG con fondo transparente. Solo la ven Dirección y Docente; nunca sale en la web.</p><div data-firma style="margin-top:16px"></div></section>
   <script>import '../../scripts/portal/empresa';</script>
 </Portal>

@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import Portal from '../../layouts/Portal.astro';
+import logo from '../../assets/img/logo-apilado.webp';
+import astro from '../../assets/img/astro.webp';
+import sello from '../../assets/img/sello.webp';
+---
+<Portal titulo="Certificado">
+  <div data-doc></div>
+  <template data-logo><Image src={logo} alt="PubliFuturo" width={380} height={220} loading="eager" /></template>
+  <template data-astro><Image src={astro} alt="" width={560} loading="eager" /></template>
+  <template data-sello><Image src={sello} alt="" width={176} height={176} loading="eager" /></template>
+  <script>import '../../scripts/portal/certificado';</script>
+</Portal>

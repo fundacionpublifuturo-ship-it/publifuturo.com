@@ -1,0 +1,11 @@
+import { $, cop, dato, entrar, filtros, h, intentar, ORIGENES, periodos, pintar, rpc, sb, vacio } from './base';
+await entrar('direccion', 'comercial'); const P = periodos(); let k = 'tri', S: any[] = [];
+const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)} %` : '—');
+async function cargar() {
+  const [, , d, a] = P.find((x) => x[0] === k)!; let r: any; [S, r] = await Promise.all([dato(sb.from('catalogo').select('*')), rpc('medicion', { p_desde: d, p_hasta: a })]);
+  pintar($('[data-kpis]'), [['Prospectos', r.total, ''], ['Cotizados', r.cotizados, `${pct(r.cotizados, r.total)} de los prospectos`], ['Ganados', r.ganados, `${pct(r.ganados, r.total)} de los prospectos`], ['Vendido', cop(r.valor), 'Pago único más primera mensualidad']].map(([n, v, x]) => h`<div class="kpi"><span>${n}</span><b>${v}</b><small>${x}</small></div>`));
+  const nom = (t: string, n: string | null) => (!n ? 'Sin definir' : t === 'servicio' ? S.find((x) => x.slug === n)?.nombre || n : t === 'origen' ? ORIGENES[n] : n);
+  const t = (tipo: string, tit: string, v: string) => { const l = r.filas.filter((x: any) => x.k === tipo); return h`<section class="caja"><h2>${tit}</h2>${l.length ? h`<div class="des"><table class="mini"><thead><tr><th>${tit.replace('Por ', '').replace(/^./, (c) => c.toUpperCase())}</th><th class="num">Prospectos</th><th class="num">Cotizados</th><th class="num">Ganados</th><th class="num">Vendido</th></tr></thead><tbody>${l.map((x: any) => h`<tr><th scope="row">${nom(tipo, x.n)}</th><td class="num">${x.total}</td><td class="num">${x.cotizados}</td><td class="num">${x.ganados}</td><td class="num"><b>${cop(x.valor)}</b></td></tr>`)}</tbody></table></div>` : vacio('Sin datos en este periodo.', v)}</section>`; };
+  pintar($('[data-tablas]'), [t('servicio', 'Por servicio', ''), t('origen', 'Por canal', ''), t('campana', 'Por campaña', 'Aparecen cuando alguien llega desde un anuncio con etiquetas UTM y envía el formulario.'), h`<section class="caja"><h2>Por qué se pierden</h2>${r.perdidas.length ? h`<ul class="hist">${r.perdidas.map((x: string) => h`<li>${x}</li>`)}</ul>` : vacio('Todavía no hay prospectos perdidos.')}</section>`]);
+}
+filtros($('[data-filtros]'), P.map(([a, b]) => [a, b]), () => k, (x) => { k = x; return intentar(cargar); }); await intentar(cargar);

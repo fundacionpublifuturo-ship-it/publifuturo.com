@@ -3,7 +3,7 @@
 import '@fontsource-variable/outfit/wght.css';
 import '@fontsource-variable/inter/wght.css';
 import '../styles/portal.css';
-import { LayoutDashboard, Inbox, Users, FileText, FolderKanban, Wallet, UserCog, Building2, LogOut, Menu, X, Plus, Search, Phone, MessageCircle, Pencil, Trash2, Check, Printer, ArrowLeft, Link, CalendarDays, Ban, Send } from '@lucide/astro';
+import { LayoutDashboard, Inbox, Users, FileText, FolderKanban, Wallet, UserCog, Building2, LogOut, Menu, X, Plus, Search, Phone, MessageCircle, Pencil, Trash2, Check, Printer, ArrowLeft, Link, CalendarDays, Ban, Send, ChartNoAxesCombined, GraduationCap, Newspaper, Target, History } from '@lucide/astro';
 import blanco from '../assets/img/logo-white.webp';
 import { Image } from 'astro:assets';
 interface Props { titulo: string; publico?: boolean }
@@ -11,9 +11,10 @@ const { titulo, publico = false } = Astro.props;
 const nav = [
   ['/admin/inicio/', 'Inicio', LayoutDashboard, ''], ['/admin/prospectos/', 'Prospectos', Inbox, 'direccion comercial'], ['/admin/clientes/', 'Clientes', Users, 'direccion comercial cartera'],
   ['/admin/cotizaciones/', 'Cotizaciones', FileText, 'direccion comercial cartera'], ['/admin/proyectos/', 'Proyectos', FolderKanban, 'direccion comercial produccion'], ['/admin/cobros/', 'Cobros', Wallet, 'direccion cartera'],
-  ['/admin/usuarios/', 'Usuarios', UserCog, 'direccion'], ['/admin/empresa/', 'Empresa', Building2, 'direccion'],
+  ['/admin/resultados/', 'Resultados', ChartNoAxesCombined, 'direccion cartera'], ['/admin/academia/', 'Academia', GraduationCap, 'direccion comercial docente'], ['/admin/contenido/', 'Contenido web', Newspaper, 'direccion contenido'],
+  ['/admin/medicion/', 'Medición', Target, 'direccion comercial'], ['/admin/usuarios/', 'Usuarios', UserCog, 'direccion'], ['/admin/empresa/', 'Empresa', Building2, 'direccion'], ['/admin/auditoria/', 'Auditoría', History, 'direccion'],
 ] as const;
-const padre: Record<string, string> = { '/admin/cliente/': '/admin/clientes/', '/admin/cotizacion/': '/admin/cotizaciones/', '/admin/proyecto/': '/admin/proyectos/' };
+const padre: Record<string, string> = { '/admin/cliente/': '/admin/clientes/', '/admin/cotizacion/': '/admin/cotizaciones/', '/admin/proyecto/': '/admin/proyectos/', '/admin/grupo/': '/admin/academia/', '/admin/certificado/': '/admin/academia/' };
 const aqui = Astro.url.pathname.replace(/\/?$/, '/');
 const iconos = { cerrar: X, mas: Plus, buscar: Search, llamar: Phone, chat: MessageCircle, editar: Pencil, borrar: Trash2, listo: Check, imprimir: Printer, volver: ArrowLeft, enlace: Link, fecha: CalendarDays, anular: Ban, enviar: Send };
 ---

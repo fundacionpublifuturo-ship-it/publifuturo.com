@@ -1,0 +1,12 @@
+---
+import Portal from '../../layouts/Portal.astro';
+---
+<Portal titulo="Resultados">
+  <header class="cabz"><div><h1>Resultados</h1><p class="sub">Lo que entró, lo que salió y qué servicio deja utilidad.</p></div><button type="button" class="bt" data-nuevo ><svg class="ic" aria-hidden="true"><use href="#i-mas"></use></svg>Registrar gasto</button></header>
+  <div class="barra2"><div class="filtros" data-filtros role="group" aria-label="Periodo"></div></div>
+  <div class="kpis kpis--3" data-kpis></div>
+  <div class="dos" data-tablas></div>
+  <h2 class="tit">Gastos del periodo</h2>
+  <div class="tj" data-lista></div>
+  <script>import '../../scripts/portal/resultados';</script>
+</Portal>

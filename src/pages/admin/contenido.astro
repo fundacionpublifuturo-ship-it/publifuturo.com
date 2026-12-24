@@ -1,0 +1,10 @@
+---
+import Portal from '../../layouts/Portal.astro';
+---
+<Portal titulo="Contenido web">
+  <header class="cabz"><div><h1>Contenido web</h1><p class="sub">Edita, revisa y publica los textos del sitio sin tocar código.</p></div><button type="button" class="bt" data-nuevo ><svg class="ic" aria-hidden="true"><use href="#i-mas"></use></svg>Nuevo</button></header>
+  <div class="barra2"><div class="filtros" data-filtros role="group" aria-label="Tipo"></div></div>
+  <div class="tj" data-lista></div>
+  <p class="sub" style="margin-top:16px">Lo publicado aparece en la web cuando el sitio se actualiza.</p>
+  <script>import '../../scripts/portal/contenido';</script>
+</Portal>

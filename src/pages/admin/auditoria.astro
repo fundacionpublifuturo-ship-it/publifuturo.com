@@ -1,0 +1,9 @@
+---
+import Portal from '../../layouts/Portal.astro';
+---
+<Portal titulo="Auditoría">
+  <header class="cabz"><div><h1>Auditoría</h1><p class="sub">Quién cambió qué y cuándo. Nadie puede editar ni borrar este registro.</p></div></header>
+  <div class="barra2"><div class="fila"><div class="cp"><label class="sr" for="tabla">Módulo</label><select id="tabla"></select></div><div class="cp"><label class="sr" for="persona">Persona</label><select id="persona"></select></div></div></div>
+  <div class="tj" data-lista></div>
+  <script>import '../../scripts/portal/auditoria';</script>
+</Portal>

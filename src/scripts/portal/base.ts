@@ -40,6 +40,7 @@ export function aviso(msg: string, error = false) {
 // Mensajes en lenguaje claro. Los textos propios de la base (P0001, 42501 en español) se muestran tal cual.
 export function mensaje(e: any): string {
   const m = String(e?.message || ''), c = e?.code;
+  if (/enable to decode|could not be decoded|decode/i.test(m)) return 'Ese archivo no es una imagen válida.';
   if (c === 'P0001' || (c === '42501' && /permiso|tus tareas/.test(m))) return m;
   if (c === '42501') return 'No tienes permiso para hacer esto.';
   if (c === '23505') return 'Ya existe un registro con ese dato.';
@@ -97,5 +98,12 @@ export const formulario = (titulo: string, campos: Campo[], alGuardar: (v: Recor
 export const vacio = (t: string, x = '') => h`<div class="vacio"><b>${t}</b>${x ? h`<p>${x}</p>` : ''}</div>`;
 // Una acción por atributo: <button data-ir="editar" data-id="…">
 export const acciones = (raiz: Element, m: Record<string, (id: string, el: HTMLElement) => unknown>) => raiz.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-ir]'); if (b && raiz.contains(b)) m[b.dataset.ir!]?.(b.dataset.id || '', b); });
+// Periodos para resultados y medición: [clave, texto, desde, hasta]
+export const periodos = (): [string, string, string, string][] => { const h = hoy(), [a, m] = h.split('-').map(Number), d = (y: number, n: number) => new Date(Date.UTC(y, n, 1)).toISOString().slice(0, 10), fin = (y: number, n: number) => new Date(Date.UTC(y, n + 1, 0)).toISOString().slice(0, 10);
+  return [['mes', 'Este mes', d(a, m - 1), h], ['anterior', 'Mes anterior', d(a, m - 2), fin(a, m - 2)], ['tri', 'Últimos 3 meses', d(a, m - 3), h], ['ano', 'Este año', d(a, 0), h]]; };
+export function filtros(el: HTMLElement, op: [string, string][], cual: () => string, elegir: (k: string) => unknown) { const ver = () => pintar(el, op.map(([k, n]) => h`<button type="button" data-k="${k}" aria-pressed="${String(k === cual())}">${n}</button>`)); ver(); el.addEventListener('click', async (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-k]'); if (!b) return; const k = b.dataset.k!; await elegir(k); ver(); $<HTMLElement>(`[data-k="${k}"]`, el)?.focus(); }); return ver; }
+// Reduce una imagen en el navegador y la entrega como texto (sin servicios externos).
+export async function imagen(f: File, ancho: number, tipo: 'image/webp' | 'image/png', tope: number) { const b = await createImageBitmap(f); for (let w = Math.min(ancho, b.width), i = 0; i < 6; i++, w *= 0.75) { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round((w * b.height) / b.width); c.getContext('2d')!.drawImage(b, 0, 0, c.width, c.height); const u = c.toDataURL(tipo, 0.84); if (u.startsWith('data:' + tipo) && u.length <= tope) return u; } throw { code: 'P0001', message: 'La imagen es demasiado pesada. Prueba con otra.' }; }
+export const CATEGORIAS: Record<string, string> = { nomina: 'Nómina y honorarios', herramientas: 'Herramientas y licencias', publicidad: 'Publicidad', equipos: 'Equipos', arriendo: 'Arriendo y servicios', transporte: 'Transporte', impuestos: 'Impuestos y bancos', proveedores: 'Proveedores', otros: 'Otros' };
 export const equipo = async (...roles: string[]) => (await dato<any[]>(sb.from('perfiles').select('*').eq('activo', true).order('nombre'))).filter((p) => !roles.length || roles.includes(p.rol));
 export const comoOpciones = (l: any[], k: string, t: string, vacia = 'Sin asignar'): [string, string][] => [['', vacia], ...l.map((x) => [String(x[k]), x[t]] as [string, string])];

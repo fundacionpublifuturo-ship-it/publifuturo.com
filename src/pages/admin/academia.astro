@@ -1,0 +1,9 @@
+---
+import Portal from '../../layouts/Portal.astro';
+---
+<Portal titulo="Academia">
+  <header class="cabz"><div><h1>Academia</h1></div><div class="fila"><button type="button" class="bt bt--b" data-curso data-roles="direccion">Nuevo curso</button><button type="button" class="bt" data-nuevo data-roles="direccion"><svg class="ic" aria-hidden="true"><use href="#i-mas"></use></svg>Nuevo grupo</button></div></header>
+  <div class="barra2"><div class="filtros" data-filtros role="group" aria-label="Vista"></div></div>
+  <div data-lista></div>
+  <script>import '../../scripts/portal/academia';</script>
+</Portal>
