@@ -4,10 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/seguridad.mjs",
     "preview": "astro preview",
     "portal:probar": "node --test scripts/portal/permisos.test.mjs scripts/portal/texto.test.mjs",
-    "portal:local": "node scripts/portal/servidor.mjs"
+    "portal:local": "node scripts/portal/servidor.mjs",
+    "seguridad": "node scripts/seguridad.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
@@ -20,5 +21,8 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.4"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

@@ -2,7 +2,7 @@
 // Solo escucha en este equipo. No se publica ni se conecta a Supabase. shortcut: cubre lo que usa el portal, no toda la API.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 import { crearBase, como } from './base.mjs'; import { CLAVE, PERSONAS, sembrar } from './datos.mjs';
-const PUERTO = Number(process.env.PUERTO || 4345), DIST = path.resolve('dist');
+const PUERTO = Number(process.env.PUERTO || 4345), DIST = path.resolve(process.env.DIST || 'dist');
 const db = await crearBase(), ids = await sembrar(db, como);
 const secreto = crypto.randomBytes(32), b64 = (x) => Buffer.from(x).toString('base64url'), firma = (s) => crypto.createHmac('sha256', secreto).update(s).digest('base64url');
 const token = (c) => { const s = b64('{"alg":"HS256","typ":"JWT"}') + '.' + b64(JSON.stringify(c)); return s + '.' + firma(s); };

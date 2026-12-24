@@ -25,3 +25,12 @@ caja.addEventListener('click', (e) => {
 });
 document.querySelector('[data-consentir]')?.addEventListener('click', () => { caja.hidden = false; caja.focus(); });
 if (leer() === 'si') cargar(); else if (!leer()) caja.hidden = false;
+
+// Conversiones. Solo se envían si la persona aceptó, y nunca llevan nombre, teléfono ni el texto del mensaje.
+const NOMBRE = { whatsapp: ['generate_lead', 'Contact'], solicitud: ['generate_lead', 'Lead'], demo: ['abrir_demo', 'VerDemo'] } as const;
+function convertir(que: keyof typeof NOMBRE) {
+  if (leer() !== 'si') return; const [g, m] = NOMBRE[que], d = { medio: que, pagina: location.pathname };
+  w.gtag?.('event', g, d); w.fbq?.(que === 'demo' ? 'trackCustom' : 'track', m, d);
+}
+document.addEventListener('click', (e) => { const h = (e.target as Element).closest('a')?.getAttribute('href') || ''; if (h.startsWith('https://wa.me/')) convertir('whatsapp'); else if (/^\/demo(\.html)?$/.test(h)) convertir('demo'); });
+document.addEventListener('pf:solicitud', (e) => convertir((e as CustomEvent).detail));

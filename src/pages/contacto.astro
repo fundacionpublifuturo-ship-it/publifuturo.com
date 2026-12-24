@@ -45,14 +45,14 @@ const mapa = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICompo
       if (malos.length) return el(malos[0] as string)!.focus();
       const m = ['¡Hola *PubliFuturo*! 👋', '', `Soy *${v('nombre')}*${v('negocio') ? ` de *${v('negocio')}*` : ''}.`, v('servicio') ? `Me interesa: *${v('servicio')}*.` : 'Quiero *asesoría* para saber qué necesito.', ...(v('mensaje') ? ['', `📝 ${v('mensaje')}`] : [])].join('\n');
       const url = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(m)}`;
-      if (!api) { est.textContent = 'Abrimos WhatsApp con tu mensaje listo. Solo falta que lo envíes.'; open(url, '_blank', 'noopener'); return; }
+      if (!api) { est.textContent = 'Abrimos WhatsApp con tu mensaje listo. Solo falta que lo envíes.'; open(url, '_blank', 'noopener'); document.dispatchEvent(new CustomEvent('pf:solicitud', { detail: 'whatsapp' })); return; }
       const b = f.querySelector<HTMLButtonElement>('[type=submit]')!; b.disabled = true; est.textContent = 'Enviando…';
       let utm = {}; try { utm = JSON.parse(sessionStorage.getItem('pf_campana') || '{}'); } catch { /* sin almacenamiento */ }
       const s = (f.elements.namedItem('servicio') as HTMLSelectElement).selectedOptions[0].dataset.slug;
       try {
         const r = await fetch(api + '/rest/v1/rpc/enviar_solicitud', { method: 'POST', headers: { 'content-type': 'application/json', apikey: f.dataset.llave! }, body: JSON.stringify({ p: { ...utm, nombre: v('nombre'), telefono: v('telefono'), negocio: v('negocio'), servicio: s, mensaje: v('mensaje'), autorizo: true, version: f.dataset.version, sitio: v('sitio') } }) });
         if (!r.ok) throw new Error();
-        f.reset(); est.textContent = 'Recibimos tu solicitud. Si prefieres, también puedes ';
+        document.dispatchEvent(new CustomEvent('pf:solicitud', { detail: 'solicitud' })); f.reset(); est.textContent = 'Recibimos tu solicitud. Si prefieres, también puedes ';
       } catch { est.textContent = 'No pudimos guardar tu solicitud. Mientras tanto, puedes '; }
       const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.className = 'enl'; a.textContent = 'escribirnos por WhatsApp'; est.append(a, '.'); b.disabled = false;
     });

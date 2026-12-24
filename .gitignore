@@ -5,3 +5,6 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Estrategia de campañas: el repositorio es público
+marketing/
