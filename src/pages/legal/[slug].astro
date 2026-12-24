@@ -1,0 +1,16 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Portada from '../../components/Portada.astro';
+export const getStaticPaths = async () => (await getCollection('legal')).map((d) => ({ params: { slug: d.id }, props: { d } }));
+const { d } = Astro.props;
+const { Content } = await render(d);
+---
+<Base titulo={`${d.data.titulo} · PubliFuturo`} descripcion={d.data.descripcion} indexar={!d.data.borrador}>
+  <Portada ruta={[['Legal'], [d.data.titulo]]} titulo={d.data.titulo} compacta />
+  <section class="sec sec--t"><div class="wrap prosa">
+    {d.data.borrador && <p class="aviso"><b>Borrador en revisión.</b> Este texto todavía no está vigente: falta la revisión de un abogado y completar el NIT.</p>}
+    <p class="prosa__f">Versión del <time datetime={d.data.version.toISOString().slice(0, 10)}>{d.data.version.toLocaleDateString('es-CO', { dateStyle: 'long', timeZone: 'UTC' })}</time></p>
+    <Content />
+  </div></section>
+</Base>
