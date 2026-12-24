@@ -20,7 +20,7 @@ grant insert (prospecto_id, cliente_id, texto) on public.notas to authenticated;
 grant insert (cliente_id, nombre, responsable, entrega, descripcion), update (nombre, etapa, responsable, entrega, descripcion) on public.proyectos to authenticated;
 grant insert (proyecto_id, titulo, responsable, vence), update (titulo, responsable, vence, hecha), delete on public.tareas to authenticated;
 grant insert (proyecto_id, titulo, url), delete on public.enlaces to authenticated;
-grant insert (cliente_id, concepto, valor, dia, inicio, fin), update (concepto, valor, dia, fin, activo) on public.planes to authenticated;
+grant insert (cliente_id, servicio, concepto, valor, dia, inicio, fin), update (servicio, concepto, valor, dia, fin, activo) on public.planes to authenticated;
 
 -- Lectura y escritura por rol
 create policy ver on public.perfiles for select to authenticated using (user_id = (select auth.uid()) or (select privado.rol()) is not null);
@@ -192,8 +192,8 @@ declare c public.cotizaciones; k uuid; y uuid; a numeric; h date := privado.hoy(
     if c.total_unico - a > 0 then insert into public.cobros (numero, cliente_id, cotizacion_id, concepto, valor, vence)
       values (privado.siguiente('CC'), k, p_id, left(case when a > 0 then 'Saldo · ' else '' end || c.titulo, 300), c.total_unico - a, h + 30); end if;
   end if;
-  insert into public.planes (cliente_id, cotizacion_id, concepto, valor, dia, inicio)
-    select k, p_id, descripcion, round(cantidad * precio, 2), least(extract(day from h)::int, 28), h from public.cotizacion_items where cotizacion_id = p_id and mensual and precio > 0 order by orden;
+  insert into public.planes (cliente_id, cotizacion_id, servicio, concepto, valor, dia, inicio)
+    select k, p_id, servicio, descripcion, round(cantidad * precio, 2), least(extract(day from h)::int, 28), h from public.cotizacion_items where cotizacion_id = p_id and mensual and precio > 0 order by orden;
   perform privado.cobros_del_mes();
   return y;
 end $$;
@@ -231,18 +231,18 @@ declare r record; n int := 0; h date := privado.hoy(); begin
       cross join lateral generate_series(date_trunc('month', p.inicio::timestamp), date_trunc('month', h::timestamp), interval '1 month') m
       where p.activo and (m::date + (p.dia - 1)) >= p.inicio and (p.fin is null or (m::date + (p.dia - 1)) <= p.fin)
         and not exists (select 1 from public.cobros c where c.plan_id = p.id and c.periodo = m::date) order by m, p.creado_en loop
-    insert into public.cobros (numero, cliente_id, plan_id, cotizacion_id, periodo, concepto, valor, vence)
-    values (privado.siguiente('CC'), r.cliente_id, r.id, r.cotizacion_id, r.per, r.concepto, r.valor, r.v);
+    insert into public.cobros (numero, cliente_id, plan_id, cotizacion_id, servicio, periodo, concepto, valor, vence)
+    values (privado.siguiente('CC'), r.cliente_id, r.id, r.cotizacion_id, r.servicio, r.per, r.concepto, r.valor, r.v);
     n := n + 1;
   end loop;
   return n;
 end $$;
 create function public.generar_cobros() returns int language plpgsql security definer set search_path = '' as $$
 begin perform privado.exigir('direccion','cartera'); return privado.cobros_del_mes(); end $$;
-create function public.crear_cobro(p_cliente uuid, p_concepto text, p_valor numeric, p_vence date) returns text language plpgsql security definer set search_path = '' as $$
+create function public.crear_cobro(p_cliente uuid, p_concepto text, p_valor numeric, p_vence date, p_servicio text default null) returns text language plpgsql security definer set search_path = '' as $$
 declare n text; begin
   perform privado.exigir('direccion','cartera'); n := privado.siguiente('CC');
-  insert into public.cobros (numero, cliente_id, concepto, valor, vence) values (n, p_cliente, p_concepto, p_valor, p_vence); return n; end $$;
+  insert into public.cobros (numero, cliente_id, servicio, concepto, valor, vence) values (n, p_cliente, p_servicio, p_concepto, p_valor, p_vence); return n; end $$;
 create function public.registrar_pago(p_cobro uuid, p_valor numeric, p_fecha date, p_medio text, p_referencia text) returns void language plpgsql security definer set search_path = '' as $$
 declare c public.cobros; s numeric; begin
   perform privado.exigir('direccion','cartera');

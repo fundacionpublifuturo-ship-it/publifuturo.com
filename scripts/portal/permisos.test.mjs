@@ -16,6 +16,7 @@ const S = {};
 
 test('sin sesión no se lee nada y solo se puede enviar la solicitud', async () => {
   for (const { tablename } of (await db.query(`select tablename from pg_tables where schemaname = 'public' union select viewname from pg_views where schemaname = 'public'`)).rows) await no(null, `select * from ${tablename}`);
+  assert.equal((await q(null, 'select tipo, slug, publicado from contenido')).length, 0); assert.equal((await q(null, 'select slug, nombre from cursos')).length, 0);
   for (const f of ['mi_acceso()', 'resumen()', 'generar_cobros()', `guardar_usuario('a@b.co','x','direccion')`]) await no(null, `select ${f}`);
   await no(null, 'select privado.rol()');
 });
@@ -135,6 +136,68 @@ test('usuarios: solo Dirección, sin auto-degradarse; la invitación se vincula 
 });
 test('Docente y Contenido aún no ven datos del negocio', async () => {
   for (const r of ['docente', 'contenido']) for (const x of ['clientes', 'prospectos', 'cotizaciones', 'proyectos', 'cobros', 'pagos', 'auditoria']) assert.equal((await q(r, `select * from ${x}`)).length, 0, `${r} ${x}`);
+});
+test('gastos: solo Dirección y Cartera; se anulan, no se borran', async () => {
+  const g = `insert into gastos (categoria, servicio, concepto, valor, medio) values ('publicidad','desarrollo-web','Pauta',50000,'nequi') returning id`;
+  for (const r of ['comercial', 'produccion', 'docente', 'contenido']) { await no(r, g); assert.equal((await q(r, 'select * from gastos')).length, 0); }
+  await no('cartera', g.replace('50000', `'NaN'`), [], /check constraint/);
+  const [x] = await q('cartera', g); await no('cartera', 'delete from gastos'); await no('cartera', 'update gastos set valor = 1');
+  await no('cartera', 'select anular_gasto($1,$2)', [x.id, ''], /motivo/);
+  const r = (await q('direccion', 'select resultados($1::date - 400, $1) r', [hoy]))[0].r;
+  assert.equal(r.ingresos, 300000); assert.equal(r.gastos, 50000);
+  assert.equal(r.servicios.reduce((a, y) => a + y.ingresos, 0), 300000, 'el reparto por servicio suma el total');
+  assert.equal((await q('comercial', 'select resultados($1::date - 400, $1) r', [hoy]))[0].r.ingresos, 0);
+});
+test('academia: matrícula con cobro, asistencia y certificado', async () => {
+  await db.query(`update perfiles set activo = true where rol = 'comercial'`);
+  const cu = (await q('direccion', `insert into cursos (slug, nombre, horas, precio, modulos) values ('curso-x','Curso X',10,200000,array['Uno','Dos']) returning id`))[0].id;
+  const gr = async (d) => (await q('direccion', `insert into grupos (curso_id, nombre, docente, cupo) values ($1,'G1',$2,1) returning id`, [cu, d]))[0].id;
+  const mio = await gr(U.docente), ajeno = await gr(null);
+  const mat = (r, g, doc) => q(r, `select matricular($1,'Alumna Uno','CC',$2,'3001112233',null,200000,$3) id`, [g, doc, hoy]);
+  await assert.rejects(mat('docente', mio, '1.234.567'), /permiso/);
+  const m = (await mat('comercial', mio, '1.234.567'))[0].id, otra = (await mat('comercial', ajeno, '1234567'))[0].id;
+  await assert.rejects(mat('comercial', mio, '999999'), /cupo/);
+  assert.equal((await db.query(`select count(*)::int n from alumnos`)).rows[0].n, 1, 'mismo documento, un solo alumno');
+  assert.equal((await q('cartera', `select * from cobros where servicio = 'cursos'`)).length, 2);
+  assert.equal((await q('docente', 'select * from grupos')).length, 1); assert.equal((await q('docente', 'select * from matriculas')).length, 1);
+  for (const x of ['cobros', 'clientes', 'gastos', 'prospectos']) assert.equal((await q('docente', `select * from ${x}`)).length, 0, x);
+  const se = (await q('docente', `insert into sesiones (grupo_id, fecha, horas) values ($1,$2,4) returning id`, [mio, hoy]))[0].id;
+  await no('docente', `insert into sesiones (grupo_id, fecha, horas) values ($1,$2,4)`, [ajeno, hoy]);
+  await q('docente', 'select guardar_asistencia($1,$2::uuid[])', [se, [m, otra]]);
+  assert.equal((await db.query('select * from asistencias')).rows.length, 1, 'no se marca a quien no es del grupo');
+  await no('docente', 'select emitir_certificado($1)', [m], /Cierra el grupo/);
+  await db.query(`update grupos set estado = 'cerrado'`);
+  await no('docente', 'select emitir_certificado($1)', [m], /quién firma/); await db.query(`update empresa set representante = 'Quien Firma'`);
+  await no('docente', 'select emitir_certificado($1)', [otra]); await no('direccion', 'select emitir_certificado($1)', [otra], /asistencias/); await no('comercial', 'select emitir_certificado($1)', [m]);
+  await q('docente', 'select emitir_certificado($1)', [m]); await no('docente', 'select emitir_certificado($1)', [m], /ya tiene/);
+  const [c] = await q('docente', 'select * from certificados'); assert.equal(+c.horas, 4); assert.match(c.codigo, /^PF-[0-9A-F]{12}$/);
+  await q('direccion', `update alumnos set nombre = 'Otro' `); assert.equal((await q('direccion', 'select nombre from certificados'))[0].nombre, 'Alumna Uno', 'lo emitido no cambia');
+  const v = (await q(null, 'select verificar_certificado($1) v', [c.codigo.toLowerCase()]))[0].v;
+  assert.equal(v.documento, 'CC ••••567'); assert.equal(v.anulado, false); assert.equal(JSON.stringify(v).includes('1234567'), false);
+  assert.equal((await q(null, `select verificar_certificado('PF-000000000000') v`))[0].v, null); assert.equal((await q(null, `select verificar_certificado('%') v`))[0].v, null);
+  await no('docente', `select anular_certificado($1,'x')`, [c.id]); await q('direccion', `select anular_certificado($1,'Nombre mal escrito')`, [c.id]);
+  assert.equal((await q(null, 'select verificar_certificado($1) v', [c.codigo]))[0].v.anulado, true);
+  await no('direccion', 'delete from certificados');
+});
+test('la firma solo la leen Dirección y Docente', async () => {
+  await no('direccion', `insert into firma (id, imagen) values (1,'https://x')`, [], /check constraint/); await no('docente', `insert into firma (id, imagen) values (1,'data:image/png;base64,AAAA')`);
+  await q('direccion', `insert into firma (id, imagen) values (1,'data:image/png;base64,AAAA')`);
+  for (const [r, n] of [['docente', 1], ['comercial', 0], ['contenido', 0], ['cartera', 0], ['extrano', 0]]) assert.equal((await q(r, 'select * from firma')).length, n, r);
+  await no(null, 'select * from firma');
+});
+test('contenido: el público solo ve lo publicado, nunca el borrador', async () => {
+  const g = (r, t, s, d) => q(r, 'select guardar_contenido($1,$2,$3)', [t, s, JSON.stringify(d)]);
+  await assert.rejects(g('comercial', 'articulo', 'a', {}), /permiso/);
+  await g('contenido', 'articulo', 'a', { titulo: 'uno' }); assert.equal((await q(null, 'select slug from contenido')).length, 0);
+  await q('contenido', `select publicar_contenido('articulo','a',true)`); await g('contenido', 'articulo', 'a', { titulo: 'dos' });
+  assert.equal((await q(null, 'select publicado from contenido'))[0].publicado.titulo, 'uno'); await no(null, 'select borrador from contenido');
+  await no('contenido', `select borrar_contenido('articulo','a')`, [], /Retíralo/);
+  await g('contenido', 'caso', 'c', { cliente: 'X' }); await no('contenido', `select publicar_contenido('caso','c',true)`, [], /autorizó/);
+  for (const x of ['clientes', 'cobros', 'gastos', 'alumnos', 'certificados']) assert.equal((await q('contenido', `select * from ${x}`)).length, 0, x);
+});
+test('medición: cuenta por origen y no muestra nada a otros roles', async () => {
+  const m = (r) => q(r, 'select medicion($1::date - 1, $1) m', [hoy]).then((x) => x[0].m); const a = await m('comercial');
+  assert.ok(a.total >= 5); assert.equal(a.ganados, 1); assert.equal(+a.valor, 1300000); assert.ok(a.filas.some((f) => f.k === 'campana') === false); assert.equal((await m('cartera')).total, 0);
 });
 test('auditoría completa y de solo lectura', async () => {
   const a = await q('direccion', `select * from auditoria where tabla = 'pagos' and accion = 'update'`);

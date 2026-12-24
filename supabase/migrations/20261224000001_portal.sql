@@ -197,6 +197,7 @@ create function privado.mio(p uuid) returns boolean language sql stable security
 create table public.planes (
   id uuid primary key default gen_random_uuid(),
   cliente_id uuid not null references public.clientes(id), cotizacion_id uuid references public.cotizaciones(id),
+  servicio text references public.catalogo(slug), -- para saber la utilidad por servicio
   concepto text not null check (char_length(btrim(concepto)) between 1 and 300),
   valor numeric(14,2) not null check (valor > 0 and valor < 1e12), dia int not null check (dia between 1 and 28),
   inicio date not null default privado.hoy(), fin date, activo boolean not null default true,
@@ -205,6 +206,7 @@ create table public.planes (
 create table public.cobros (
   id uuid primary key default gen_random_uuid(), numero text not null unique,
   cliente_id uuid not null references public.clientes(id), plan_id uuid references public.planes(id), cotizacion_id uuid references public.cotizaciones(id),
+  servicio text references public.catalogo(slug),
   periodo date, concepto text not null check (char_length(btrim(concepto)) between 1 and 300),
   valor numeric(14,2) not null check (valor > 0 and valor < 1e12), fecha date not null default privado.hoy(), vence date not null,
   anulado boolean not null default false, motivo text check (char_length(motivo) <= 300), creado_en timestamptz not null default now(),
