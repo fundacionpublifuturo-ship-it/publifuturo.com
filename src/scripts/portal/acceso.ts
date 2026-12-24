@@ -3,7 +3,10 @@ const err = $('[data-error]'), sub = $('[data-sub]'); let factor = '';
 const falla = (m = '') => { err.textContent = m; err.hidden = !m; };
 const ver = (...p: string[]) => { $$('[data-paso]').forEach((f) => { f.hidden = !p.includes(f.dataset.paso!); }); $<HTMLInputElement>(p.includes('codigo') ? '#codigo' : '#correo').focus(); };
 async function seguir() {
-  const p = await rpc('mi_acceso').catch(() => null);
+  let p: any; try { p = await rpc('mi_acceso'); } catch (e: any) {
+    ver('clave'); if (!/JWT|token|signature/i.test(e?.message || '') && e?.code !== '42501') return falla('No hay conexión. Inténtalo de nuevo.');
+    await sb.auth.signOut({ scope: 'local' }); return falla('Tu sesión terminó. Vuelve a entrar.');
+  }
   if (!p || !p.activo) { await sb.auth.signOut({ scope: 'local' }); ver('clave'); return falla('Tu cuenta no tiene acceso al portal. Pídele a Dirección que te autorice.'); }
   if (p.listo) return location.replace(location.search === '?volver=clave' ? '/admin/clave/' : '/admin/inicio/');
   const { data } = await sb.auth.mfa.listFactors(); const listo = data?.totp?.[0];
