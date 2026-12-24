@@ -8,7 +8,7 @@ import WaIcono from './WaIcono.astro';
 import Redes from './Redes.astro';
 import { MENSAJE, wa } from '../data/sitio';
 import { SERVICIOS, enlace } from '../data/servicios';
-const nav = [['/#sistema', 'Sistema'], ['/#casos', 'Casos'], ['/#fundacion', 'Nosotros'], ['#contacto', 'Contacto']];
+const nav = [['/sistema/', 'Sistema'], ['/#casos', 'Casos'], ['/nosotros/', 'Nosotros'], ['/recursos/', 'Recursos'], ['/contacto/', 'Contacto']];
 ---
 <header class="top" data-top>
   <div class="wrap top__in">
@@ -20,10 +20,11 @@ const nav = [['/#sistema', 'Sistema'], ['/#casos', 'Casos'], ['/#fundacion', 'No
       <div class="drop" data-drop>
         <button type="button" aria-expanded="false" aria-controls="menu-servicios">Servicios <ChevronDown size={16} aria-hidden="true" /></button>
         <div class="drop__p" id="menu-servicios" hidden>
-          {SERVICIOS.map((s) => <a href={enlace(s)} {...s.pagina ? {} : { target: '_blank', rel: 'noopener' }}><span class="ico ico--s"><Icono n={s.icono} t={18} /></span><span><b>{s.nombre}</b><small>{s.frase}</small></span>{!s.pagina && <span class="sr"> (cotizar por WhatsApp)</span>}</a>)}
+          {SERVICIOS.map((s) => <a href={enlace(s)}><span class="ico ico--s"><Icono n={s.icono} t={18} /></span><span><b>{s.nombre}</b><small>{s.frase}</small></span></a>)}
+          <a class="drop__t" href="/servicios/">Ver todos los servicios</a>
         </div>
       </div>
-      {nav.map(([h, t]) => <a href={h}>{t}</a>)}
+      {nav.map(([h, t]) => <a href={h} aria-current={Astro.url.pathname === h ? 'page' : undefined}>{t}</a>)}
     </nav>
     <a class="btn btn--s top__cta" href={wa(MENSAJE.general)} target="_blank" rel="noopener"><WaIcono />Cotizar</a>
     <button type="button" class="burger" data-burger aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú"><Menu size={24} aria-hidden="true" class="b-a" /><X size={24} aria-hidden="true" class="b-x" /></button>
@@ -32,7 +33,7 @@ const nav = [['/#sistema', 'Sistema'], ['/#casos', 'Casos'], ['/#fundacion', 'No
 <div class="movil" id="menu-movil" data-movil hidden>
   <nav class="wrap" aria-label="Menú">
     <p class="movil__t">Servicios</p>
-    <div class="movil__s">{SERVICIOS.map((s) => <a href={enlace(s)} {...s.pagina ? {} : { target: '_blank', rel: 'noopener' }}><Icono n={s.icono} t={20} />{s.corto}{!s.pagina && <span class="sr"> (cotizar por WhatsApp)</span>}</a>)}</div>
+    <div class="movil__s">{SERVICIOS.map((s) => <a href={enlace(s)}><Icono n={s.icono} t={20} />{s.corto}</a>)}</div>
     <div class="movil__n">{nav.map(([h, t]) => <a href={h}>{t}</a>)}</div>
     <Redes />
   </nav>

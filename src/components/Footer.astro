@@ -5,6 +5,7 @@ import Icono from './Icono.astro';
 import WaIcono from './WaIcono.astro';
 import Redes from './Redes.astro';
 import { MENSAJE, SITIO, wa } from '../data/sitio';
+import { MIDE } from '../data/medicion';
 import { SERVICIOS, enlace } from '../data/servicios';
 ---
 <footer class="pie" id="contacto">
@@ -15,7 +16,7 @@ import { SERVICIOS, enlace } from '../data/servicios';
         <p>Tecnología, contenido, publicidad e inteligencia artificial para hacer crecer tu negocio.</p>
         <Redes />
       </div>
-      <div><h2>Servicios</h2><ul class="pie__s">{SERVICIOS.map((s) => <li><a href={enlace(s)} {...s.pagina ? {} : { target: '_blank', rel: 'noopener' }}>{s.nombre}{!s.pagina && <span class="sr"> (cotizar por WhatsApp)</span>}</a></li>)}</ul></div>
+      <div><h2>Servicios</h2><ul class="pie__s">{SERVICIOS.map((s) => <li><a href={enlace(s)}>{s.nombre}</a></li>)}</ul></div>
       <div><h2>Contacto</h2>
         <ul class="pie__c">
           <li><WaIcono /><a href={wa(MENSAJE.general)} target="_blank" rel="noopener">{SITIO.telefono}</a></li>
@@ -25,6 +26,7 @@ import { SERVICIOS, enlace } from '../data/servicios';
         </ul>
       </div>
     </div>
+    <nav class="pie__n" aria-label="Enlaces del pie">{[["/nosotros/", "Nosotros"], ["/recursos/", "Recursos"], ["/contacto/", "Contacto"], ["/legal/datos-personales/", "Tratamiento de datos"], ["/legal/terminos/", "Términos"], ["/legal/cookies/", "Cookies"]].map(([h, t]) => <a href={h}>{t}</a>)}{MIDE && <button type="button" data-consentir>Preferencias de cookies</button>}</nav>
     <p class="pie__l">© {new Date().getFullYear()} {SITIO.legal}. Todos los derechos reservados.</p>
   </div>
 </footer>

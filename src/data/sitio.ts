@@ -1,3 +1,4 @@
+import type { NombreIcono } from './iconos';
 // Datos de contacto y mensajes de WhatsApp: se cambian solo aquí.
 export const SITIO = {
   nombre: 'PubliFuturo',
@@ -25,3 +26,10 @@ export const MENSAJE = {
   servicio: (s: string) => `¡Hola *PubliFuturo*! 💡\n\nQuiero cotizar el servicio de *${s}*.\n\n¿Me cuentan *qué incluye* y el *valor*? 💰`,
 };
 export const cop = (n: number) => '$' + n.toLocaleString('es-CO');
+
+export const MISION = 'Impulsar el desarrollo de personas, emprendedores y comunidades a través de la educación, la tecnología y la innovación, para generar oportunidades reales y un futuro con más equidad en Colombia.';
+export const VISION = 'Ser una fundación referente en Colombia por su impacto en la educación, la innovación y el emprendimiento, reconocida por generar oportunidades que mejoren la calidad de vida de las personas y contribuyan al desarrollo sostenible de nuestras comunidades.';
+export const PILARES: { i: NombreIcono; t: string }[] = [
+  { i: 'libro', t: 'Comunidades más preparadas' }, { i: 'crece', t: 'Emprendedores más fuertes' },
+  { i: 'alianza', t: 'Jóvenes con más oportunidades' }, { i: 'brote', t: 'Un futuro más sustentable' },
+];

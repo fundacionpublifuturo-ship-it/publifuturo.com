@@ -1,0 +1,18 @@
+---
+// Encabezado oscuro de las páginas interiores. Con contenido en el slot «visual» pasa a dos columnas.
+interface Props { ruta: [string, string?][]; sobre?: string; titulo: string; texto?: string; compacta?: boolean }
+const { ruta, sobre, titulo, texto, compacta } = Astro.props;
+const visual = Astro.slots.has('visual');
+---
+<section class:list={['sh hero', { 'sh--c': !visual, 'sh--t': compacta }]} data-luz>
+  <span class="hero__luz" aria-hidden="true"></span>
+  <div class="wrap sh__g">
+    <div>
+      <nav class="miga entra" style="--d:0s" aria-label="Ruta"><a href="/">Inicio</a>{ruta.map(([t, h]) => <><span aria-hidden="true">/</span>{h ? <a href={h}>{t}</a> : <span aria-current="page">{t}</span>}</>)}</nav>
+      <h1 class="entra" style="--d:.08s">{sobre && <small>{sobre}</small>}{titulo}</h1>
+      {texto && <p class="sh__p entra" style="--d:.2s">{texto}</p>}
+      <slot />
+    </div>
+    {visual && <div class="sh__v hero__e"><slot name="visual" /></div>}
+  </div>
+</section>

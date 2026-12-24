@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Portada from '../../components/Portada.astro';
+import TarjetaServicio from '../../components/TarjetaServicio.astro';
+import Cierre from '../../components/Cierre.astro';
+import { MENSAJE, SITIO, wa } from '../../data/sitio';
+import { NECESIDADES, SERVICIOS, enlace } from '../../data/servicios';
+import { migas } from '../../data/esquema';
+const datos = [migas(['Servicios', '/servicios/']), { '@type': 'ItemList', itemListElement: SERVICIOS.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.nombre, url: SITIO.url + enlace(s) })) }];
+---
+<Base titulo="Servicios digitales para negocios en Ibagué · PubliFuturo" descripcion="Diez servicios para vender en línea, administrar tu negocio, conseguir clientes, crear contenido y aprender. Precios desde, sin sorpresas." datos={datos}>
+  <Portada ruta={[['Servicios']]} titulo="¿Qué necesita tu negocio?" texto="Elige una necesidad y te mostramos por dónde empezar. Los valores son «desde» y se ajustan a tu alcance.">
+    <div class="filtro entra" style="--d:.3s" role="group" aria-label="Filtrar por necesidad" data-filtro hidden>
+      <button type="button" aria-pressed="true" data-n="">Todos</button>{NECESIDADES.map((n) => <button type="button" aria-pressed="false" data-n={n}>{n}</button>)}
+    </div>
+  </Portada>
+  <section class="sec hielo"><div class="wrap">
+    <h2 class="sr">Lista de servicios</h2><p class="sr" role="status" data-cuantos></p>
+    <div class="lista">{SERVICIOS.map((s) => <div data-necesidad={s.necesidad}><TarjetaServicio s={s} /></div>)}</div>
+  </div></section>
+  <div class="aire"></div>
+  <Cierre titulo="¿No sabes cuál necesitas?" texto="Te asesoramos sin costo." href={wa(MENSAJE.general)} boton="Hablar con un asesor" />
+  <script>
+    const f = document.querySelector<HTMLElement>('[data-filtro]')!, bs = [...f.querySelectorAll('button')], ts = [...document.querySelectorAll<HTMLElement>('[data-necesidad]')];
+    f.hidden = false;
+    bs.forEach((b) => b.addEventListener('click', () => {
+      bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      ts.forEach((t) => { t.hidden = !!b.dataset.n && t.dataset.necesidad !== b.dataset.n; });
+      document.querySelector('[data-cuantos]')!.textContent = `${ts.filter((t) => !t.hidden).length} servicios`;
+    }));
+  </script>
+</Base>

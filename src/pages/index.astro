@@ -22,7 +22,7 @@ import inventario from '../assets/img/sys-m-inventario.webp';
 import cobros from '../assets/img/sys-m-cobros.webp';
 import reportes from '../assets/img/sys-m-reportes.webp';
 import bga from '../assets/img/caso-electronics-bga.webp';
-import { MENSAJE, SITIO, wa } from '../data/sitio';
+import { MENSAJE, MISION, PILARES, SITIO, VISION, wa } from '../data/sitio';
 import { SERVICIOS, enlace, type Pregunta } from '../data/servicios';
 import type { NombreIcono } from '../data/iconos';
 
@@ -39,10 +39,6 @@ const modulos: { i: NombreIcono; n: string; t: string; img: ImageMetadata }[] = 
   { i: 'cobros', n: 'Cobros pendientes', t: 'Semáforo de vencimientos y cobro por WhatsApp.', img: cobros },
   { i: 'grafica', n: 'Reportes', t: 'Estados financieros que exportas a PDF, Excel y Word.', img: reportes },
 ];
-const pilares: { i: NombreIcono; t: string }[] = [
-  { i: 'libro', t: 'Comunidades más preparadas' }, { i: 'crece', t: 'Emprendedores más fuertes' },
-  { i: 'alianza', t: 'Jóvenes con más oportunidades' }, { i: 'brote', t: 'Un futuro más sustentable' },
-];
 const preguntas: Pregunta[] = [
   { p: '¿Los precios son fijos?', r: 'Son valores «desde» y se ajustan al alcance de cada negocio. Nos cuentas tu caso por WhatsApp y te enviamos una propuesta con alcance y precio.' },
   { p: '¿Puedo probar el sistema antes de contratar?', r: 'Sí. La demo está abierta, sin registro y con datos de ejemplo. Puedes vender, cobrar, cerrar caja y ver reportes.' },
@@ -53,6 +49,7 @@ const preguntas: Pregunta[] = [
 const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r } })) }];
 ---
 <Base titulo="PubliFuturo · Desarrollo web, publicidad e IA en Ibagué" descripcion="Desarrollo web, sistemas administrativos, verificación de pagos, contenido, publicidad e inteligencia artificial para negocios de Ibagué y toda Colombia." datos={datos}>
+  <script is:inline>(function () { var h = location.hash; if (h.indexOf('#/') !== 0) return; var r = h.slice(2).split('?')[0].replace(/\/+$/, ''); var ok = /^(sistema|contacto|servicios(\/(desarrollo-web|verificacion-pagos|editor-video|redes-sociales|campanas|inteligencia-artificial|campanas-masivas|cursos))?)$/; location.replace(ok.test(r) ? '/' + r + '/' : '/'); })();</script>
   <section class="hero" data-luz>
     <span class="hero__luz" aria-hidden="true"></span>
     <div class="wrap hero__g">
@@ -66,7 +63,7 @@ const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type'
         <Image src={astro} alt="" widths={[360, 560, 800]} sizes="(max-width: 999px) 300px, 520px" loading="eager" fetchpriority="high" class="flota" />
         <span class="placa placa--1"><Icono n="web" t={26} /></span><span class="placa placa--2"><Icono n="ia" t={26} /></span><span class="placa placa--3"><Icono n="campanas" t={26} /></span>
       </div>
-      <ul class="chips" aria-label="Accesos a servicios">{SERVICIOS.map((s, i) => <li class="entra" style={`--d:${(0.85 + i * 0.05).toFixed(2)}s`}><a href={enlace(s)} {...s.pagina ? {} : { target: '_blank', rel: 'noopener' }}><Icono n={s.icono} t={17} />{s.corto}{!s.pagina && <span class="sr"> (cotizar por WhatsApp)</span>}</a></li>)}</ul>
+      <ul class="chips" aria-label="Accesos a servicios">{SERVICIOS.map((s, i) => <li class="entra" style={`--d:${(0.85 + i * 0.05).toFixed(2)}s`}><a href={enlace(s)}><Icono n={s.icono} t={17} />{s.corto}</a></li>)}</ul>
     </div>
   </section>
 
@@ -123,8 +120,8 @@ const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type'
 
   <section class="sec hielo" id="fundacion"><div class="wrap fund">
     <div class="fund__t"><div data-reveal><h2>Somos la Fundación PubliFuturo Colombia.</h2><p class="ent">Creemos en el talento colombiano como motor de transformación social.</p></div>
-      <div class="fund__m"><article class="card" data-reveal><h3>Misión</h3><p>Impulsar el desarrollo de personas, emprendedores y comunidades a través de la educación, la tecnología y la innovación, para generar oportunidades reales y un futuro con más equidad en Colombia.</p></article><article class="card" data-reveal style="--i:1"><h3>Visión</h3><p>Ser una fundación referente en Colombia por su impacto en la educación, la innovación y el emprendimiento, reconocida por generar oportunidades que mejoren la calidad de vida de las personas y contribuyan al desarrollo sostenible de nuestras comunidades.</p></article></div>
-      <ul class="pilares">{pilares.map((p, i) => <li data-reveal style={`--i:${i}`}><span class="ico"><Icono n={p.i} /></span>{p.t}</li>)}</ul></div>
+      <div class="fund__m"><article class="card" data-reveal><h3>Misión</h3><p>{MISION}</p></article><article class="card" data-reveal style="--i:1"><h3>Visión</h3><p>{VISION}</p></article></div>
+      <ul class="pilares">{PILARES.map((p, i) => <li data-reveal style={`--i:${i}`}><span class="ico"><Icono n={p.i} /></span>{p.t}</li>)}</ul></div>
     <div class="fund__v"><Image src={robot} alt="Robot de PubliFuturo que saluda" widths={[320, 560]} sizes="(max-width: 999px) 240px, 420px" class="flota" /></div>
   </div></section>
 

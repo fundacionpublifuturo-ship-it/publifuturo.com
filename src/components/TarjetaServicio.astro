@@ -1,16 +1,14 @@
 ---
 import { ArrowRight } from '@lucide/astro';
 import Icono from './Icono.astro';
-import WaIcono from './WaIcono.astro';
 import { cop } from '../data/sitio';
 import { enlace, type Servicio } from '../data/servicios';
 interface Props { s: Servicio }
 const { s } = Astro.props;
-const externo = !s.pagina;
 ---
-<a class="card serv" href={enlace(s)} {...externo ? { target: '_blank', rel: 'noopener' } : {}} data-luz>
-  <span class="serv__top"><span class="ico"><Icono n={s.icono} t={24} /></span><span class="serv__go">{externo ? <WaIcono /> : <ArrowRight size={20} aria-hidden="true" />}</span></span>
+<a class="card serv" href={enlace(s)} data-luz>
+  <span class="serv__top"><span class="ico"><Icono n={s.icono} t={24} /></span><span class="serv__go"><ArrowRight size={20} aria-hidden="true" /></span></span>
   <span class="serv__n">{s.nombre}</span>
   <span class="serv__f">{s.frase}</span>
-  <span class="serv__p">Desde <b>{cop(s.desde)}</b>{s.unidad}{externo && <span class="sr"> (cotizar por WhatsApp)</span>}</span>
+  <span class="serv__p">Desde <b>{cop(s.desde)}</b>{s.unidad}</span>
 </a>

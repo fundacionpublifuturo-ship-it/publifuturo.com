@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import { Play, Check } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import WaIcono from '../components/WaIcono.astro';
+import Portada from '../components/Portada.astro';
+import Pasos from '../components/Pasos.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Cierre from '../components/Cierre.astro';
+import TarjetaServicio from '../components/TarjetaServicio.astro';
+import tablero from '../assets/img/sys-d-dashboard.webp';
+import facturas from '../assets/img/sys-d-facturas.webp';
+import pos from '../assets/img/sys-m-pos.webp';
+import { MENSAJE, SITIO, cop, wa } from '../data/sitio';
+import { SERVICIOS, type Pregunta } from '../data/servicios';
+import { faq, migas, oferta } from '../data/esquema';
+import type { NombreIcono } from '../data/iconos';
+const s = SERVICIOS.find((x) => x.slug === 'sistema-contable')!;
+const link = wa(MENSAJE.sistema);
+const modulos: [NombreIcono, string, string][] = [
+  ['carrito', 'Punto de venta', 'Venta guiada por teclado: cédula, producto, cantidad y cobro con Enter. Tres listas de precios, IVA por producto y pagos mixtos.'],
+  ['caja', 'Caja y cierres', 'Apertura y cierre con conteo de billetes y monedas, informes X y Z y semáforo de diferencias.'],
+  ['inventario', 'Inventario y kárdex', 'Existencias, mínimos, historial de cada movimiento, costo promedio ponderado y conteo físico.'],
+  ['personas', 'Terceros y cartera', 'Clientes y proveedores con NIT y dígito de verificación, cupos, créditos, separados y abonos.'],
+  ['cobros', 'Cobros pendientes', 'Fiados, créditos, separados y órdenes con saldo en un solo semáforo, con cobro por WhatsApp.'],
+  ['compras', 'Compras y proveedores', 'Compras de contado o a crédito, cuentas por pagar y costos que se actualizan solos.'],
+  ['montaje', 'Servicio técnico y garantías', 'Órdenes en un tablero por estados, anticipos, entrega con cobro y garantías.'],
+  ['mensaje', 'Campañas por WhatsApp', 'Mensajes listos para cobrar, avisar y promocionar a tus clientes con un clic.'],
+  ['grafica', 'Reportes y finanzas', 'Estados financieros y exportación a PDF, Excel y Word.'],
+];
+const base: [NombreIcono, string, string][] = [
+  ['paleta', 'Marca blanca', 'Tu logo y tus colores en todo el sistema, incluidos los PDF.'],
+  ['seguro', 'Perfiles y auditoría', 'Gerencia, caja y bodega con PIN y permisos distintos.'],
+  ['nube', 'Datos en la nube', 'Tu información disponible desde cualquier dispositivo.'],
+];
+const pasos = [
+  { titulo: 'Conversamos', texto: 'Entendemos cómo vendes, cobras y controlas hoy tu inventario.' },
+  { titulo: 'Configuramos', texto: 'Logo, colores, usuarios, perfiles y los módulos que necesitas.' },
+  { titulo: 'Cargamos', texto: 'Productos, clientes y proveedores, para arrancar con datos reales.' },
+  { titulo: 'Acompañamos', texto: 'Tu equipo aprende a usarlo y te apoyamos con los ajustes.' },
+];
+const preguntas: Pregunta[] = [
+  { p: '¿Emite factura electrónica ante la DIAN?', r: 'No directamente. El sistema genera documentos de control, como tiquete POS y notas crédito y débito. Si necesitas facturación electrónica oficial, hoy se hace con tu proveedor tecnológico autorizado; escríbenos y revisamos cómo encaja con tu operación.' },
+  { p: '¿Tengo que instalar algo?', r: 'No. Funciona desde el navegador, en computador, tableta o celular.' },
+  { p: '¿Dónde quedan mis datos?', r: 'Cada empresa tiene su propia base de datos en la nube, con acceso por usuario y PIN, perfiles con permisos distintos y registro de auditoría de lo que se hace.' },
+  { p: '¿Se puede adaptar a mi negocio?', r: 'Sí. Activamos o quitamos módulos y personalizamos logo, colores y reportes. Si además necesitas tienda web, la construimos conectada al sistema.' },
+  { p: '¿Cuánto cuesta?', r: 'Desde $200.000 al mes. Depende de los módulos y de si necesitas tienda web. Escríbenos y te cotizamos.' },
+];
+const desc = 'Punto de venta, inventario, caja, cartera, facturación y reportes en un solo sistema, con tu marca. Prueba la demo sin registrarte. Desde $200.000 al mes.';
+---
+<Base titulo="Sistema de inventario, caja y facturación para tiendas" descripcion={desc} datos={[oferta(s.nombre, desc, SITIO.url + '/sistema/', s.desde, true), migas(['Sistema', '/sistema/']), faq(preguntas)]}>
+  <Portada ruta={[['Servicios', '/servicios/'], ['Sistema']]} sobre="Sistema contable, administrativo y facturación" titulo="Todo tu negocio en un solo sistema." texto="Punto de venta, inventario, caja, cartera y reportes, con tu logo y tus colores. Pruébalo ahora, sin registrarte.">
+    <div class="fila entra" style="--d:.32s"><a class="btn" href="/demo.html"><Play size={18} aria-hidden="true" />Probar la demo</a><a class="btn btn--v" href={link} target="_blank" rel="noopener"><WaIcono />Pedir demo personalizada</a></div>
+    <p class="precio entra" style="--d:.42s">Desde <b>{cop(s.desde)}</b>{s.unidad}</p>
+    <div slot="visual" class="equipo entra" style="--d:.15s">
+      <div class="pc"><div class="pc__b"><i></i><i></i><i></i></div><Image src={tablero} alt="Tablero del sistema con ventas y caja del día, con datos de ejemplo" widths={[520, 900, 1400]} sizes="(max-width: 999px) 92vw, 640px" loading="eager" fetchpriority="high" /></div>
+      <div class="tel"><Image src={pos} alt="Punto de venta en el celular, con datos de ejemplo" widths={[260, 480]} sizes="200px" loading="eager" class="is-on" /></div>
+    </div>
+  </Portada>
+
+  <section class="sec" id="modulos"><div class="wrap">
+    <div class="cab" data-reveal><h2>Módulos que se activan según tu negocio.</h2><p>Si no manejas servicio técnico o mayoristas, simplemente no aparecen.</p></div>
+    <div class="bento">{modulos.map(([i, t, x], k) => <article class="card" data-reveal style={`--i:${k % 3}`}><span class="ico"><Icono n={i} t={24} /></span><h3>{t}</h3><p>{x}</p></article>)}</div>
+  </div></section>
+
+  <section class="sec hielo"><div class="wrap flujo">
+    <div data-reveal><h2>Cada documento, en orden y al día.</h2>
+      <ul class="checks"><li><Check size={20} aria-hidden="true" />Facturas POS con rango de numeración y control de resoluciones.</li><li><Check size={20} aria-hidden="true" />Anulaciones con reglas, notas crédito y débito.</li><li><Check size={20} aria-hidden="true" />Búsqueda por fecha, cliente, vendedor y medio de pago.</li><li><Check size={20} aria-hidden="true" />Exporta a PDF, Excel y Word.</li></ul>
+      <p class="ent">La facturación electrónica se integra cuando aplica y el negocio la requiere; su alcance se define en el anexo técnico.</p></div>
+    <div class="pc" data-reveal style="--i:2"><div class="pc__b"><i></i><i></i><i></i></div><Image src={facturas} alt="Pantalla de facturas y anulaciones, con datos de ejemplo" widths={[520, 900, 1400]} sizes="(max-width: 999px) 92vw, 580px" /></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="cab" data-reveal><h2>No vendemos un software enlatado.</h2><p>Partimos de un sistema probado y lo ajustamos a cómo vende, cobra y controla su inventario cada empresa. Lo usamos en tiendas de tecnología y lo adaptamos a otros comercios, como ferreterías y negocios de consumo.</p></div>
+    <div class="bento">{base.map(([i, t, x], k) => <article class="card" data-reveal style={`--i:${k}`}><span class="ico"><Icono n={i} t={24} /></span><h3>{t}</h3><p>{x}</p></article>)}</div>
+  </div></section>
+
+  <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2>Lo montamos sin parar tu negocio.</h2></div><Pasos lista={pasos} /></div></section>
+
+  <section class="sec"><div class="wrap"><div class="demo" data-luz data-reveal>
+    <div><h2>Una demo real, con datos de ejemplo.</h2><p>Vende, cobra, cierra caja y mira los reportes. Son 20 módulos con 14 días de operación. Lo que hagas se guarda solo en tu navegador y puedes reiniciarla cuando quieras.</p></div>
+    <a class="btn btn--claro" href="/demo.html"><Play size={18} aria-hidden="true" />Abrir la demo</a>
+  </div></div></section>
+
+  <section class="sec hielo"><div class="wrap faq-g"><h2 data-reveal>Preguntas frecuentes</h2><Preguntas lista={preguntas} /></div></section>
+  <section class="sec"><div class="wrap"><div class="cab" data-reveal><h2>También te puede servir.</h2></div><div class="rel">{['verificacion-pagos', 'desarrollo-web', 'automatizacion'].map((r) => <TarjetaServicio s={SERVICIOS.find((x) => x.slug === r)!} />)}</div></div></section>
+  <div class="aire"></div>
+  <Cierre titulo="Míralo con tu marca." texto="Cuéntanos tu negocio y te mostramos una demo personalizada. Sin compromiso." href={link} boton="Pedir mi demo" />
+  <script>if (document.documentElement.classList.contains('mov')) import('../scripts/perezoso');</script>
+</Base>

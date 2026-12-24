@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import WaIcono from '../components/WaIcono.astro';
+import Portada from '../components/Portada.astro';
+import { MENSAJE, SITIO, wa } from '../data/sitio';
+import { SERVICIOS } from '../data/servicios';
+import { migas } from '../data/esquema';
+const mapa = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Cra. 6 #18-49, Ibagué, Tolima, Colombia');
+---
+<Base titulo="Contacto · PubliFuturo en Ibagué, Tolima" descripcion="Escríbenos por WhatsApp al 312 842 2225 y un asesor te responde el mismo día hábil. Estamos en la Cra. 6 #18-49, Ibagué, Tolima." datos={[migas(['Contacto', '/contacto/'])]}>
+  <Portada ruta={[['Contacto']]} titulo="Hablemos de tu negocio." texto="Escríbenos por WhatsApp y un asesor te responde el mismo día hábil." />
+  <section class="sec hielo"><div class="wrap cont">
+    <form class="card form" data-contacto data-wa={SITIO.whatsapp} novalidate>
+      <h2>Cuéntanos qué necesitas</h2>
+      <p class="form__n">Armamos el mensaje y lo abrimos en tu WhatsApp. Esta página no guarda lo que escribes.</p>
+      <div class="campo"><label for="c-nombre">Tu nombre</label><input id="c-nombre" name="nombre" autocomplete="name" maxlength="80" required aria-describedby="e-nombre" /><p class="campo__e" id="e-nombre" hidden>Escribe tu nombre.</p></div>
+      <div class="campo"><label for="c-negocio">Tu negocio <small>(opcional)</small></label><input id="c-negocio" name="negocio" autocomplete="organization" maxlength="100" /></div>
+      <div class="campo"><label for="c-servicio">¿Qué te interesa?</label><select id="c-servicio" name="servicio"><option value="">Aún no sé, quiero asesoría</option>{SERVICIOS.map((s) => <option>{s.nombre}</option>)}</select></div>
+      <div class="campo"><label for="c-mensaje">Cuéntanos un poco <small>(opcional)</small></label><textarea id="c-mensaje" name="mensaje" rows="4" maxlength="600"></textarea></div>
+      <button class="btn" type="submit"><WaIcono />Continuar en WhatsApp</button>
+      <p class="form__n" role="status" data-estado></p>
+      <noscript><p>Escríbenos directamente al <a class="enl" href={wa(MENSAJE.general)}>{SITIO.telefono}</a>.</p></noscript>
+    </form>
+    <div class="cont__d">
+      <a class="card dato" href={wa(MENSAJE.general)} target="_blank" rel="noopener"><span class="ico"><WaIcono /></span><span><b>WhatsApp</b>{SITIO.telefono}</span></a>
+      <a class="card dato" href={`mailto:${SITIO.correo}`}><span class="ico"><Icono n="correo" t={24} /></span><span><b>Correo</b>{SITIO.correo}</span></a>
+      <a class="card dato" href={mapa} target="_blank" rel="noopener"><span class="ico"><Icono n="lugar" t={24} /></span><span><b>Sede</b>{SITIO.direccion}, {SITIO.ciudad}<small>Abrir en Google Maps</small></span></a>
+      <div class="card dato"><span class="ico"><Icono n="hora" t={24} /></span><span><b>Horario</b>{SITIO.horario.map((h) => <>{h}<br /></>)}</span></div>
+    </div>
+  </div></section>
+  <script>
+    const f = document.querySelector<HTMLFormElement>('[data-contacto]')!, err = document.getElementById('e-nombre')!, nom = f.elements.namedItem('nombre') as HTMLInputElement;
+    const marca = (mal: boolean) => { err.hidden = !mal; nom.setAttribute('aria-invalid', String(mal)); };
+    nom.addEventListener('input', () => { if (nom.value.trim()) marca(false); });
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(f), v = (k: string) => String(d.get(k) ?? '').trim().replace(/\*/g, '');
+      if (!v('nombre')) { marca(true); nom.focus(); return; }
+      const m = ['¡Hola *PubliFuturo*! 👋', '', `Soy *${v('nombre')}*${v('negocio') ? ` de *${v('negocio')}*` : ''}.`, v('servicio') ? `Me interesa: *${v('servicio')}*.` : 'Quiero *asesoría* para saber qué necesito.', ...(v('mensaje') ? ['', `📝 ${v('mensaje')}`] : [])].join('\n');
+      const url = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(m)}`;
+      f.querySelector('[data-estado]')!.textContent = 'Abrimos WhatsApp con tu mensaje listo. Solo falta que lo envíes.';
+      open(url, '_blank', 'noopener');
+    });
+  </script>
+</Base>
