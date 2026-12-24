@@ -1,22 +1,24 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { ARTICULOS } from '../../data/articulos';
+import { aHtml } from '../../data/texto';
 import Base from '../../layouts/Base.astro';
 import Portada from '../../components/Portada.astro';
 import TarjetaServicio from '../../components/TarjetaServicio.astro';
 import { SITIO } from '../../data/sitio';
 import { SERVICIOS } from '../../data/servicios';
 import { migas } from '../../data/esquema';
-export const getStaticPaths = async () => (await getCollection('recursos')).map((d) => ({ params: { slug: d.id }, props: { d } }));
+export const getStaticPaths = () => ARTICULOS.map((d) => ({ params: { slug: d.id }, props: { d } }));
 const { d } = Astro.props;
-const { Content } = await render(d);
-const url = `/recursos/${d.id}/`, fecha = d.data.fecha.toISOString().slice(0, 10), org = { '@id': SITIO.url + '/#organizacion' };
-const s = SERVICIOS.find((x) => x.slug === d.data.servicio)!;
-const datos = [{ '@type': 'Article', headline: d.data.titulo, description: d.data.descripcion, datePublished: fecha, inLanguage: 'es-CO', mainEntityOfPage: SITIO.url + url, image: SITIO.url + '/og.jpg', author: org, publisher: org }, migas(['Recursos', '/recursos/'], [d.data.titulo, url])];
+const Content = d.entrada ? (await render(d.entrada)).Content : null;
+const url = `/recursos/${d.id}/`, fecha = d.fecha, org = { '@id': SITIO.url + '/#organizacion' };
+const s = SERVICIOS.find((x) => x.slug === d.servicio) ?? SERVICIOS[0];
+const datos = [{ '@type': 'Article', headline: d.titulo, description: d.descripcion, datePublished: fecha, inLanguage: 'es-CO', mainEntityOfPage: SITIO.url + url, image: SITIO.url + '/og.jpg', author: org, publisher: org }, migas(['Recursos', '/recursos/'], [d.titulo, url])];
 ---
-<Base titulo={`${d.data.seo} · PubliFuturo`} descripcion={d.data.descripcion} datos={datos} tipo="article">
-  <Portada ruta={[['Recursos', '/recursos/'], ['Artículo']]} titulo={d.data.titulo} texto={d.data.descripcion} compacta />
+<Base titulo={`${d.seo} · PubliFuturo`} descripcion={d.descripcion} datos={datos} tipo="article">
+  <Portada ruta={[['Recursos', '/recursos/'], ['Artículo']]} titulo={d.titulo} texto={d.descripcion} compacta />
   <section class="sec sec--t"><div class="wrap art">
-    <article class="prosa"><Content /></article>
+    <article class="prosa">{Content ? <Content /> : <Fragment set:html={aHtml(d.cuerpo!)} />}</article>
     <aside><h2>Te puede ayudar</h2><TarjetaServicio s={s} /></aside>
   </div></section>
 </Base>

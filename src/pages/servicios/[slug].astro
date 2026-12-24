@@ -1,5 +1,7 @@
 ---
 import { Image } from 'astro:assets';
+import { ArrowRight } from '@lucide/astro';
+import { CURSOS } from '../../data/remoto';
 import Base from '../../layouts/Base.astro';
 import Icono from '../../components/Icono.astro';
 import WaIcono from '../../components/WaIcono.astro';
@@ -57,6 +59,8 @@ const portada = p.imagen ?? f?.imagen;
       <p class="pedido__t" style="--k:3"><span>Total</span><span>{cop(total)}</span></p></div>
       <p class="burbuja" style="--k:5"><WaIcono />Hola, quiero confirmar este pedido.</p></div>
   </div></section>}
+
+  {s.slug === 'cursos' && CURSOS.length > 0 && <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2>Cursos disponibles.</h2></div><div class="recs recs--c">{CURSOS.map((c) => <a class="card rec" href={`/cursos/${c.slug}/`} data-luz><h3>{c.nombre}</h3><p>{c.resumen}</p><span class="rec__m">{c.horas} horas{c.precio > 0 && ` · ${cop(c.precio)}`}<ArrowRight size={18} aria-hidden="true" /></span></a>)}</div></div></section>}
 
   {f && <section class="sec hielo"><div class="wrap flujo">
     <div data-reveal><h2>{f.titulo}</h2><p class="ent">{f.texto}</p><ol>{f.pasos.map((x) => <li>{x}</li>)}</ol></div>

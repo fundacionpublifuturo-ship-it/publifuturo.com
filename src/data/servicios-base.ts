@@ -1,4 +1,4 @@
-// Fuente única de los servicios: textos, precios, preguntas e imágenes se cambian solo aquí.
+// Textos, precios, preguntas e imágenes de partida. Lo que se publique desde el portal se aplica encima (ver servicios.ts).
 import type { NombreIcono } from './iconos';
 import ai01 from '../assets/img/ai-01.webp';
 import ai02 from '../assets/img/ai-02.webp';
@@ -32,7 +32,7 @@ export type Servicio = {
 
 export const NECESIDADES = ['Vender en línea', 'Administrar mi negocio', 'Conseguir clientes', 'Crear contenido', 'Aprender'];
 
-export const SERVICIOS: Servicio[] = [
+export const SERVICIOS_BASE: Servicio[] = [
   {
     slug: 'desarrollo-web', nombre: 'Desarrollo web', corto: 'Desarrollo web', frase: 'Páginas, tiendas y sistemas a la medida.', desde: 300000, unidad: '/mes', icono: 'web', necesidad: 'Vender en línea',
     pagina: {

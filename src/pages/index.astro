@@ -23,6 +23,7 @@ import cobros from '../assets/img/sys-m-cobros.webp';
 import reportes from '../assets/img/sys-m-reportes.webp';
 import bga from '../assets/img/caso-electronics-bga.webp';
 import { MENSAJE, MISION, PILARES, SITIO, VISION, wa } from '../data/sitio';
+import { REMOTO } from '../data/remoto';
 import { SERVICIOS, enlace, type Pregunta } from '../data/servicios';
 import type { NombreIcono } from '../data/iconos';
 
@@ -39,7 +40,7 @@ const modulos: { i: NombreIcono; n: string; t: string; img: ImageMetadata }[] = 
   { i: 'cobros', n: 'Cobros pendientes', t: 'Semáforo de vencimientos y cobro por WhatsApp.', img: cobros },
   { i: 'grafica', n: 'Reportes', t: 'Estados financieros que exportas a PDF, Excel y Word.', img: reportes },
 ];
-const preguntas: Pregunta[] = [
+const preguntas: Pregunta[] = REMOTO.inicio.find((x: any) => x.slug === 'preguntas')?.preguntas ?? [
   { p: '¿Los precios son fijos?', r: 'Son valores «desde» y se ajustan al alcance de cada negocio. Nos cuentas tu caso por WhatsApp y te enviamos una propuesta con alcance y precio.' },
   { p: '¿Puedo probar el sistema antes de contratar?', r: 'Sí. La demo está abierta, sin registro y con datos de ejemplo. Puedes vender, cobrar, cerrar caja y ver reportes.' },
   { p: '¿El sistema incluye facturación electrónica?', r: 'Se integra cuando aplica y tu negocio la requiere. Su alcance queda definido en el anexo técnico de la propuesta.' },

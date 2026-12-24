@@ -7,8 +7,9 @@ import Icono from './Icono.astro';
 import WaIcono from './WaIcono.astro';
 import Redes from './Redes.astro';
 import { MENSAJE, wa } from '../data/sitio';
+import { REMOTO } from '../data/remoto';
 import { SERVICIOS, enlace } from '../data/servicios';
-const nav = [['/sistema/', 'Sistema'], ['/#casos', 'Casos'], ['/nosotros/', 'Nosotros'], ['/recursos/', 'Recursos'], ['/contacto/', 'Contacto']];
+const nav = [['/sistema/', 'Sistema'], [REMOTO.casos.length ? '/casos/' : '/#casos', 'Casos'], ['/nosotros/', 'Nosotros'], ['/recursos/', 'Recursos'], ['/contacto/', 'Contacto']];
 ---
 <header class="top" data-top>
   <div class="wrap top__in">

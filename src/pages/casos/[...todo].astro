@@ -1,0 +1,21 @@
+---
+// Solo existe si hay casos publicados desde el portal, con autorización del cliente.
+import { Check } from '@lucide/astro';
+import Base from '../../layouts/Base.astro';
+import Portada from '../../components/Portada.astro';
+import Cierre from '../../components/Cierre.astro';
+import { REMOTO } from '../../data/remoto';
+import { MENSAJE, wa } from '../../data/sitio';
+import { migas } from '../../data/esquema';
+const casos = REMOTO.casos;
+export const getStaticPaths = () => (REMOTO.casos.length ? [{ params: { todo: undefined } }] : []);
+const seguro = (u?: string) => (/^https:\/\//.test(u || '') ? u : undefined);
+---
+<Base titulo="Casos y clientes · PubliFuturo" descripcion="Proyectos reales de PubliFuturo: tiendas, páginas y sistemas que ya usan negocios colombianos." datos={[migas(['Casos', '/casos/'])]}>
+  <Portada ruta={[['Casos']]} titulo="Negocios reales, trabajo real." texto="Proyectos publicados con autorización de cada cliente." />
+  {casos.map((c: any, i: number) => <section class:list={['sec', { hielo: i % 2 }]}><div class="wrap flujo">
+    <div data-reveal><h2>{c.cliente}</h2>{c.ciudad && <p class="ent">{c.ciudad}</p>}<p class="ent">{c.descripcion}</p>{c.puntos?.length > 0 && <ul class="checks">{c.puntos.map((p: string) => <li><Check size={20} aria-hidden="true" />{p}</li>)}</ul>}{seguro(c.url) && <p style="margin-top:24px"><a class="btn btn--b" href={c.url} target="_blank" rel="noopener">Ver el proyecto</a></p>}</div>
+    {c.imagen && <img class="caso__i" src={`/medios/${c.slug}.webp`} alt={`Proyecto de ${c.cliente}`} loading="lazy" />}
+  </div></section>)}
+  <div class="aire"></div><Cierre titulo="El próximo puede ser el tuyo." texto="Cuéntanos qué necesitas." href={wa(MENSAJE.general)} boton="Escribir por WhatsApp" />
+</Base>

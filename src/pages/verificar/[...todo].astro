@@ -1,0 +1,37 @@
+---
+// Verificación pública de certificados. Solo existe con PUBLIC_VERIFICAR=1 y la base conectada.
+import Base from '../../layouts/Base.astro';
+import Portada from '../../components/Portada.astro';
+import { MENSAJE, SITIO, wa } from '../../data/sitio';
+import { migas } from '../../data/esquema';
+export const getStaticPaths = () => (import.meta.env.PUBLIC_VERIFICAR === '1' && import.meta.env.PUBLIC_SUPABASE_URL ? [{ params: { todo: undefined } }] : []);
+---
+<Base titulo="Verificar un certificado · PubliFuturo" descripcion="Confirma si un certificado de la Fundación PubliFuturo Colombia es auténtico con el código que aparece impreso en él." datos={[migas(['Verificar certificado', '/verificar/'])]}>
+  <Portada ruta={[['Verificar certificado']]} titulo="¿Es auténtico este certificado?" texto="Escribe el código que aparece junto al sello. Empieza por PF y tiene 12 letras y números." />
+  <section class="sec hielo"><div class="wrap ver">
+    <form class="card form" data-ver data-api={import.meta.env.PUBLIC_SUPABASE_URL} data-llave={import.meta.env.PUBLIC_SUPABASE_KEY} novalidate><div class="campo"><label for="v-codigo">Código del certificado</label><input id="v-codigo" name="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required /></div><button class="btn" type="submit">Verificar</button></form>
+    <div data-res role="status"></div>
+    <p class="form__n">¿Tu certificado no tiene código? También lo confirmamos: <a class="enl enl--l" href={wa(MENSAJE.general)} target="_blank" rel="noopener">escríbenos al {SITIO.telefono}</a>.</p>
+  </div></section>
+  <script>
+    const f = document.querySelector<HTMLFormElement>('[data-ver]')!, r = document.querySelector<HTMLElement>('[data-res]')!, i = f.elements.namedItem('codigo') as HTMLInputElement;
+    const pon = (clase: string, titulo: string, filas: [string, string][] = [], nota = '') => {
+      const c = document.createElement('div'); c.className = 'card res ' + clase; const h = document.createElement('h2'); h.textContent = titulo; c.append(h);
+      if (nota) { const p = document.createElement('p'); p.textContent = nota; c.append(p); }
+      if (filas.length) { const d = document.createElement('dl'); for (const [a, b] of filas) { const t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); } c.append(d); }
+      r.replaceChildren(c);
+    };
+    async function ver() {
+      const codigo = i.value.trim().toUpperCase(); if (!codigo) return i.focus();
+      const b = f.querySelector('button')!; b.disabled = true;
+      try {
+        const x = await fetch(f.dataset.api + '/rest/v1/rpc/verificar_certificado', { method: 'POST', headers: { 'content-type': 'application/json', apikey: f.dataset.llave! }, body: JSON.stringify({ p_codigo: codigo }) }); if (!x.ok) throw 0;
+        const d = await x.json(); if (!d) pon('res--no', 'No encontramos ese código.', [], 'Revisa que esté completo. Si el problema sigue, escríbenos.');
+        else if (d.anulado) pon('res--no', 'Este certificado fue anulado.', [['Código', d.codigo]], 'La Fundación lo dejó sin validez.');
+        else pon('res--si', 'Certificado auténtico.', [['A nombre de', d.nombre], ['Documento', d.documento], ['Curso', d.curso], ['Horas cursadas', `${d.horas} de ${d.horas_programa}`], ['Expedido', new Date(d.fecha + 'T12:00:00').toLocaleDateString('es-CO', { dateStyle: 'long' })], ['Código', d.codigo]]);
+      } catch { pon('res--no', 'No pudimos verificar ahora.', [], 'Inténtalo de nuevo en un momento.'); } finally { b.disabled = false; }
+    }
+    f.addEventListener('submit', (e) => { e.preventDefault(); ver(); });
+    const c = new URLSearchParams(location.search).get('c'); if (c) { i.value = c.slice(0, 20); ver(); }
+  </script>
+</Base>

@@ -1,0 +1,25 @@
+---
+import { Check } from '@lucide/astro';
+import Base from '../../layouts/Base.astro';
+import Portada from '../../components/Portada.astro';
+import WaIcono from '../../components/WaIcono.astro';
+import Cierre from '../../components/Cierre.astro';
+import { SITIO, cop, wa } from '../../data/sitio';
+import { CURSOS, type Curso } from '../../data/remoto';
+import { migas } from '../../data/esquema';
+export const getStaticPaths = () => CURSOS.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+interface Props { c: Curso }
+const { c } = Astro.props;
+const MOD = { presencial: 'Presencial', virtual: 'Virtual', mixta: 'Presencial y virtual' }, desc = (c.resumen || `Curso ${c.nombre} de ${c.horas} horas en PubliFuturo, Ibagué.`).slice(0, 165);
+const link = wa(`¡Hola *PubliFuturo*! 🎓\n\nQuiero inscribirme en el curso *${c.nombre}*.\n\n¿Me cuentan *fechas* y *cómo reservar mi cupo*? 🙌`);
+const datos = [{ '@type': 'Course', name: c.nombre, description: desc, provider: { '@id': SITIO.url + '/#organizacion' }, hasCourseInstance: { '@type': 'CourseInstance', courseMode: { presencial: 'Onsite', virtual: 'Online', mixta: 'Blended' }[c.modalidad], courseWorkload: `PT${Math.round(c.horas)}H` }, ...(c.precio > 0 ? { offers: { '@type': 'Offer', category: 'Paid', price: c.precio, priceCurrency: 'COP' } } : {}) }, migas(['Servicios', '/servicios/'], ['Cursos', '/servicios/cursos/'], [c.nombre, `/cursos/${c.slug}/`])];
+---
+<Base titulo={`${c.nombre} · Curso en PubliFuturo`} descripcion={desc} datos={datos}>
+  <Portada ruta={[['Servicios', '/servicios/'], ['Cursos', '/servicios/cursos/'], [c.nombre]]} sobre="Curso" titulo={c.nombre} texto={c.resumen || undefined}>
+    <ul class="tags entra" style="--d:.26s"><li>{c.horas} horas</li><li>{MOD[c.modalidad]}</li></ul>
+    <div class="fila entra" style="--d:.32s"><a class="btn" href={link} target="_blank" rel="noopener"><WaIcono />Reservar por WhatsApp</a></div>
+    {c.precio > 0 && <p class="precio entra" style="--d:.42s"><b>{cop(c.precio)}</b></p>}
+  </Portada>
+  {c.modulos.length > 0 && <section class="sec"><div class="wrap"><div class="cab" data-reveal><h2>Lo que vas a aprender.</h2></div><ul class="checks checks--2">{c.modulos.map((m) => <li><Check size={20} aria-hidden="true" />{m}</li>)}</ul></div></section>}
+  <div class="aire"></div><Cierre titulo="Reserva tu cupo." texto="Te contamos fechas, horario y forma de pago." href={link} boton="Escribir por WhatsApp" />
+</Base>

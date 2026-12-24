@@ -26,7 +26,7 @@ import { SERVICIOS, enlace } from '../data/servicios';
         </ul>
       </div>
     </div>
-    <nav class="pie__n" aria-label="Enlaces del pie">{[["/nosotros/", "Nosotros"], ["/recursos/", "Recursos"], ["/contacto/", "Contacto"], ["/legal/datos-personales/", "Tratamiento de datos"], ["/legal/terminos/", "Términos"], ["/legal/cookies/", "Cookies"]].map(([h, t]) => <a href={h}>{t}</a>)}{MIDE && <button type="button" data-consentir>Preferencias de cookies</button>}</nav>
+    <nav class="pie__n" aria-label="Enlaces del pie">{[["/nosotros/", "Nosotros"], ["/recursos/", "Recursos"], ["/contacto/", "Contacto"], ...(import.meta.env.PUBLIC_VERIFICAR === '1' ? [["/verificar/", "Verificar certificado"]] : []), ["/legal/datos-personales/", "Tratamiento de datos"], ["/legal/terminos/", "Términos"], ["/legal/cookies/", "Cookies"]].map(([h, t]) => <a href={h}>{t}</a>)}{MIDE && <button type="button" data-consentir>Preferencias de cookies</button>}</nav>
     <p class="pie__l">© {new Date().getFullYear()} {SITIO.legal}. Todos los derechos reservados.</p>
   </div>
 </footer>
