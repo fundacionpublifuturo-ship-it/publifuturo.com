@@ -10,7 +10,7 @@ import { REDES, SITIO } from '../data/sitio';
 interface Props { titulo: string; descripcion: string; datos?: object[]; indexar?: boolean; tipo?: 'website' | 'article' }
 const { titulo, descripcion, datos = [], indexar = true, tipo = 'website' } = Astro.props;
 const canonica = new URL(Astro.url.pathname, SITIO.url).href;
-const og = SITIO.url + '/og.jpg';
+const og = SITIO.url + '/og-portada.jpg';
 const negocio = {
   '@type': ['ProfessionalService', 'NGO'], '@id': SITIO.url + '/#organizacion', name: SITIO.nombre, legalName: SITIO.legal, url: SITIO.url, image: og, logo: SITIO.url + '/apple-touch-icon.png',
   telephone: '+' + SITIO.whatsapp, email: SITIO.correo, sameAs: REDES.map((r) => r.url),
@@ -39,7 +39,7 @@ const grafo = JSON.stringify({ '@context': 'https://schema.org', '@graph': [nego
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonica} />
-    <meta property="og:image" content={og} />
+    <meta property="og:image" content={og} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="PubliFuturo: hacemos crecer tu negocio digital." />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('mov');</script>
     <script is:inline type="application/ld+json" set:html={grafo} />

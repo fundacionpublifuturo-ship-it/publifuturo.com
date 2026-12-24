@@ -13,7 +13,7 @@ const { d } = Astro.props;
 const Content = d.entrada ? (await render(d.entrada)).Content : null;
 const url = `/recursos/${d.id}/`, fecha = d.fecha, org = { '@id': SITIO.url + '/#organizacion' };
 const s = SERVICIOS.find((x) => x.slug === d.servicio) ?? SERVICIOS[0];
-const datos = [{ '@type': 'Article', headline: d.titulo, description: d.descripcion, datePublished: fecha, inLanguage: 'es-CO', mainEntityOfPage: SITIO.url + url, image: SITIO.url + '/og.jpg', author: org, publisher: org }, migas(['Recursos', '/recursos/'], [d.titulo, url])];
+const datos = [{ '@type': 'Article', headline: d.titulo, description: d.descripcion, datePublished: fecha, inLanguage: 'es-CO', mainEntityOfPage: SITIO.url + url, image: SITIO.url + '/og-portada.jpg', author: org, publisher: org }, migas(['Recursos', '/recursos/'], [d.titulo, url])];
 ---
 <Base titulo={`${d.seo} · PubliFuturo`} descripcion={d.descripcion} datos={datos} tipo="article">
   <Portada ruta={[['Recursos', '/recursos/'], ['Artículo']]} titulo={d.titulo} texto={d.descripcion} compacta />
