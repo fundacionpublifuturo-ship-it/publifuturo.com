@@ -1,0 +1,9 @@
+---
+import Portal from '../../layouts/Portal.astro';
+---
+<Portal titulo="Usuarios">
+  <header class="cabz"><div><h1>Usuarios y permisos</h1><p class="sub">Cada persona entra con su correo y ve solo lo de su rol.</p></div><button type="button" class="bt" data-nuevo ><svg class="ic" aria-hidden="true"><use href="#i-mas"></use></svg>Autorizar persona</button></header>
+  <div class="tj" data-lista></div>
+  <section class="caja" style="margin-top:24px"><h2>Qué ve cada rol</h2><dl class="roles" data-roles-info></dl></section>
+  <script>import '../../scripts/portal/usuarios';</script>
+</Portal>

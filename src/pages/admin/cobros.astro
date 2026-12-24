@@ -1,0 +1,10 @@
+---
+import Portal from '../../layouts/Portal.astro';
+---
+<Portal titulo="Cobros">
+  <header class="cabz"><div><h1>Cobros</h1></div><div class="fila"><button type="button" class="bt bt--b" data-plan>Nueva mensualidad</button><button type="button" class="bt" data-nuevo ><svg class="ic" aria-hidden="true"><use href="#i-mas"></use></svg>Nuevo cobro</button></div></header>
+  <div class="kpis kpis--3" data-kpis></div>
+  <div class="barra2"><div class="filtros" data-filtros role="group" aria-label="Situación"></div><label class="busca"><span class="sr">Buscar por cliente o concepto</span><svg class="ic" aria-hidden="true"><use href="#i-buscar"></use></svg><input type="search" data-busca placeholder="Buscar por cliente o concepto" /></label></div>
+  <div class="tj" data-lista></div>
+  <script>import '../../scripts/portal/cobros';</script>
+</Portal>

@@ -1,0 +1,48 @@
+---
+// Portal privado: sin cabecera pública y sin indexar. Todo lo que se ve sale de la base según el rol.
+import '@fontsource-variable/outfit/wght.css';
+import '@fontsource-variable/inter/wght.css';
+import '../styles/portal.css';
+import { LayoutDashboard, Inbox, Users, FileText, FolderKanban, Wallet, UserCog, Building2, LogOut, Menu, X, Plus, Search, Phone, MessageCircle, Pencil, Trash2, Check, Printer, ArrowLeft, Link, CalendarDays, Ban, Send } from '@lucide/astro';
+import blanco from '../assets/img/logo-white.webp';
+import { Image } from 'astro:assets';
+interface Props { titulo: string; publico?: boolean }
+const { titulo, publico = false } = Astro.props;
+const nav = [
+  ['/admin/inicio/', 'Inicio', LayoutDashboard, ''], ['/admin/prospectos/', 'Prospectos', Inbox, 'direccion comercial'], ['/admin/clientes/', 'Clientes', Users, 'direccion comercial cartera'],
+  ['/admin/cotizaciones/', 'Cotizaciones', FileText, 'direccion comercial cartera'], ['/admin/proyectos/', 'Proyectos', FolderKanban, 'direccion comercial produccion'], ['/admin/cobros/', 'Cobros', Wallet, 'direccion cartera'],
+  ['/admin/usuarios/', 'Usuarios', UserCog, 'direccion'], ['/admin/empresa/', 'Empresa', Building2, 'direccion'],
+] as const;
+const padre: Record<string, string> = { '/admin/cliente/': '/admin/clientes/', '/admin/cotizacion/': '/admin/cotizaciones/', '/admin/proyecto/': '/admin/proyectos/' };
+const aqui = Astro.url.pathname.replace(/\/?$/, '/');
+const iconos = { cerrar: X, mas: Plus, buscar: Search, llamar: Phone, chat: MessageCircle, editar: Pencil, borrar: Trash2, listo: Check, imprimir: Printer, volver: ArrowLeft, enlace: Link, fecha: CalendarDays, anular: Ban, enviar: Send };
+---
+<!doctype html>
+<html lang="es-CO" class={publico ? 'listo' : undefined}>
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" /><title>{titulo} · Portal PubliFuturo</title>
+    <link rel="icon" href="/favicon.png" type="image/png" /><meta name="theme-color" content="#00012E" />
+  </head>
+  <body class:list={{ pub: publico }}>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">{Object.entries(iconos).map(([k, I]) => <symbol id={`i-${k}`} viewBox="0 0 24 24"><I size={24} /></symbol>)}</svg>
+    {publico ? <slot /> : <>
+      <a class="salto" href="#contenido">Saltar al contenido</a>
+      <header class="barra"><a href="/admin/inicio/" aria-label="Inicio del portal"><Image src={blanco} alt="PubliFuturo" width={124} height={22} densities={[1, 2]} loading="eager" /></a><button type="button" class="bi" data-menu aria-expanded="false" aria-controls="lateral" aria-label="Menú"><Menu size={24} aria-hidden="true" /></button></header>
+      <aside class="lat" id="lateral">
+        <a href="/admin/inicio/" class="lat__l" aria-label="Inicio del portal"><Image src={blanco} alt="PubliFuturo" width={136} height={24} densities={[1, 2]} loading="eager" /></a>
+        <nav aria-label="Portal">{nav.map(([u, t, I, r]) => <a href={u} data-roles={r || undefined} aria-current={(padre[aqui] || aqui) === u ? 'page' : undefined}><I size={20} aria-hidden="true" />{t}</a>)}</nav>
+        <div class="lat__u"><p><b data-nombre></b><span data-rol></span></p><button type="button" class="bi" data-salir aria-label="Cerrar sesión"><LogOut size={20} aria-hidden="true" /></button></div>
+      </aside>
+      <main id="contenido" tabindex="-1"><slot /></main>
+    </>}
+    <p class="aviso" data-aviso role="status" aria-live="polite"></p>
+    {!publico && <script>
+      import { sb } from '../scripts/portal/base';
+      document.querySelector('[data-salir]')!.addEventListener('click', async () => { await sb.auth.signOut({ scope: 'local' }); location.replace('/admin/'); });
+      const b = document.querySelector<HTMLElement>('[data-menu]')!; const abre = (v: boolean) => { document.documentElement.classList.toggle('menu', v); b.setAttribute('aria-expanded', String(v)); };
+      b.addEventListener('click', () => abre(!document.documentElement.classList.contains('menu')));
+      document.getElementById('contenido')!.addEventListener('click', () => abre(false)); addEventListener('keydown', (e) => { if (e.key === 'Escape') abre(false); });
+    </script>}
+  </body>
+</html>

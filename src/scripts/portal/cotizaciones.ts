@@ -1,0 +1,9 @@
+import { $, cop, COTIZACION, dato, entrar, etiqueta, fecha, h, intentar, pintar, sb, vacio } from './base';
+await entrar('direccion', 'comercial', 'cartera');
+let L: any[] = [], est = ''; const caja = $('[data-lista]'), busca = $<HTMLInputElement>('[data-busca]'), fil = $('[data-filtros]');
+const valor = (x: any) => h`${+x.total_unico ? cop(x.total_unico) : ''}${+x.total_unico && +x.total_mensual ? h`<br />` : ''}${+x.total_mensual ? h`${cop(x.total_mensual)} al mes` : ''}`;
+function ver() { const t = busca.value.toLowerCase(), l = L.filter((x) => (!est || x.estado === est) && (!t || [x.numero, x.destinatario, x.titulo].join(' ').toLowerCase().includes(t)));
+  pintar(fil, [['', 'Todas'], ...Object.entries(COTIZACION)].map(([k, n]) => h`<button type="button" data-k="${k}" aria-pressed="${String(k === est)}">${n}</button>`));
+  pintar(caja, l.length ? h`<table class="tb"><thead><tr><th>Cotización</th><th>Para</th><th>Fecha</th><th>Estado</th><th class="num">Valor</th></tr></thead><tbody>${l.map((x) => h`<tr><td><a href="/admin/cotizacion/?id=${x.id}"><b>${x.titulo}</b></a><small>${x.numero || 'Sin número'}</small></td><td data-t="Para">${x.destinatario}</td><td data-t="Fecha">${fecha(x.fecha)}</td><td data-t="Estado">${etiqueta(x.vencida ? 'vencido' : x.estado, x.vencida ? 'Vigencia vencida' : COTIZACION[x.estado])}</td><td class="num" data-t="Valor"><span>${valor(x)}</span></td></tr>`)}</tbody></table>` : vacio(L.length ? 'Nada coincide con el filtro.' : 'Todavía no hay cotizaciones.')); }
+fil.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-k]'); if (b) { est = b.dataset.k!; ver(); $<HTMLElement>(`[data-k="${est}"]`, fil).focus(); } }); busca.addEventListener('input', ver);
+await intentar(async () => { L = await dato(sb.from('v_cotizaciones').select('*').order('creado_en', { ascending: false }).limit(500)); ver(); });

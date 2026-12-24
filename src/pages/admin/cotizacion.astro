@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import Portal from '../../layouts/Portal.astro';
+import color from '../../assets/img/logo-color.webp';
+---
+<Portal titulo="Cotización">
+  <div data-doc></div>
+  <template data-logo><Image src={color} alt="PubliFuturo" width={190} height={33} densities={[1, 2]} loading="eager" /></template>
+  <script>import '../../scripts/portal/cotizacion';</script>
+</Portal>

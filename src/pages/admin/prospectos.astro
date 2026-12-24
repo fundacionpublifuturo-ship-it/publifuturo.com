@@ -1,0 +1,9 @@
+---
+import Portal from '../../layouts/Portal.astro';
+---
+<Portal titulo="Prospectos">
+  <header class="cabz"><div><h1>Prospectos</h1><p class="sub">Quién preguntó, en qué va y cuándo volver a escribirle.</p></div><button type="button" class="bt" data-nuevo ><svg class="ic" aria-hidden="true"><use href="#i-mas"></use></svg>Nuevo prospecto</button></header>
+  <div class="barra2"><label class="busca"><span class="sr">Buscar por nombre, negocio o teléfono</span><svg class="ic" aria-hidden="true"><use href="#i-buscar"></use></svg><input type="search" data-busca placeholder="Buscar por nombre, negocio o teléfono" /></label></div>
+  <div class="tablero" data-lista tabindex="0" role="group" aria-label="Prospectos por etapa"></div>
+  <script>import '../../scripts/portal/prospectos';</script>
+</Portal>

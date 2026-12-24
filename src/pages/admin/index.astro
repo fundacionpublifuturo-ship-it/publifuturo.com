@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import Portal from '../../layouts/Portal.astro';
+import blanco from '../../assets/img/logo-white.webp';
+import robot from '../../assets/img/robot.webp';
+---
+<Portal titulo="Entrar" publico>
+  <main class="acc">
+    <div class="acc__m"><Image src={blanco} alt="PubliFuturo" width={190} height={34} densities={[1, 2]} loading="eager" /><Image src={robot} alt="" widths={[360, 640]} sizes="380px" loading="eager" class="acc__r" /><p>Del primer mensaje al último pago, en un solo lugar.</p></div>
+    <div class="acc__f"><div class="acc__c" data-panel>
+      <h1>Portal PubliFuturo</h1><p class="sub" data-sub>Entra con el correo que Dirección autorizó.</p>
+      <form data-paso="clave" class="cps1" novalidate>
+        <div class="cp"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="username" required /></div>
+        <div class="cp"><label for="clave">Contraseña</label><input id="clave" name="clave" type="password" autocomplete="current-password" required /></div>
+        <button class="bt" type="submit">Entrar</button><button class="enl" type="button" data-olvido>Olvidé mi contraseña</button>
+      </form>
+      <form data-paso="nuevo" class="cps1" hidden novalidate>
+        <p>Tu rol maneja información sensible. Escanea este código con Google Authenticator, Microsoft Authenticator o similar.</p>
+        <img data-qr alt="Código QR para la aplicación de autenticación" width="190" height="190" class="qr" /><p class="cp__a">¿No puedes escanear? Escribe esta clave: <code data-secreto></code></p>
+      </form>
+      <form data-paso="codigo" class="cps1" hidden novalidate>
+        <div class="cp"><label for="codigo">Código de 6 dígitos</label><input id="codigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required class="cod" /></div>
+        <button class="bt" type="submit">Verificar</button><button class="enl" type="button" data-otra>Usar otra cuenta</button>
+      </form>
+      <p class="vent__e" role="alert" data-error hidden></p>
+    </div></div>
+  </main>
+  <script>import '../../scripts/portal/acceso';</script>
+</Portal>

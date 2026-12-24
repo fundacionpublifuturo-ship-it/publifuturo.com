@@ -1,0 +1,9 @@
+---
+import Portal from '../../layouts/Portal.astro';
+---
+<Portal titulo="Proyectos">
+  <header class="cabz"><div><h1>Proyectos</h1></div><button type="button" class="bt" data-nuevo data-roles="direccion"><svg class="ic" aria-hidden="true"><use href="#i-mas"></use></svg>Nuevo proyecto</button></header>
+  <div class="barra2"><div class="filtros" data-filtros role="group" aria-label="Etapa"></div></div>
+  <div class="rej" data-lista></div>
+  <script>import '../../scripts/portal/proyectos';</script>
+</Portal>
