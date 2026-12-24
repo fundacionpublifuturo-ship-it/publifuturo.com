@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, Play, Check } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import WaIcono from '../components/WaIcono.astro';
+import TarjetaServicio from '../components/TarjetaServicio.astro';
+import Pasos from '../components/Pasos.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Cierre from '../components/Cierre.astro';
+import astro from '../assets/img/astro.webp';
+import robot from '../assets/img/robot.webp';
+import desarrollo from '../assets/img/ai-10.webp';
+import produccion from '../assets/img/ai-04.webp';
+import automatiza from '../assets/img/ai-12.webp';
+import ensena from '../assets/img/ai-14.webp';
+import pagos from '../assets/img/ai-01.webp';
+import tablero from '../assets/img/sys-d-dashboard.webp';
+import pos from '../assets/img/sys-m-pos.webp';
+import caja from '../assets/img/sys-m-caja.webp';
+import inventario from '../assets/img/sys-m-inventario.webp';
+import cobros from '../assets/img/sys-m-cobros.webp';
+import reportes from '../assets/img/sys-m-reportes.webp';
+import bga from '../assets/img/caso-electronics-bga.webp';
+import { MENSAJE, SITIO, wa } from '../data/sitio';
+import { SERVICIOS, enlace, type Pregunta } from '../data/servicios';
+import type { NombreIcono } from '../data/iconos';
+
+const frases = [
+  { v: 'Desarrollamos.', t: 'Páginas, tiendas y sistemas a la medida.', img: desarrollo },
+  { v: 'Producimos.', t: 'Contenido que se graba, se produce y se publica.', img: produccion },
+  { v: 'Automatizamos.', t: 'Procesos que responden, gestionan y hacen seguimiento solos.', img: automatiza },
+  { v: 'Enseñamos.', t: 'Formación presencial y virtual, aplicada a tu negocio.', img: ensena },
+];
+const modulos: { i: NombreIcono; n: string; t: string; img: ImageMetadata }[] = [
+  { i: 'carrito', n: 'Punto de venta', t: 'Venta guiada por teclado, tres listas de precios y pagos mixtos.', img: pos },
+  { i: 'caja', n: 'Caja y cierres', t: 'Conteo de billetes y monedas, y semáforo de diferencias.', img: caja },
+  { i: 'inventario', n: 'Inventario y kárdex', t: 'Existencias, mínimos, historial y costo promedio.', img: inventario },
+  { i: 'cobros', n: 'Cobros pendientes', t: 'Semáforo de vencimientos y cobro por WhatsApp.', img: cobros },
+  { i: 'grafica', n: 'Reportes', t: 'Estados financieros que exportas a PDF, Excel y Word.', img: reportes },
+];
+const pilares: { i: NombreIcono; t: string }[] = [
+  { i: 'libro', t: 'Comunidades más preparadas' }, { i: 'crece', t: 'Emprendedores más fuertes' },
+  { i: 'alianza', t: 'Jóvenes con más oportunidades' }, { i: 'brote', t: 'Un futuro más sustentable' },
+];
+const preguntas: Pregunta[] = [
+  { p: '¿Los precios son fijos?', r: 'Son valores «desde» y se ajustan al alcance de cada negocio. Nos cuentas tu caso por WhatsApp y te enviamos una propuesta con alcance y precio.' },
+  { p: '¿Puedo probar el sistema antes de contratar?', r: 'Sí. La demo está abierta, sin registro y con datos de ejemplo. Puedes vender, cobrar, cerrar caja y ver reportes.' },
+  { p: '¿El sistema incluye facturación electrónica?', r: 'Se integra cuando aplica y tu negocio la requiere. Su alcance queda definido en el anexo técnico de la propuesta.' },
+  { p: '¿Manejan mis redes sociales mes a mes?', r: 'Grabamos y producimos el contenido. La gestión mensual la hacemos solo como servicio personalizado, dentro de un plan integral de comunicación interna de la organización (PECI).' },
+  { p: '¿Los cursos son presenciales o virtuales?', r: 'Hay formación presencial y virtual, práctica y aplicada a tu negocio.' },
+];
+const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r } })) }];
+---
+<Base titulo="PubliFuturo · Desarrollo web, publicidad e IA en Ibagué" descripcion="Desarrollo web, sistemas administrativos, verificación de pagos, contenido, publicidad e inteligencia artificial para negocios de Ibagué y toda Colombia." datos={datos}>
+  <section class="hero" data-luz>
+    <span class="hero__luz" aria-hidden="true"></span>
+    <div class="wrap hero__g">
+      <div class="hero__t">
+        <h1 aria-label="Hacemos crecer tu negocio digital."><span class="pal"><i>Hacemos</i></span> <span class="pal"><i>crecer</i></span><br /><span class="pal"><i>tu</i></span> <span class="pal"><i>negocio</i></span> <span class="pal pal--az"><i>digital.</i></span></h1>
+        <p class="hero__p entra" style="--d:.55s">Tecnología, contenido, publicidad e inteligencia artificial en un solo aliado: desarrollamos, producimos, automatizamos y enseñamos.</p>
+        <div class="fila entra" style="--d:.7s"><a class="btn" href={wa(MENSAJE.general)} target="_blank" rel="noopener"><WaIcono />Cotizar por WhatsApp</a><a class="btn btn--v" href="#servicios">Ver servicios<ArrowRight size={18} aria-hidden="true" /></a></div>
+      </div>
+      <div class="hero__v" aria-hidden="true" data-sube="-12">
+        <svg class="orbita" viewBox="0 0 600 600" fill="none"><circle cx="300" cy="300" r="210" /><circle cx="300" cy="300" r="282" stroke-dasharray="2 10" /><g class="gira"><circle cx="300" cy="90" r="6" class="punto" /></g><g class="gira gira--r"><circle cx="582" cy="300" r="5" class="punto" /></g></svg>
+        <Image src={astro} alt="" widths={[360, 560, 800]} sizes="(max-width: 999px) 300px, 520px" loading="eager" fetchpriority="high" class="flota" />
+        <span class="placa placa--1"><Icono n="web" t={26} /></span><span class="placa placa--2"><Icono n="ia" t={26} /></span><span class="placa placa--3"><Icono n="campanas" t={26} /></span>
+      </div>
+      <ul class="chips" aria-label="Accesos a servicios">{SERVICIOS.map((s, i) => <li class="entra" style={`--d:${(0.85 + i * 0.05).toFixed(2)}s`}><a href={enlace(s)} {...s.pagina ? {} : { target: '_blank', rel: 'noopener' }}><Icono n={s.icono} t={17} />{s.corto}{!s.pagina && <span class="sr"> (cotizar por WhatsApp)</span>}</a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec hielo" id="servicios">
+    <div class="wrap">
+      <div class="cab" data-reveal><h2>Todo lo que hacemos,<br />en una sola mirada.</h2><p>Los valores son «desde» y se ajustan al alcance de cada negocio.</p></div>
+      <div class="servs">{SERVICIOS.map((s, i) => <div data-reveal style={`--i:${i % 5}`}><TarjetaServicio s={s} /></div>)}</div>
+    </div>
+  </section>
+
+  <section class="escena frases" data-escena style="--n:4" aria-label="Lo que hacemos">
+    <div class="escena__fija"><div class="wrap frases__g">
+      {frases.map((f, i) => <div class:list={['frase', { 'is-on': i === 0 }]} data-paso><div class="frase__t"><h2><span>{f.v}</span></h2><p>{f.t}</p></div><div class="frase__i"><Image src={f.img} alt="" widths={[420, 800]} sizes="(max-width: 760px) 92vw, 620px" /></div></div>)}
+      <span class="avance" aria-hidden="true"><i></i></span>
+    </div></div>
+  </section>
+
+  <section class="escena sistema" id="sistema" data-escena style="--n:5">
+    <div class="escena__fija"><div class="wrap sistema__g">
+      <div class="sistema__t">
+        <h2>Todo tu negocio en un solo sistema.</h2>
+        <p class="ent">Módulos que se activan según tu operación, con tu logo y tus colores.</p>
+        <div class="mods">{modulos.map((m, i) => <button type="button" class:list={['mod', { 'is-on': i === 0 }]} data-paso aria-pressed={String(i === 0)}><span class="ico ico--s"><Icono n={m.i} t={19} /></span><span><b>{m.n}</b><small>{m.t}</small></span></button>)}</div>
+        <div class="fila"><a class="btn" href="/demo.html"><Play size={18} aria-hidden="true" />Probar la demo</a><a class="btn btn--b" href={wa(MENSAJE.sistema)} target="_blank" rel="noopener">Pedir demo personalizada</a></div>
+      </div>
+      <div class="equipo">
+        <div class="pc"><div class="pc__b"><i></i><i></i><i></i></div><Image src={tablero} alt="Tablero del sistema administrativo con ventas y caja del día, con datos de ejemplo" widths={[520, 900, 1400]} sizes="(max-width: 999px) 92vw, 720px" /></div>
+        <div class="tel">{modulos.map((m, i) => <Image src={m.img} alt={`${m.n} en el celular, con datos de ejemplo`} widths={[260, 480]} sizes="240px" class:list={[{ 'is-on': i === 0 }]} data-vista />)}</div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap"><div class="pagos" data-secuencia data-luz>
+      <div class="pagos__t"><h2>Cada transferencia, confirmada al instante.</h2><p>El sistema valida el pago, avisa en caja en alta voz y le reporta a gerencia por WhatsApp.</p>
+        <ul class="avisos">
+          <li><span class="ico ico--n"><Icono n="transferencia" /></span><span><b>Tu cliente paga por transferencia</b><small>El pago entra al sistema</small></span></li>
+          <li><span class="ico ico--n"><Icono n="sonido" /></span><span><b>Suena el aviso en caja</b><small>Validado automáticamente</small></span><span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li><span class="ico ico--n"><Icono n="mensaje" /></span><span><b>Gerencia recibe el WhatsApp</b><small>Y queda en el reporte del día</small></span><Check size={22} aria-hidden="true" class="ok" /></li>
+        </ul>
+        <a class="btn btn--claro" href={enlace(SERVICIOS[2])} target="_blank" rel="noopener">Cotizar verificación de pagos</a></div>
+      <Image src={pagos} alt="" widths={[420, 710]} sizes="(max-width: 999px) 90vw, 560px" class="pagos__i" />
+    </div></div>
+  </section>
+
+  <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2>Del diagnóstico al resultado.</h2><p>Un proceso claro desde el inicio, sin sorpresas.</p></div><Pasos /></div></section>
+
+  <section class="sec" id="casos"><div class="wrap caso">
+    <div class="caso__v" data-reveal><div class="tel tel--fijo"><Image src={bga} alt="Tienda web de Electronics BGA vista en un celular" widths={[300, 600]} sizes="280px" /></div></div>
+    <div data-reveal style="--i:1"><h2>Electronics BGA,<br />Bucaramanga.</h2><p class="ent">Tienda de accesorios y tecnología, con venta al detal y por mayor.</p>
+      <p class="cifra"><b><span aria-hidden="true">+</span><span class="sr">Más de </span><span data-cuenta="140">140</span></b> productos con foto real en su tienda web</p>
+      <ul class="lista"><li><Check size={20} aria-hidden="true" />Catálogo con pedido por WhatsApp.</li><li><Check size={20} aria-hidden="true" />Sistema administrativo con su marca en facturas, informes y PDF.</li><li><Check size={20} aria-hidden="true" />Usuarios por perfil: gerencia, caja y asesor.</li></ul></div>
+  </div></section>
+
+  <section class="sec hielo" id="fundacion"><div class="wrap fund">
+    <div class="fund__t"><div data-reveal><h2>Somos la Fundación PubliFuturo Colombia.</h2><p class="ent">Creemos en el talento colombiano como motor de transformación social.</p></div>
+      <div class="fund__m"><article class="card" data-reveal><h3>Misión</h3><p>Impulsar el desarrollo de personas, emprendedores y comunidades a través de la educación, la tecnología y la innovación, para generar oportunidades reales y un futuro con más equidad en Colombia.</p></article><article class="card" data-reveal style="--i:1"><h3>Visión</h3><p>Ser una fundación referente en Colombia por su impacto en la educación, la innovación y el emprendimiento, reconocida por generar oportunidades que mejoren la calidad de vida de las personas y contribuyan al desarrollo sostenible de nuestras comunidades.</p></article></div>
+      <ul class="pilares">{pilares.map((p, i) => <li data-reveal style={`--i:${i}`}><span class="ico"><Icono n={p.i} /></span>{p.t}</li>)}</ul></div>
+    <div class="fund__v"><Image src={robot} alt="Robot de PubliFuturo que saluda" widths={[320, 560]} sizes="(max-width: 999px) 240px, 420px" class="flota" /></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap faq-g"><div data-reveal><h2>Preguntas frecuentes</h2><p class="ent">¿Tienes otra duda? Escríbenos al <a class="enl" href={wa(MENSAJE.general)} target="_blank" rel="noopener">{SITIO.telefono}</a>.</p></div><Preguntas lista={preguntas} /></div></section>
+
+  <Cierre titulo="¿No sabes cuál necesitas?" texto="Te asesoramos sin costo." href={wa(MENSAJE.general)} boton="Hablar con un asesor" />
+  <script>if (document.documentElement.classList.contains('mov')) import('../scripts/perezoso'); else document.querySelectorAll<HTMLElement>('.sistema [data-paso]').forEach((b, i, l) => b.addEventListener('click', () => { const v = document.querySelectorAll('.sistema [data-vista]'); l.forEach((x, k) => { x.classList.toggle('is-on', k === i); x.setAttribute('aria-pressed', String(k === i)); v[k].classList.toggle('is-on', k === i); }); }));</script>
+</Base>

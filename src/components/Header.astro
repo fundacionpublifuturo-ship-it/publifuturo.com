@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import { ChevronDown, Menu, X } from '@lucide/astro';
+import blanco from '../assets/img/logo-white.webp';
+import color from '../assets/img/logo-color.webp';
+import Icono from './Icono.astro';
+import WaIcono from './WaIcono.astro';
+import Redes from './Redes.astro';
+import { MENSAJE, wa } from '../data/sitio';
+import { SERVICIOS, enlace } from '../data/servicios';
+const nav = [['/#sistema', 'Sistema'], ['/#casos', 'Casos'], ['/#fundacion', 'Nosotros'], ['#contacto', 'Contacto']];
+---
+<header class="top" data-top>
+  <div class="wrap top__in">
+    <a href="/" class="logo" aria-label="PubliFuturo, inicio">
+      <Image src={blanco} alt="" height={24} width={136} class="logo__b" densities={[1, 2, 3]} loading="eager" />
+      <Image src={color} alt="" height={24} width={137} class="logo__c" densities={[1, 2, 3]} loading="eager" />
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <div class="drop" data-drop>
+        <button type="button" aria-expanded="false" aria-controls="menu-servicios">Servicios <ChevronDown size={16} aria-hidden="true" /></button>
+        <div class="drop__p" id="menu-servicios" hidden>
+          {SERVICIOS.map((s) => <a href={enlace(s)} {...s.pagina ? {} : { target: '_blank', rel: 'noopener' }}><span class="ico ico--s"><Icono n={s.icono} t={18} /></span><span><b>{s.nombre}</b><small>{s.frase}</small></span>{!s.pagina && <span class="sr"> (cotizar por WhatsApp)</span>}</a>)}
+        </div>
+      </div>
+      {nav.map(([h, t]) => <a href={h}>{t}</a>)}
+    </nav>
+    <a class="btn btn--s top__cta" href={wa(MENSAJE.general)} target="_blank" rel="noopener"><WaIcono />Cotizar</a>
+    <button type="button" class="burger" data-burger aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú"><Menu size={24} aria-hidden="true" class="b-a" /><X size={24} aria-hidden="true" class="b-x" /></button>
+  </div>
+</header>
+<div class="movil" id="menu-movil" data-movil hidden>
+  <nav class="wrap" aria-label="Menú">
+    <p class="movil__t">Servicios</p>
+    <div class="movil__s">{SERVICIOS.map((s) => <a href={enlace(s)} {...s.pagina ? {} : { target: '_blank', rel: 'noopener' }}><Icono n={s.icono} t={20} />{s.corto}{!s.pagina && <span class="sr"> (cotizar por WhatsApp)</span>}</a>)}</div>
+    <div class="movil__n">{nav.map(([h, t]) => <a href={h}>{t}</a>)}</div>
+    <Redes />
+  </nav>
+</div>

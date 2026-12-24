@@ -1,0 +1,7 @@
+---
+import { ICONOS, type NombreIcono } from '../data/iconos';
+interface Props { n: NombreIcono; t?: number }
+const { n, t = 22 } = Astro.props;
+const I = ICONOS[n];
+---
+<I size={t} stroke-width={1.75} aria-hidden="true" />

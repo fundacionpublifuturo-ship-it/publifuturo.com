@@ -1,0 +1,9 @@
+---
+import { PASOS } from '../data/servicios';
+---
+<div class="pasos-w">
+  <span class="pasos__linea" aria-hidden="true"><i data-linea></i></span>
+  <ol class="pasos">
+    {PASOS.map((p, i) => <li data-reveal style={`--i:${i}`}><span class="pasos__n">{i + 1}</span><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}
+  </ol>
+</div>

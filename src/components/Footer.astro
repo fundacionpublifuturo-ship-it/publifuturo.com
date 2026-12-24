@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import blanco from '../assets/img/logo-white.webp';
+import Icono from './Icono.astro';
+import WaIcono from './WaIcono.astro';
+import Redes from './Redes.astro';
+import { MENSAJE, SITIO, wa } from '../data/sitio';
+import { SERVICIOS, enlace } from '../data/servicios';
+---
+<footer class="pie" id="contacto">
+  <div class="wrap">
+    <div class="pie__g">
+      <div class="pie__m">
+        <Image src={blanco} alt="PubliFuturo" width={220} height={39} />
+        <p>Tecnología, contenido, publicidad e inteligencia artificial para hacer crecer tu negocio.</p>
+        <Redes />
+      </div>
+      <div><h2>Servicios</h2><ul class="pie__s">{SERVICIOS.map((s) => <li><a href={enlace(s)} {...s.pagina ? {} : { target: '_blank', rel: 'noopener' }}>{s.nombre}{!s.pagina && <span class="sr"> (cotizar por WhatsApp)</span>}</a></li>)}</ul></div>
+      <div><h2>Contacto</h2>
+        <ul class="pie__c">
+          <li><WaIcono /><a href={wa(MENSAJE.general)} target="_blank" rel="noopener">{SITIO.telefono}</a></li>
+          <li><Icono n="correo" t={20} /><a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a></li>
+          <li><Icono n="lugar" t={20} /><span>{SITIO.direccion}<br />{SITIO.ciudad}</span></li>
+          <li><Icono n="hora" t={20} /><span>{SITIO.horario.map((h) => <>{h}<br /></>)}</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="pie__l">© {new Date().getFullYear()} {SITIO.legal}. Todos los derechos reservados.</p>
+  </div>
+</footer>
+<div class="flotante"><Redes /></div>
+<a class="wa-fab" href={wa(MENSAJE.general)} target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><WaIcono /></a>

@@ -1,0 +1,9 @@
+---
+import { Plus } from '@lucide/astro';
+import type { Pregunta } from '../data/servicios';
+interface Props { lista: Pregunta[] }
+const { lista } = Astro.props;
+---
+<div class="faq">
+  {lista.map((q) => <details name="faq"><summary>{q.p}<Plus size={20} aria-hidden="true" /></summary><p>{q.r}</p></details>)}
+</div>
