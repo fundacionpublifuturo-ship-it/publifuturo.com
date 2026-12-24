@@ -20,7 +20,7 @@ Esta política explica cómo tratamos los datos personales, según la Ley 1581 d
 - **Clientes:** datos para contratar, cobrar, entregar el servicio y darte soporte.
 - **Estudiantes:** datos de inscripción, asistencia, pagos y certificados.
 
-El formulario de contacto de este sitio no guarda lo que escribes: arma un mensaje y lo abre en tu WhatsApp. Recibimos los datos solo cuando tú lo envías.
+Cuando nos escribes por WhatsApp, recibimos los datos que tú decides enviar. Si usas el formulario de contacto y marcas la autorización, guardamos tu solicitud, la fecha, la versión de esta política que aceptaste y la campaña desde la que llegaste.
 
 No pedimos datos sensibles para contratar nuestros servicios. Si alguna vez fueran necesarios, te diremos para qué y podrás negarte a entregarlos.
 

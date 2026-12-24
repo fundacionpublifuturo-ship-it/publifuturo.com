@@ -11,6 +11,7 @@ Una cookie es un archivo pequeño que un sitio guarda en tu navegador. También 
 | Qué | Para qué | Cuánto dura |
 | --- | --- | --- |
 | Tu elección sobre la medición (`pf_medicion`) | Recordar si aceptaste o rechazaste | Hasta que la borres o la cambies |
+| Campaña desde la que llegaste (`pf_campana`) | Saber qué anuncio te trajo, si nos envías el formulario | Hasta que cierres la pestaña |
 | Datos de la demo del sistema | Guardar en tu navegador lo que haces en la demo | Hasta que la reinicies o los borres |
 
 Esto no se usa para seguirte ni para publicidad.

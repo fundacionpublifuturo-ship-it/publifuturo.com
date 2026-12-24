@@ -47,3 +47,9 @@ if (mov) {
     el.addEventListener('pointerleave', () => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
   });
 }
+
+// Campaña de origen: se recuerda solo durante la visita y viaja con el formulario de contacto, si está activo.
+if (import.meta.env.PUBLIC_FORMULARIO === '1') {
+  const u = Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => /^utm_(source|medium|campaign|content|term)$/.test(k)).map(([k, v]) => [k, v.slice(0, 120)]));
+  if (Object.keys(u).length) try { sessionStorage.setItem('pf_campana', JSON.stringify(u)); } catch { /* sin almacenamiento */ }
+}

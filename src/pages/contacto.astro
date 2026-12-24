@@ -5,20 +5,25 @@ import WaIcono from '../components/WaIcono.astro';
 import Portada from '../components/Portada.astro';
 import { MENSAJE, SITIO, wa } from '../data/sitio';
 import { SERVICIOS } from '../data/servicios';
+import { getEntry } from 'astro:content';
 import { migas } from '../data/esquema';
+const version = (await getEntry('legal', 'datos-personales'))!.data.version.toISOString().slice(0, 10);
+const guarda = import.meta.env.PUBLIC_FORMULARIO === '1' && import.meta.env.PUBLIC_SUPABASE_URL ? { 'data-api': import.meta.env.PUBLIC_SUPABASE_URL, 'data-llave': import.meta.env.PUBLIC_SUPABASE_KEY, 'data-version': version } : null;
 const mapa = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Cra. 6 #18-49, Ibagué, Tolima, Colombia');
 ---
 <Base titulo="Contacto · PubliFuturo en Ibagué, Tolima" descripcion="Escríbenos por WhatsApp al 312 842 2225 y un asesor te responde el mismo día hábil. Estamos en la Cra. 6 #18-49, Ibagué, Tolima." datos={[migas(['Contacto', '/contacto/'])]}>
   <Portada ruta={[['Contacto']]} titulo="Hablemos de tu negocio." texto="Escríbenos por WhatsApp y un asesor te responde el mismo día hábil." />
   <section class="sec hielo"><div class="wrap cont">
-    <form class="card form" data-contacto data-wa={SITIO.whatsapp} novalidate>
+    <form class="card form" data-contacto data-wa={SITIO.whatsapp} {...guarda} novalidate>
       <h2>Cuéntanos qué necesitas</h2>
-      <p class="form__n">Armamos el mensaje y lo abrimos en tu WhatsApp. Esta página no guarda lo que escribes.</p>
+      <p class="form__n">{guarda ? 'Un asesor te responde el mismo día hábil.' : 'Armamos el mensaje y lo abrimos en tu WhatsApp. Esta página no guarda lo que escribes.'}</p>
       <div class="campo"><label for="c-nombre">Tu nombre</label><input id="c-nombre" name="nombre" autocomplete="name" maxlength="80" required aria-describedby="e-nombre" /><p class="campo__e" id="e-nombre" hidden>Escribe tu nombre.</p></div>
+      {guarda && <div class="campo"><label for="c-telefono">Tu WhatsApp</label><input id="c-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="20" required aria-describedby="e-telefono" /><p class="campo__e" id="e-telefono" hidden>Escribe un número válido.</p></div>}
       <div class="campo"><label for="c-negocio">Tu negocio <small>(opcional)</small></label><input id="c-negocio" name="negocio" autocomplete="organization" maxlength="100" /></div>
-      <div class="campo"><label for="c-servicio">¿Qué te interesa?</label><select id="c-servicio" name="servicio"><option value="">Aún no sé, quiero asesoría</option>{SERVICIOS.map((s) => <option>{s.nombre}</option>)}</select></div>
+      <div class="campo"><label for="c-servicio">¿Qué te interesa?</label><select id="c-servicio" name="servicio"><option value="">Aún no sé, quiero asesoría</option>{SERVICIOS.map((s) => <option data-slug={s.slug}>{s.nombre}</option>)}</select></div>
       <div class="campo"><label for="c-mensaje">Cuéntanos un poco <small>(opcional)</small></label><textarea id="c-mensaje" name="mensaje" rows="4" maxlength="600"></textarea></div>
-      <button class="btn" type="submit"><WaIcono />Continuar en WhatsApp</button>
+      {guarda && <><label class="acepto"><input type="checkbox" name="autorizo" aria-describedby="e-autorizo" /><span>Autorizo el tratamiento de mis datos para atender esta solicitud, según la <a class="enl enl--l" href="/legal/datos-personales/" target="_blank">política de datos</a>.</span></label><p class="campo__e" id="e-autorizo" hidden>Necesitamos tu autorización para guardar la solicitud.</p><input class="sr" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" /></>}
+      <button class="btn" type="submit">{guarda ? 'Enviar solicitud' : <><WaIcono />Continuar en WhatsApp</>}</button>
       <p class="form__n" role="status" data-estado></p>
       <noscript><p>Escríbenos directamente al <a class="enl" href={wa(MENSAJE.general)}>{SITIO.telefono}</a>.</p></noscript>
     </form>
@@ -30,17 +35,26 @@ const mapa = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICompo
     </div>
   </div></section>
   <script>
-    const f = document.querySelector<HTMLFormElement>('[data-contacto]')!, err = document.getElementById('e-nombre')!, nom = f.elements.namedItem('nombre') as HTMLInputElement;
-    const marca = (mal: boolean) => { err.hidden = !mal; nom.setAttribute('aria-invalid', String(mal)); };
-    nom.addEventListener('input', () => { if (nom.value.trim()) marca(false); });
-    f.addEventListener('submit', (e) => {
+    const f = document.querySelector<HTMLFormElement>('[data-contacto]')!, est = f.querySelector('[data-estado]')!, el = (k: string) => f.elements.namedItem(k) as HTMLInputElement | null;
+    const marca = (k: string, mal: boolean) => { const e = document.getElementById('e-' + k); if (e) e.hidden = !mal; el(k)?.setAttribute('aria-invalid', String(mal)); return mal; };
+    ['nombre', 'telefono', 'autorizo'].forEach((k) => el(k)?.addEventListener('input', () => marca(k, false)));
+    f.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const d = new FormData(f), v = (k: string) => String(d.get(k) ?? '').trim().replace(/\*/g, '');
-      if (!v('nombre')) { marca(true); nom.focus(); return; }
+      const d = new FormData(f), v = (k: string) => String(d.get(k) ?? '').trim().replace(/\*/g, ''), api = f.dataset.api;
+      const malos = [marca('nombre', !v('nombre')) && 'nombre', api && marca('telefono', !/^[0-9+() -]{7,20}$/.test(v('telefono'))) && 'telefono', api && marca('autorizo', !el('autorizo')!.checked) && 'autorizo'].filter(Boolean);
+      if (malos.length) return el(malos[0] as string)!.focus();
       const m = ['¡Hola *PubliFuturo*! 👋', '', `Soy *${v('nombre')}*${v('negocio') ? ` de *${v('negocio')}*` : ''}.`, v('servicio') ? `Me interesa: *${v('servicio')}*.` : 'Quiero *asesoría* para saber qué necesito.', ...(v('mensaje') ? ['', `📝 ${v('mensaje')}`] : [])].join('\n');
       const url = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(m)}`;
-      f.querySelector('[data-estado]')!.textContent = 'Abrimos WhatsApp con tu mensaje listo. Solo falta que lo envíes.';
-      open(url, '_blank', 'noopener');
+      if (!api) { est.textContent = 'Abrimos WhatsApp con tu mensaje listo. Solo falta que lo envíes.'; open(url, '_blank', 'noopener'); return; }
+      const b = f.querySelector<HTMLButtonElement>('[type=submit]')!; b.disabled = true; est.textContent = 'Enviando…';
+      let utm = {}; try { utm = JSON.parse(sessionStorage.getItem('pf_campana') || '{}'); } catch { /* sin almacenamiento */ }
+      const s = (f.elements.namedItem('servicio') as HTMLSelectElement).selectedOptions[0].dataset.slug;
+      try {
+        const r = await fetch(api + '/rest/v1/rpc/enviar_solicitud', { method: 'POST', headers: { 'content-type': 'application/json', apikey: f.dataset.llave! }, body: JSON.stringify({ p: { ...utm, nombre: v('nombre'), telefono: v('telefono'), negocio: v('negocio'), servicio: s, mensaje: v('mensaje'), autorizo: true, version: f.dataset.version, sitio: v('sitio') } }) });
+        if (!r.ok) throw new Error();
+        f.reset(); est.textContent = 'Recibimos tu solicitud. Si prefieres, también puedes ';
+      } catch { est.textContent = 'No pudimos guardar tu solicitud. Mientras tanto, puedes '; }
+      const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.className = 'enl'; a.textContent = 'escribirnos por WhatsApp'; est.append(a, '.'); b.disabled = false;
     });
   </script>
 </Base>
