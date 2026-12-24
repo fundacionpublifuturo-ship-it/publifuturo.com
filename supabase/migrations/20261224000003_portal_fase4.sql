@@ -89,7 +89,7 @@ grant insert (slug, nombre, resumen, modalidad, horas, precio, modulos), update 
 grant insert (curso_id, nombre, docente, inicio, fin, horario, cupo), update (nombre, docente, inicio, fin, horario, cupo, estado) on public.grupos to authenticated;
 grant update (nombre, tipo_doc, documento, telefono, correo) on public.alumnos to authenticated;
 grant insert (grupo_id, fecha, horas, tema), update (fecha, horas, tema), delete on public.sesiones to authenticated;
-grant insert (id, imagen), update (imagen), delete on public.firma to authenticated;
+grant insert (id, imagen), update (id, imagen), delete on public.firma to authenticated;
 grant select (tipo, slug, publicado, publicado_en) on public.contenido to anon;
 grant select (slug, nombre, resumen, modalidad, horas, precio, modulos, publicado) on public.cursos to anon;
 

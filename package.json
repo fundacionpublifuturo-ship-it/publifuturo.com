@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "portal:probar": "node --test scripts/portal/permisos.test.mjs",
+    "portal:probar": "node --test scripts/portal/permisos.test.mjs scripts/portal/texto.test.mjs",
     "portal:local": "node scripts/portal/servidor.mjs"
   },
   "dependencies": {

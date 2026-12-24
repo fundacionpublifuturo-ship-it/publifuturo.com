@@ -20,6 +20,9 @@ Nada de esto se ha aplicado todavía. Orden para el día de la publicación:
 8. Las demás personas se autorizan en el portal (Usuarios) y luego se invitan igual.
 9. En Vercel: `PUBLIC_SUPABASE_URL` y `PUBLIC_SUPABASE_KEY` (la publicable, nunca la `service_role`). `PUBLIC_FORMULARIO=1` solo cuando la política de datos esté vigente.
 
+10. **Certificados:** en el portal, Empresa → quién firma, cargo y firma (PNG transparente). La firma vive solo en la base; no se guarda en el repositorio. Después, `PUBLIC_VERIFICAR=1` en Vercel.
+11. **Contenido web:** `PUBLIC_CONTENIDO=1` en Vercel. El sitio lee lo publicado al construirse, así que cada cambio necesita una nueva publicación en Vercel. Si la base no responde, la construcción falla y queda en línea la versión anterior.
+
 ## Probar en este equipo
 
 ```

@@ -29,5 +29,12 @@ export async function sembrar(db, como) {
   await yo('cartera', 'select generar_cobros()');
   await yo('cartera', `select crear_cobro($1,'Asesoría de campañas',350000,$2)`, [c, await dia(3)]);
   const co = await yo('cartera', `select id, saldo from v_cobros where concepto like 'Anticipo%'`); await yo('cartera', `select registrar_pago($1,$2,$3,'transferencia','EJ-001')`, [co[0].id, co[0].saldo, await dia(0)]);
+  for (const [ca, co2, v, s, d] of [['herramientas', 'Licencias de ejemplo', 180000, null, -2], ['publicidad', 'Pauta de ejemplo', 120000, 'campanas', -6], ['nomina', 'Honorarios de ejemplo', 400000, 'desarrollo-web', -1]]) await yo('cartera', `insert into gastos (categoria, concepto, valor, servicio, fecha, medio) values ($1,$2,$3,$4,$5,'transferencia')`, [ca, co2, v, s, await dia(d)]);
+  await yo('direccion', `update empresa set representante = 'Nombre de quien firma', representante_cargo = 'Representante legal (ejemplo)' where id = 1`);
+  const cu = (await yo('direccion', `insert into cursos (slug, nombre, resumen, horas, precio, modulos) values ('curso-de-ejemplo','Curso de ejemplo','Curso inventado para probar el portal.',12,200000,$1) returning id`, [['Marketing digital', 'Edición de video', 'Inteligencia artificial', 'Creación de contenido']]))[0].id;
+  const gr = async (n, i, f, cupo) => (await yo('direccion', `insert into grupos (curso_id, nombre, docente, inicio, fin, horario, cupo) values ($1,$2,$3,$4,$5,'Sábados, 9:00 a. m.',$6) returning id`, [cu, n, id.docente, await dia(i), await dia(f), cupo]))[0].id;
+  const g1 = await gr('Grupo de noviembre (ejemplo)', -40, -5, 10); await gr('Grupo de enero (ejemplo)', 20, 50, 12);
+  const ms = []; for (const [n, d, v] of [['Alumna Uno de Ejemplo', '10000001', 200000], ['Alumno Dos de Ejemplo', '10000002', 200000], ['Alumna Tres de Ejemplo', '10000003', 0]]) ms.push((await yo('comercial', `select matricular($1,$2,'CC',$3,'3000000010',null,$4,$5) id`, [g1, n, d, v, await dia(4)]))[0].id);
+  for (const [d, t, q] of [[-33, 'Marketing digital', ms], [-26, 'Edición de video', ms.slice(0, 2)], [-19, 'Inteligencia artificial', ms.slice(0, 1)]]) { const s = (await yo('docente', 'insert into sesiones (grupo_id, fecha, horas, tema) values ($1,$2,4,$3) returning id', [g1, await dia(d), t]))[0].id; await yo('docente', 'select guardar_asistencia($1,$2::uuid[])', [s, q]); }
   return id;
 }

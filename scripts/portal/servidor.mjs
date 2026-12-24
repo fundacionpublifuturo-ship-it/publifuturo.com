@@ -18,11 +18,11 @@ const id = (x) => { if (!/^[a-z_0-9]+$/.test(x)) throw Object.assign(new Error('
 async function rest(q, url, cuerpo, claims) {
   const [, tipo, fn] = url.pathname.match(/^\/rest\/v1\/(rpc\/)?([a-z_0-9]+)$/) || []; if (!fn) return [404, { message: 'no existe' }];
   const cab = { 'x-forwarded-for': q.socket.remoteAddress };
-  if (tipo) { const k = Object.keys(cuerpo || {}); const r = await como(db, claims, (t) => t.query(`select to_jsonb(public.${id(fn)}(${k.map((x, i) => `${id(x)} => $${i + 1}`).join(', ')})) r`, k.map((x) => (cuerpo[x] && typeof cuerpo[x] === 'object' ? JSON.stringify(cuerpo[x]) : cuerpo[x]))), cab); return [200, r.rows[0]?.r ?? null]; }
+  if (tipo) { const k = Object.keys(cuerpo || {}); const r = await como(db, claims, (t) => t.query(`select to_jsonb(public.${id(fn)}(${k.map((x, i) => `${id(x)} => $${i + 1}`).join(', ')})) r`, k.map((x) => (cuerpo[x] && typeof cuerpo[x] === 'object' && !Array.isArray(cuerpo[x]) ? JSON.stringify(cuerpo[x]) : cuerpo[x]))), cab); return [200, r.rows[0]?.r ?? null]; }
   const a = [], donde = []; let orden = '', lim = ''; const val = (v) => `$${a.push(v)}`;
-  const escribe = (v) => (v && typeof v === 'object' ? JSON.stringify(v) : v); let sql;
+  const escribe = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? JSON.stringify(v) : v); let sql;
   const cols = (url.searchParams.get('select') || '*').split(',').map((x) => (x === '*' ? '*' : id(x))).join(', ');
-  if (q.method === 'POST') { const f = Array.isArray(cuerpo) ? cuerpo : [cuerpo], k = Object.keys(f[0]); sql = `insert into public.${id(fn)} (${k.map(id)}) values ${f.map((x) => `(${k.map((c) => val(escribe(x[c])))})`)}`; }
+  if (q.method === 'POST') { const f = Array.isArray(cuerpo) ? cuerpo : [cuerpo], k = Object.keys(f[0]); sql = `insert into public.${id(fn)} (${k.map(id)}) values ${f.map((x) => `(${k.map((c) => val(escribe(x[c])))})`)}`; if (/merge-duplicates/.test(q.headers.prefer || '')) sql += ` on conflict (id) do update set ${k.map((c) => `${id(c)} = excluded.${id(c)}`)}`; }
   if (q.method === 'PATCH') sql = `update public.${id(fn)} set ${Object.keys(cuerpo).map((c) => `${id(c)} = ${val(escribe(cuerpo[c]))}`)}`;
   if (q.method === 'DELETE') sql = `delete from public.${id(fn)}`;
   if (q.method === 'GET') sql = `select ${cols} from public.${id(fn)}`;
@@ -73,6 +73,6 @@ http.createServer(async (q, r) => {
     let f = path.join(DIST, decodeURIComponent(url.pathname)); if (!(f + path.sep).startsWith(DIST + path.sep)) return json(403, {});
     if (fs.existsSync(f) && fs.statSync(f).isDirectory()) { if (!url.pathname.endsWith('/')) { r.writeHead(308, { location: url.pathname + '/' + url.search }); return r.end(); } f = path.join(f, 'index.html'); }
     const hay = fs.existsSync(f); for (const h of cabeceras) if (new RegExp('^' + h.source + '$').test(url.pathname)) for (const x of h.headers) if (x.key !== 'Cache-Control') r.setHeader(x.key, x.value);
-    if (!hay) f = path.join(DIST, '404.html'); r.writeHead(hay ? 200 : 404, { 'content-type': TIPO[path.extname(f)] || 'application/octet-stream' }); r.end(fs.readFileSync(f));
-  } catch (e) { json(e.http || (e.code === '42501' ? 403 : 400), { code: e.code || '', message: e.message, details: null, hint: null }); }
+    if (!hay) f = path.join(DIST, '404.html'); const cuerpo = fs.readFileSync(f); r.writeHead(hay ? 200 : 404, { 'content-type': TIPO[path.extname(f)] || 'application/octet-stream' }); r.end(cuerpo);
+  } catch (e) { if (r.headersSent) return r.end(); json(e.http || (e.code === '42501' ? 403 : 400), { code: e.code || '', message: e.message, details: null, hint: null }); }
 }).listen(PUERTO, '127.0.0.1', () => console.log(`Portal de prueba: http://localhost:${PUERTO}/admin/ · accesos: http://localhost:${PUERTO}/prueba`));
