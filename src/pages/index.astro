@@ -106,7 +106,7 @@ const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type'
           <li><span class="ico ico--n"><Icono n="mensaje" /></span><span><b>Gerencia recibe el WhatsApp</b><small>Y queda en el reporte del día</small></span><Check size={22} aria-hidden="true" class="ok" /></li>
         </ul>
         <a class="btn btn--claro" href={enlace(SERVICIOS[2])} target="_blank" rel="noopener">Cotizar verificación de pagos</a></div>
-      <Image src={pagos} alt="" widths={[420, 710]} sizes="(max-width: 999px) 90vw, 560px" class="pagos__i" />
+      {videoDe('pagos') ? <video class="pagos__i frase__m" src={videoDe('pagos')} poster="/video/inicio/pagos.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video></video> : <Image src={pagos} alt="" widths={[420, 710]} sizes="(max-width: 999px) 90vw, 560px" class="pagos__i" />}
     </div></div>
   </section>
 
