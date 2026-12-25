@@ -56,6 +56,11 @@ if (import.meta.env.PUBLIC_FORMULARIO === '1') {
 
 // Videos de fondo, siempre mudos: se descargan al acercarse. Con movimiento reducido queda la imagen de portada.
 if (mov) {
-  const vv = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target as HTMLVideoElement; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { rootMargin: '20% 0px' });
+  const cerca = new Set<Element>();
+  // Las frases están apiladas: solo se reproduce (y se descarga) la que se ve.
+  const ajustar = (v: HTMLVideoElement) => { const f = v.closest('.frase'); if (cerca.has(v) && (!f || f.classList.contains('is-on'))) v.play().catch(() => {}); else v.pause(); };
+  const vv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) cerca.add(e.target); else cerca.delete(e.target); ajustar(e.target as HTMLVideoElement); }), { rootMargin: '20% 0px' });
+  const cambio = new MutationObserver((ms) => ms.forEach((m) => (m.target as Element).querySelectorAll<HTMLVideoElement>('[data-video]').forEach(ajustar)));
+  $$('.frase').forEach((f) => cambio.observe(f, { attributes: true, attributeFilter: ['class'] }));
   $$('[data-video]').forEach((v) => vv.observe(v));
 }
