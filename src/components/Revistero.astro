@@ -19,7 +19,7 @@ const vuelta = [{ viajero: astro, k: 'astro' }, ...piezas.slice(0, medio), { via
 ---
 <div class="orb" data-orbita>
   {vuelta.map((p, i) => { const a = (i / total) * Math.PI * 2 - Math.PI / 2, st = `--a:${(((a + 0.2 * Math.sin(2 * a)) * 180) / Math.PI).toFixed(2)}deg;--g:${((i * 37) % 19) - 9}deg`; return p.viajero
-    ? <div class={`orb__p orb__v orb__v--${p.k}`} style={st} aria-hidden="true"><Image src={p.viajero} alt="" widths={[200, 360]} sizes="(max-width: 999px) 110px, 200px" loading="eager" draggable="false" /></div>
+    ? <div class={`orb__p orb__v orb__v--${p.k}`} style={st} aria-hidden="true"><Image src={p.viajero} alt="" widths={[200, 360]} sizes="(max-width: 999px) 110px, 200px" loading="eager" draggable="false" />{p.k === 'astro' && ['🚀', '💡', '💙'].map((e, j) => <span class={`emo emo--${j + 1}`}>{e}</span>)}</div>
     : <a class={`orb__p rv rv--${p.v}`} style={st} href={enlace(p.s)} draggable="false" aria-label={p.s.nombre}><span class="rv__in">
         <Image src={p.img} alt="" widths={[200, 340]} sizes="(max-width: 999px) 96px, 170px" loading="eager" class="rv__f" draggable="false" />
         <span class="rv__c"><Image src={p.v === 'hielo' ? logoAzul : logo} alt="" width={110} height={20} loading="eager" draggable="false" /><i>{p.n}</i></span>

@@ -294,7 +294,7 @@ p{text-wrap:pretty}
 }
 /* Emoji animado junto a los títulos; decorativo, los lectores no lo anuncian */
 h2[data-emo]::after{content:attr(data-emo);content:attr(data-emo) / "";display:inline-block;margin-left:.3em;font:400 .82em/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;letter-spacing:0;transform-origin:60% 80%}.mov h2[data-emo]::after{animation:saluda 4.2s ease-in-out infinite}
-.barra,.hero__m{display:none}
+.barra,.orb__v .emo{display:none}
 
 /* === Celular: escala propia, filas que se deslizan y barra inferior === */
 @media (max-width:640px){
@@ -306,19 +306,17 @@ h2[data-emo]::after{content:attr(data-emo);content:attr(data-emo) / "";display:i
   .ico{width:42px;height:42px;border-radius:12px}.ico--s{width:36px;height:36px}.card{padding:16px}.flo{display:none}
 
   /* Filas que se deslizan de lado */
-  .frases__g,.fund__m,.modos--p,.sistema .mods,.orb,.bento:has(>:nth-child(7)){scroll-snap-type:x mandatory;scroll-padding-inline:20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}
-  :is(.frases__g,.fund__m,.modos--p,.sistema .mods,.orb,.bento:has(>:nth-child(7)))>*{scroll-snap-align:start}
+  .frases__g,.fund__m,.modos--p,.sistema .mods,.bento:has(>:nth-child(7)){scroll-snap-type:x mandatory;scroll-padding-inline:20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}
+  :is(.frases__g,.fund__m,.modos--p,.sistema .mods,.bento:has(>:nth-child(7)))>*{scroll-snap-align:start}
   .mov :is(.fund__m,.modos--p,.bento:has(>:nth-child(7)))>[data-reveal]{opacity:1;transform:none}
   .fund__m,.modos--p{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:10px}
   .bento:has(>:nth-child(7)){grid-template-columns:none;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:86%;padding-bottom:12px}
 
   /* Portada */
-  .hero--o{display:flex;flex-direction:column}.hero__g--o{min-height:0;padding-block:6px 18px}.hero__g--o .hero__t::before{display:none}
+  .hero__g--o{min-height:max(560px,calc(100svh - var(--alto) - 62px))}.hero__g--o .hero__t::before{inset:-7% -5%}
   .hero__g--o h1{font-size:clamp(2rem,9.6vw,2.5rem)}.hero__g--o .hero__p{font-size:1rem;line-height:1.45;margin:10px auto 16px;max-width:36ch}
-  .hero__g--o .fila{flex-direction:row;flex-wrap:wrap}.hero__g--o .fila .btn{width:auto;flex:0 1 auto}
-  .hero__m{display:block;width:132px;margin:0 auto 6px}.hero__m .emo{font-size:1.7rem}.hero__m .emo--1{left:-30%;top:12%}.hero__m .emo--2{right:-32%;top:26%}.hero__m .emo--3{left:-24%;top:66%}
-  .orb{position:relative;inset:auto;order:2;display:flex;gap:12px;margin:0;padding-block:6px 24px;touch-action:auto;cursor:auto;--w:112px}.orb__v{display:none}
-  .orb .orb__p{position:relative;left:auto;top:auto;flex:none;transform:none!important;opacity:1!important;z-index:auto!important;will-change:auto}
+  .hero__g--o .fila{flex-direction:row}.hero__g--o .fila .btn{width:auto;flex:0 1 auto}
+  .orb{--rx:37;--ry:39;--w:clamp(76px,22vw,92px)}.orb__v .emo{display:block;font-size:1.45rem}.orb__v .emo--1{left:-14%;top:-2%}.orb__v .emo--2{right:-14%;top:36%}.orb__v .emo--3{left:-10%;top:66%}
 
   /* Servicios */
   .servs{grid-template-columns:1fr 1fr;gap:8px}.servs .serv{padding:12px}.servs .serv .ico{width:34px;height:34px;border-radius:10px}.servs .serv .ico svg{width:18px;height:18px}.servs .serv__top{margin-bottom:8px}.servs .serv__n{font-size:1rem}.servs .serv__f{display:none}
@@ -372,3 +370,4 @@ h2[data-emo]::after{content:attr(data-emo);content:attr(data-emo) / "";display:i
   .barra>*{display:grid;justify-items:center;align-content:center;gap:3px;min-height:54px;border-radius:12px;font:500 12px/1 var(--c)}.barra>[aria-current],.barra>[aria-expanded=true]{color:#fff;background:rgba(37,158,254,.2)}.barra :focus-visible,.barra>:focus-visible{outline-color:var(--electrico);outline-offset:-3px}
   .barra__wa{align-content:end!important;padding-bottom:6px;color:#fff}.barra__wa span{display:grid;place-items:center;width:46px;height:46px;margin-top:-22px;border-radius:16px;background:#12A150;border:3px solid #00012E}.barra__wa svg{width:24px;height:24px}
 }
+@media (max-width:380px){.hero__g--o .fila{gap:6px;flex-wrap:nowrap;margin-inline:-8px}.hero__g--o .fila .btn{padding:0 9px;font-size:.84rem;gap:5px}}

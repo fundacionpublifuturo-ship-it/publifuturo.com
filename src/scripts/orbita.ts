@@ -1,7 +1,7 @@
 // Órbita de revistas: gira sola, se arrastra con inercia y descansa fuera de pantalla.
 const o = document.querySelector<HTMLElement>('[data-orbita]')!, caja = o.parentElement!, P = [...o.querySelectorAll<HTMLElement>('.orb__p')], N = P.length;
 const mueve = document.documentElement.classList.contains('mov'), textos = [...caja.querySelectorAll<HTMLElement>('.pal, .hero__p, .btn--v')];
-if (!matchMedia('(max-width: 640px)').matches) { // en celular las revistas son una fila que se desliza con el dedo
+{
   const G = P.map((p) => parseFloat(getComputedStyle(p).getPropertyValue('--g')));
   let rx = 0, ry = 0, reparto = 0.2 /* separa las revistas donde la elipse es más cerrada */, ang = -Math.PI / 2, vel = 0.0011, ult = 0, corre = false, baja: null | { x: number; a: number; lx: number; lt: number; m: boolean } = null, mudo = false, encima = false;
   let zonas: { x: number; y: number; w: number; h: number }[] = [], tam: number[][] = [];
