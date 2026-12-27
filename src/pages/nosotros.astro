@@ -1,16 +1,16 @@
 ---
+import Emo from '../components/Emo.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Icono from '../components/Icono.astro';
 import Portada from '../components/Portada.astro';
 import Cierre from '../components/Cierre.astro';
 import Mascota from '../components/Mascota.astro';
 import ensena from '../assets/img/ai-14.webp';
 import { MENSAJE, MISION, PILARES, VISION, wa } from '../data/sitio';
 import { migas } from '../data/esquema';
-const hacemos: [string, string, string][] = [
-  ['Desarrollamos', 'Páginas, tiendas y sistemas a la medida.', '/servicios/desarrollo-web/'], ['Producimos', 'Contenido que se graba, se produce y se publica.', '/servicios/redes-sociales/'],
-  ['Automatizamos', 'Procesos que responden, gestionan y hacen seguimiento.', '/servicios/automatizacion/'], ['Enseñamos', 'Formación presencial y virtual, aplicada a tu negocio.', '/servicios/cursos/'],
+const hacemos: [string, string, string, string, string][] = [
+  ['Desarrollamos', 'Páginas, tiendas y sistemas a la medida.', '/servicios/desarrollo-web/', '💻', '#F97316'], ['Producimos', 'Contenido que se graba, se produce y se publica.', '/servicios/redes-sociales/', '🎬', '#EC4899'],
+  ['Automatizamos', 'Procesos que responden, gestionan y hacen seguimiento.', '/servicios/automatizacion/', '⚡', '#8B5CF6'], ['Enseñamos', 'Formación presencial y virtual, aplicada a tu negocio.', '/servicios/cursos/', '🎓', '#22C55E'],
 ];
 ---
 <Base titulo="Fundación PubliFuturo Colombia · Quiénes somos" descripcion="Somos una fundación de Ibagué que impulsa a personas, emprendedores y comunidades con educación, tecnología e innovación. Conoce nuestra misión y visión." datos={[migas(['Nosotros', '/nosotros/'])]}>
@@ -19,14 +19,14 @@ const hacemos: [string, string, string][] = [
   </Portada>
   <section class="sec"><div class="wrap">
     <h2 class="sr">Misión y visión</h2>
-    <div class="modos modos--p"><article class="card modo" data-reveal><h3>Nuestra misión</h3><p class="modo__p">{MISION}</p></article><article class="card modo" data-reveal style="--i:1"><h3>Nuestra visión</h3><p class="modo__p">{VISION}</p></article></div>
+    <div class="modos modos--p"><article class="card modo" data-reveal><h3><span aria-hidden="true">🎯</span> Nuestra misión</h3><p class="modo__p">{MISION}</p></article><article class="card modo" data-reveal style="--i:1"><h3><span aria-hidden="true">🔭</span> Nuestra visión</h3><p class="modo__p">{VISION}</p></article></div>
   </div></section>
   <section class="sec hielo"><div class="wrap">
     <div class="cab" data-reveal><h2 data-emo="🧭">Hacia dónde vamos.</h2></div>
-    <ul class="pilares pilares--g">{PILARES.map((p, i) => <li data-reveal style={`--i:${i}`}><span class="ico"><Icono n={p.i} t={24} /></span><b>{p.t}</b></li>)}</ul>
+    <ul class="pilares pilares--g">{PILARES.map((p, i) => <li data-reveal style={`--i:${i}`}><Emo n={p.i} /><b>{p.t}</b></li>)}</ul>
   </div></section>
   <section class="sec"><div class="wrap flujo">
-    <div data-reveal><h2 data-emo="💪">Lo que hacemos.</h2><ul class="verbos">{hacemos.map(([v, t, h]) => <li><a href={h}><b>{v}</b><span>{t}</span></a></li>)}</ul></div>
+    <div data-reveal><h2 data-emo="💪">Lo que hacemos.</h2><ul class="verbos">{hacemos.map(([v, t, h, e, c]) => <li><a href={h}><Emo e={e} c={c} /><span><b>{v}</b><span>{t}</span></span></a></li>)}</ul></div>
     <div class="maqueta maqueta--i" data-reveal style="--i:2"><Image src={ensena} alt="" widths={[420, 800]} sizes="(max-width: 999px) 90vw, 560px" /></div>
   </div></section>
   <div class="aire"></div>

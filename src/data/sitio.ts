@@ -3,6 +3,7 @@ import type { NombreIcono } from './iconos';
 export const SITIO = {
   nombre: 'PubliFuturo',
   legal: 'Fundación PubliFuturo Colombia',
+  nit: '', // al escribirlo aparece en el pie y en los textos legales
   url: 'https://www.publifuturo.com',
   telefono: '312 842 2225',
   whatsapp: '573128422225',

@@ -1,8 +1,8 @@
 ---
-// Aviso de medición. Solo existe si hay identificadores (ver data/medicion.ts); nada se carga antes de aceptar.
+// Aviso de medición. Nada se carga antes de aceptar; los identificadores están en data/medicion.ts.
 ---
 <section class="cons" data-cons hidden aria-label="Preferencias de cookies" tabindex="-1">
-  <p><b>¿Nos ayudas a medir?</b> Con tu permiso usamos Google y Meta para saber qué páginas y anuncios funcionan. <a href="/legal/cookies/">Política de cookies</a></p>
-  <div class="fila"><button type="button" class="btn btn--s btn--b" data-v="no">Rechazar</button><button type="button" class="btn btn--s btn--b" data-v="si">Aceptar</button></div>
+  <p><b><span aria-hidden="true">🍪</span> Tú decides sobre las cookies.</b> Usamos lo necesario para que el sitio funcione. Solo si aceptas, medimos con Google y Meta qué páginas y anuncios sirven. <a href="/legal/cookies/">Política de cookies</a></p>
+  <div class="fila"><button type="button" class="btn btn--s btn--b" data-v="no">Solo lo necesario</button><button type="button" class="btn btn--s btn--b" data-v="si">Aceptar</button></div>
 </section>
 <script>import '../scripts/consentimiento';</script>

@@ -5,13 +5,14 @@ import TarjetaServicio from '../../components/TarjetaServicio.astro';
 import Cierre from '../../components/Cierre.astro';
 import { MENSAJE, SITIO, wa } from '../../data/sitio';
 import { NECESIDADES, SERVICIOS, enlace } from '../../data/servicios';
+import { NECESIDAD } from '../../data/emojis';
 import { migas } from '../../data/esquema';
 const datos = [migas(['Servicios', '/servicios/']), { '@type': 'ItemList', itemListElement: SERVICIOS.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.nombre, url: SITIO.url + enlace(s) })) }];
 ---
 <Base titulo="Servicios digitales para negocios en Ibagué · PubliFuturo" descripcion="Diez servicios para vender en línea, administrar tu negocio, conseguir clientes, crear contenido y aprender. Precios desde, sin sorpresas." datos={datos}>
   <Portada ruta={[['Servicios']]} titulo="¿Qué necesita tu negocio?" texto="Elige una necesidad y te mostramos por dónde empezar. Los valores son «desde» y se ajustan a tu alcance.">
     <div class="filtro entra" style="--d:.3s" role="group" aria-label="Filtrar por necesidad" data-filtro hidden>
-      <button type="button" aria-pressed="true" data-n="">Todos</button>{NECESIDADES.map((n) => <button type="button" aria-pressed="false" data-n={n}>{n}</button>)}
+      <button type="button" aria-pressed="true" data-n=""><span aria-hidden="true">🌈</span> Todos</button>{NECESIDADES.map((n) => <button type="button" aria-pressed="false" data-n={n}><span aria-hidden="true">{NECESIDAD[n]}</span> {n}</button>)}
     </div>
   </Portada>
   <section class="sec hielo"><div class="wrap">

@@ -1,0 +1,48 @@
+---
+// Lo que hay detrás de cada servicio: qué cambia, detalle con fotos, cómo elegir y qué hace falta.
+import { Image } from 'astro:assets';
+import Emo from './Emo.astro';
+import { ARTICULOS } from '../data/articulos';
+import { DETALLES } from '../data/detalles';
+import { RUEDA } from '../data/emojis';
+import { videoDe } from '../data/videos';
+interface Props { slug: string; parte: 'cambia' | 'fotos' | 'guia' | 'inicio' }
+const { slug, parte } = Astro.props, d = DETALLES[slug];
+const guias = ARTICULOS.filter((a) => a.servicio === slug);
+const col = (i: number) => RUEDA[i % RUEDA.length];
+---
+{d && parte === 'cambia' && <section class="sec" id="cambia"><div class="wrap">
+  <div class="cab" data-reveal><h2 data-emo="🔄">Lo que cambia en tu negocio.</h2></div>
+  <ul class="cambia">{d.hoy.map(([e, a, b], i) => <li class="card" data-reveal style={`--i:${i};--e:${col(i)}`}><Emo e={e} c={col(i)} /><div><p class="cambia__a"><b>Hoy</b> {a}</p><p class="cambia__b"><span aria-hidden="true">✅</span><span><b>Con PubliFuturo:</b> {b}</span></p></div></li>)}</ul>
+</div></section>}
+
+{d && parte === 'fotos' && <section class="sec hielo" id="detalle"><div class="wrap">
+  <div class="cab" data-reveal><h2 data-emo="🔍">Míralo por dentro.</h2></div>
+  <div class="dets">{d.bloques.map((b, i) => <article class="det" style={`--e:${col(i)}`}>
+    <div class:list={['det__v', b.marco && `det__v--${b.marco}`]} data-reveal>
+      {b.marco === 'cel' ? <div class="tel tel--fijo"><Image src={b.img} alt={b.alt} widths={[300, 600]} sizes="230px" /></div>
+        : b.marco === 'pc' ? <div class="pc"><div class="pc__b"><i></i><i></i><i></i></div><Image src={b.img} alt={b.alt} widths={[520, 900, 1400]} sizes="(max-width: 999px) 80vw, 560px" /></div>
+        : b.video && videoDe(b.video) ? <video poster={`/video/inicio/${b.video}.webp`} muted loop playsinline preload="none" aria-label={b.alt} tabindex="-1" data-video><source media="(max-width: 999px)" src={`/video/inicio/${b.video}-m.mp4`} type="video/mp4" /><source src={`/video/inicio/${b.video}.mp4`} type="video/mp4" /></video>
+        : <Image src={b.img} alt={b.alt} widths={[420, 800]} sizes="(max-width: 999px) 80vw, 560px" />}
+    </div>
+    <div class="det__t" data-reveal style="--i:1"><Emo e={b.e} c={col(i)} /><h3>{b.t}</h3><p>{b.x}</p><ul>{b.p.map((x) => <li><span aria-hidden="true">✅</span>{x}</li>)}</ul></div>
+  </article>)}</div>
+</div></section>}
+
+{d && parte === 'guia' && <section class="sec" id="guia"><div class="wrap">
+  <div class="cab" data-reveal><h2 data-emo="🧭">{d.guia.t}</h2><p>{d.guia.x}</p></div>
+  <div class="guia">{d.guia.items.map(([e, t, x], i) => <article class="card" data-reveal style={`--i:${i};--e:${col(i + 2)}`}><Emo e={e} c={col(i + 2)} /><h3>{t}</h3><p>{x}</p></article>)}</div>
+</div></section>}
+
+{d && parte === 'inicio' && <section class="sec" id="empezar"><div class="wrap">
+  <div class="cab" data-reveal><h2 data-emo="🚀">Para empezar.</h2></div>
+  <div class="inicio">
+    <article class="card" data-reveal><h3>Qué necesitamos de ti</h3><ul>{d.necesito.map(([e, t], i) => <li><Emo e={e} c={col(i)} s />{t}</li>)}</ul></article>
+    <article class="card" data-reveal style="--i:1"><h3>Todo queda por escrito</h3><ul>
+      <li><Emo e="🔍" c={col(5)} s />Conocemos tu negocio, tus objetivos y lo que hoy te frena.</li>
+      <li><Emo e="📝" c={col(4)} s />Recibes una propuesta con alcance, modalidad y valor.</li>
+      <li><Emo e="🤝" c={col(1)} s />Firmamos un contrato y un documento de requerimientos.</li>
+      <li><Emo e="🎓" c={col(2)} s />Te capacitamos y seguimos contigo con soporte y mejoras.</li></ul></article>
+  </div>
+  {guias.length > 0 && <div class="lee">{guias.map((a, i) => <a class="card" href={`/recursos/${a.id}/`}><Emo e="📖" c={col(i + 3)} s /><span><small>Guía gratis</small><b>{a.titulo}</b></span></a>)}</div>}
+</div></section>}

@@ -6,6 +6,5 @@ export default defineConfig({
   trailingSlash: 'ignore',
   // Scripts siempre en archivo: el portal usa una política que prohíbe scripts dentro del HTML.
   vite: { build: { assetsInlineLimit: 0 } },
-  // Los textos legales entran al sitemap cuando dejen de ser borrador.
-  integrations: [sitemap({ filter: (u) => !/\/(legal|admin)\//.test(u) })],
+  integrations: [sitemap({ filter: (u) => !/\/admin\//.test(u) })],
 });

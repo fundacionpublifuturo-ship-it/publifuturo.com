@@ -1,13 +1,14 @@
 ---
+import Emo from './Emo.astro';
 import { ArrowRight } from '@lucide/astro';
-import Icono from './Icono.astro';
 import { cop } from '../data/sitio';
+import { marcaDe } from '../data/emojis';
 import { enlace, type Servicio } from '../data/servicios';
 interface Props { s: Servicio }
-const { s } = Astro.props;
+const { s } = Astro.props, [e, c, o] = marcaDe(s.slug);
 ---
-<a class="card serv" href={enlace(s)} data-luz>
-  <span class="serv__top"><span class="ico"><Icono n={s.icono} t={24} /></span><span class="serv__go"><ArrowRight size={20} aria-hidden="true" /></span></span>
+<a class="card serv" href={enlace(s)} data-luz style={`--c1:${c};--c2:${o}`}>
+  <span class="serv__top"><Emo e={e} c={c} /><span class="serv__go"><ArrowRight size={20} aria-hidden="true" /></span></span>
   <span class="serv__n">{s.nombre}</span>
   <span class="serv__f">{s.frase}</span>
   <span class="serv__p">Desde <b>{cop(s.desde)}</b>{s.unidad}</span>

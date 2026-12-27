@@ -1,12 +1,13 @@
 ---
+import Emo from '../components/Emo.astro';
 import { Image } from 'astro:assets';
-import { Play, Check } from '@lucide/astro';
+import { Play } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
-import Icono from '../components/Icono.astro';
 import WaIcono from '../components/WaIcono.astro';
 import Portada from '../components/Portada.astro';
 import Pasos from '../components/Pasos.astro';
 import Preguntas from '../components/Preguntas.astro';
+import Detalle from '../components/Detalle.astro';
 import Cierre from '../components/Cierre.astro';
 import TarjetaServicio from '../components/TarjetaServicio.astro';
 import tablero from '../assets/img/sys-d-dashboard.webp';
@@ -49,8 +50,8 @@ const preguntas: Pregunta[] = [
 ];
 const desc = 'Punto de venta, inventario, caja, cartera, facturación y reportes en un solo sistema, con tu marca. Prueba la demo sin registrarte. Desde $200.000 al mes.';
 ---
-<Base titulo="Sistema de inventario, caja y facturación para tiendas" descripcion={desc} datos={[oferta(s.nombre, desc, SITIO.url + '/sistema/', s.desde, true), migas(['Sistema', '/sistema/']), faq(preguntas)]}>
-  <Portada ruta={[['Servicios', '/servicios/'], ['Sistema']]} sobre="Sistema contable, administrativo y facturación" titulo="Todo tu negocio en un solo sistema." texto="Punto de venta, inventario, caja, cartera y reportes, con tu logo y tus colores. Pruébalo ahora, sin registrarte.">
+<Base titulo="Sistema de inventario, caja y facturación para tiendas" descripcion={desc} datos={[oferta(s.nombre, desc, SITIO.url + '/sistema/', s.desde, true, modulos.map(([, titulo, texto]) => ({ titulo, texto })), s.slug), migas(['Sistema', '/sistema/']), faq(preguntas)]} og={s.slug} acento={s.slug}>
+  <Portada ruta={[['Servicios', '/servicios/'], ['Sistema']]} sobre="🧾 Sistema contable, administrativo y facturación" titulo="Todo tu negocio en un solo sistema." texto="Punto de venta, inventario, caja, cartera y reportes, con tu logo y tus colores. Pruébalo ahora, sin registrarte.">
     <div class="fila entra" style="--d:.32s"><a class="btn" href="/demo.html"><Play size={18} aria-hidden="true" />Probar la demo</a><a class="btn btn--v" href={link} target="_blank" rel="noopener"><WaIcono />Pedir demo personalizada</a></div>
     <p class="precio entra" style="--d:.42s">Desde <b>{cop(s.desde)}</b>{s.unidad}</p>
     <div slot="visual" class="equipo entra" style="--d:.15s">
@@ -59,31 +60,39 @@ const desc = 'Punto de venta, inventario, caja, cartera, facturación y reportes
     </div>
   </Portada>
 
+  <nav class="salta" aria-label="En esta página"><div class="wrap">{[['cambia', '🔄', 'Qué cambia'], ['modulos', '🧩', 'Módulos'], ['detalle', '🔍', 'Por dentro'], ['guia', '🧭', 'Para quién'], ['demo', '🎮', 'Demo'], ['empezar', '🚀', 'Para empezar'], ['preguntas', '🤔', 'Preguntas']].map(([h, e, t]) => <a href={`#${h}`}><span aria-hidden="true">{e}</span>{t}</a>)}</div></nav>
+  <Detalle slug={s.slug} parte="cambia" />
+
   <section class="sec" id="modulos"><div class="wrap">
     <div class="cab" data-reveal><h2 data-emo="🧩">Módulos que se activan según tu negocio.</h2><p>Si no manejas servicio técnico o mayoristas, simplemente no aparecen.</p></div>
-    <div class="bento">{modulos.map(([i, t, x], k) => <article class="card" data-reveal style={`--i:${k % 3}`}><span class="ico"><Icono n={i} t={24} /></span><h3>{t}</h3><p>{x}</p></article>)}</div>
+    <div class="bento">{modulos.map(([i, t, x], k) => <article class="card" data-reveal style={`--i:${k % 3}`}><Emo n={i} /><h3>{t}</h3><p>{x}</p></article>)}</div>
   </div></section>
 
-  <section class="sec hielo"><div class="wrap flujo">
+  <Detalle slug={s.slug} parte="fotos" />
+
+  <section class="sec"><div class="wrap flujo">
     <div data-reveal><h2 data-emo="🧾">Cada documento, en orden y al día.</h2>
-      <ul class="checks"><li><Check size={20} aria-hidden="true" />Facturas POS con rango de numeración y control de resoluciones.</li><li><Check size={20} aria-hidden="true" />Anulaciones con reglas, notas crédito y débito.</li><li><Check size={20} aria-hidden="true" />Búsqueda por fecha, cliente, vendedor y medio de pago.</li><li><Check size={20} aria-hidden="true" />Exporta a PDF, Excel y Word.</li></ul>
+      <ul class="checks"><li><Emo e="🧾" c="#6366F1" s />Facturas POS con rango de numeración y control de resoluciones.</li><li><Emo e="🚫" c="#F43F5E" s />Anulaciones con reglas, notas crédito y débito.</li><li><Emo e="🔎" c="#06B6D4" s />Búsqueda por fecha, cliente, vendedor y medio de pago.</li><li><Emo e="📤" c="#22C55E" s />Exporta a PDF, Excel y Word.</li></ul>
       <p class="ent">La facturación electrónica se integra cuando aplica y el negocio la requiere; su alcance se define en el anexo técnico.</p></div>
     <div class="pc" data-reveal style="--i:2"><div class="pc__b"><i></i><i></i><i></i></div><Image src={facturas} alt="Pantalla de facturas y anulaciones, con datos de ejemplo" widths={[520, 900, 1400]} sizes="(max-width: 999px) 92vw, 580px" /></div>
   </div></section>
 
-  <section class="sec"><div class="wrap">
+  <Detalle slug={s.slug} parte="guia" />
+
+  <section class="sec hielo"><div class="wrap">
     <div class="cab" data-reveal><h2 data-emo="🎨">No vendemos un software enlatado.</h2><p>Partimos de un sistema probado y lo ajustamos a cómo vende, cobra y controla su inventario cada empresa. Lo usamos en tiendas de tecnología y lo adaptamos a otros comercios, como ferreterías y negocios de consumo.</p></div>
-    <div class="bento">{base.map(([i, t, x], k) => <article class="card" data-reveal style={`--i:${k}`}><span class="ico"><Icono n={i} t={24} /></span><h3>{t}</h3><p>{x}</p></article>)}</div>
+    <div class="bento">{base.map(([i, t, x], k) => <article class="card" data-reveal style={`--i:${k}`}><Emo n={i} /><h3>{t}</h3><p>{x}</p></article>)}</div>
   </div></section>
 
-  <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2 data-emo="🛠️">Lo montamos sin parar tu negocio.</h2></div><Pasos lista={pasos} /></div></section>
+  <Detalle slug={s.slug} parte="inicio" />
+  <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2 data-emo="🛠️">Lo montamos sin parar tu negocio.</h2></div><Pasos lista={pasos} emojis={['💬', '🎨', '📦', '🎓']} /></div></section>
 
-  <section class="sec"><div class="wrap"><div class="demo" data-luz data-reveal>
+  <section class="sec" id="demo"><div class="wrap"><div class="demo" data-luz data-reveal>
     <div><h2 data-emo="🎮">Una demo real, con datos de ejemplo.</h2><p>Vende, cobra, cierra caja y mira los reportes. Son 20 módulos con 14 días de operación. Lo que hagas se guarda solo en tu navegador y puedes reiniciarla cuando quieras.</p></div>
     <a class="btn btn--claro" href="/demo.html"><Play size={18} aria-hidden="true" />Abrir la demo</a>
   </div></div></section>
 
-  <section class="sec hielo"><div class="wrap faq-g"><h2 data-reveal data-emo="🤔">Preguntas frecuentes</h2><Preguntas lista={preguntas} /></div></section>
+  <section class="sec hielo" id="preguntas"><div class="wrap faq-g"><h2 data-reveal data-emo="🤔">Preguntas frecuentes</h2><Preguntas lista={preguntas} /></div></section>
   <section class="sec"><div class="wrap"><div class="cab" data-reveal><h2 data-emo="👀">También te puede servir.</h2></div><div class="rel">{['verificacion-pagos', 'desarrollo-web', 'automatizacion'].map((r) => <TarjetaServicio s={SERVICIOS.find((x) => x.slug === r)!} />)}</div></div></section>
   <div class="aire"></div>
   <Cierre titulo="Míralo con tu marca." texto="Cuéntanos tu negocio y te mostramos una demo personalizada. Sin compromiso." href={link} boton="Pedir mi demo" />

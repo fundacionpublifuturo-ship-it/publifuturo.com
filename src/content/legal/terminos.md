@@ -1,14 +1,14 @@
 ---
 titulo: Términos y condiciones
 descripcion: Condiciones de uso del sitio y reglas generales para contratar servicios y cursos con la Fundación PubliFuturo Colombia.
-version: 2026-12-24
-borrador: true
+version: 2026-12-27
+borrador: false
 ---
 Estos términos regulan el uso de este sitio y las condiciones generales de nuestros servicios. La propuesta y el contrato que aceptes para un servicio concreto prevalecen sobre este texto.
 
 ## 1. Quiénes somos
 
-Fundación PubliFuturo Colombia, NIT pendiente de incorporar, con sede en la Cra. 6 #18-49, Ibagué, Tolima. Correo: [contacto@publifuturo.com](mailto:contacto@publifuturo.com).
+Fundación PubliFuturo Colombia, con sede en la Cra. 6 #18-49, Ibagué, Tolima. Correo: [contacto@publifuturo.com](mailto:contacto@publifuturo.com).
 
 ## 2. Precios
 
@@ -55,7 +55,7 @@ El contenido, la modalidad, el valor, las fechas y las condiciones de matrícula
 
 ## 12. Retracto y garantías
 
-Si eres consumidor, conservas los derechos del Estatuto del Consumidor, Ley 1480 de 2011, entre ellos el retracto en ventas a distancia cuando aplique y la garantía legal.
+Si eres consumidor, conservas los derechos del Estatuto del Consumidor, Ley 1480 de 2011. En [Retracto, reembolsos y PQRS](/legal/retracto-y-pqrs/) explicamos cuándo aplican y cómo pedirlos.
 
 ## 13. Uso del sitio
 

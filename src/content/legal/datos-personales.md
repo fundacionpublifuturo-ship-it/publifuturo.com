@@ -1,15 +1,14 @@
 ---
 titulo: Política de tratamiento de datos personales
 descripcion: Cómo la Fundación PubliFuturo Colombia recoge, usa y protege los datos personales, y cómo ejercer tus derechos.
-version: 2026-12-24
-borrador: true
+version: 2026-12-27
+borrador: false
 ---
 Esta política explica cómo tratamos los datos personales, según la Ley 1581 de 2012 y el Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015.
 
 ## 1. Responsable
 
 - **Nombre:** Fundación PubliFuturo Colombia
-- **NIT:** pendiente de incorporar
 - **Dirección:** Cra. 6 #18-49, Ibagué, Tolima
 - **Correo:** [contacto@publifuturo.com](mailto:contacto@publifuturo.com)
 - **Teléfono y WhatsApp:** 312 842 2225
@@ -66,4 +65,4 @@ Aplicamos medidas técnicas, humanas y administrativas razonables para proteger 
 
 ## 10. Vigencia
 
-Esta versión rige desde su publicación definitiva. Si hacemos cambios importantes, los anunciaremos en esta página.
+Esta política rige desde el 27 de diciembre de 2026. Las bases de datos se conservan mientras la Fundación preste sus servicios o la ley lo exija. Si hacemos cambios importantes, los anunciaremos en esta página.

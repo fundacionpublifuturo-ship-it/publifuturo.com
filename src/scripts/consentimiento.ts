@@ -23,7 +23,7 @@ caja.addEventListener('click', (e) => {
   if (v === 'si' && antes !== 'si') cargar();
   if (v === 'no' && antes === 'si') location.reload(); // recargar es la única forma de retirar lo ya cargado
 });
-document.querySelector('[data-consentir]')?.addEventListener('click', () => { caja.hidden = false; caja.focus(); });
+document.querySelectorAll('[data-consentir]').forEach((b) => b.addEventListener('click', () => { caja.hidden = false; caja.focus(); }));
 if (leer() === 'si') cargar(); else if (!leer()) caja.hidden = false;
 
 // Conversiones. Solo se envían si la persona aceptó, y nunca llevan nombre, teléfono ni el texto del mensaje.

@@ -5,14 +5,16 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Consentimiento from '../components/Consentimiento.astro';
-import { MIDE } from '../data/medicion';
+import { existsSync } from 'node:fs';
+import { MARCA } from '../data/emojis';
 import { REDES, SITIO } from '../data/sitio';
-interface Props { titulo: string; descripcion: string; datos?: object[]; indexar?: boolean; tipo?: 'website' | 'article' }
-const { titulo, descripcion, datos = [], indexar = true, tipo = 'website' } = Astro.props;
+interface Props { titulo: string; descripcion: string; datos?: object[]; indexar?: boolean; tipo?: 'website' | 'article'; og?: string; acento?: string }
+const { titulo, descripcion, datos = [], indexar = true, tipo = 'website', og: propia, acento } = Astro.props;
+const col = acento && MARCA[acento];
 const canonica = new URL(Astro.url.pathname, SITIO.url).href;
-const og = SITIO.url + '/og-portada.jpg';
+const general = SITIO.url + '/og-portada.jpg', og = propia && existsSync(`public/og/${propia}.jpg`) ? `${SITIO.url}/og/${propia}.jpg` : general;
 const negocio = {
-  '@type': ['ProfessionalService', 'NGO'], '@id': SITIO.url + '/#organizacion', name: SITIO.nombre, legalName: SITIO.legal, url: SITIO.url, image: og, logo: SITIO.url + '/apple-touch-icon.png',
+  '@type': ['ProfessionalService', 'NGO'], '@id': SITIO.url + '/#organizacion', name: SITIO.nombre, legalName: SITIO.legal, url: SITIO.url, image: general, logo: SITIO.url + '/apple-touch-icon.png',
   telephone: '+' + SITIO.whatsapp, email: SITIO.correo, sameAs: REDES.map((r) => r.url),
   address: { '@type': 'PostalAddress', streetAddress: SITIO.direccion, addressLocality: 'Ibagué', addressRegion: 'Tolima', addressCountry: 'CO' },
   openingHoursSpecification: [
@@ -39,17 +41,17 @@ const grafo = JSON.stringify({ '@context': 'https://schema.org', '@graph': [nego
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonica} />
-    <meta property="og:image" content={og} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="PubliFuturo: hacemos crecer tu negocio digital." />
+    <meta property="og:image" content={og} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content={og === general ? 'PubliFuturo: hacemos crecer tu negocio digital.' : titulo} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('mov');</script>
     <script is:inline type="application/ld+json" set:html={grafo} />
   </head>
-  <body>
+  <body class:list={[{ acento: col }]} style={col ? `--c1:${col[1]};--c2:${col[2]}` : undefined}>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
     <Header />
     <main id="contenido"><slot /></main>
     <Footer />
-    {MIDE && <Consentimiento />}
+    <Consentimiento />
     <script>import '../scripts/comun';</script>
   </body>
 </html>

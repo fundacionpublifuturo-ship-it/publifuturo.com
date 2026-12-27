@@ -1,8 +1,8 @@
 ---
 titulo: Política de cookies
 descripcion: Qué guarda este sitio en tu navegador, para qué sirve y cómo aceptar o rechazar la medición.
-version: 2026-12-24
-borrador: true
+version: 2026-12-27
+borrador: false
 ---
 Una cookie es un archivo pequeño que un sitio guarda en tu navegador. También existe el almacenamiento local, que cumple una función parecida.
 
@@ -18,11 +18,21 @@ Esto no se usa para seguirte ni para publicidad.
 
 ## Medición y publicidad
 
-Podemos usar Google Analytics, Google Ads y Meta para saber qué páginas ayudan y medir nuestras campañas. **Solo se cargan si las aceptas.** Mientras no aceptes, no se activa ninguna. Si el aviso no aparece, es porque la medición no está activa en el sitio.
+Podemos usar Google Analytics, Google Ads y Meta para saber qué páginas ayudan y medir nuestras campañas. **Solo se cargan si las aceptas.** Mientras no aceptes, no se activa ninguna.
+
+Si aceptas y la medición está activa, estos servicios pueden guardar:
+
+| Quién | Cookies | Para qué |
+| --- | --- | --- |
+| Google Analytics | `_ga`, `_ga_*` | Contar visitas y páginas vistas |
+| Google Ads | `_gcl_au` | Saber si un anuncio terminó en un contacto |
+| Meta | `_fbp`, `_fbc` | Medir los anuncios de Facebook e Instagram |
+
+Nunca enviamos a estos servicios tu nombre, tu teléfono ni el texto de tus mensajes.
 
 ## Cómo cambiar tu elección
 
-Cuando la medición esté activa, encontrarás «Preferencias de cookies» al final de cada página. Rechazar es tan fácil como aceptar, y el sitio funciona igual. También puedes borrar estos datos desde la configuración de tu navegador.
+Encuentras «Preferencias de cookies» al final de cada página. Rechazar es tan fácil como aceptar, y el sitio funciona igual. También puedes borrar estos datos desde la configuración de tu navegador.
 
 ## Sitios de terceros
 

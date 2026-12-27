@@ -1,12 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import blanco from '../assets/img/logo-white.webp';
-import { House, LayoutGrid, Menu, Monitor } from '@lucide/astro';
-import Icono from './Icono.astro';
+import { Menu } from '@lucide/astro';
 import WaIcono from './WaIcono.astro';
 import Redes from './Redes.astro';
 import { MENSAJE, SITIO, wa } from '../data/sitio';
-import { MIDE } from '../data/medicion';
+import { marcaDe } from '../data/emojis';
 import { SERVICIOS, enlace } from '../data/servicios';
 const ruta = Astro.url.pathname, aqui = (h: string) => (ruta === h ? 'page' : h !== '/' && ruta.startsWith(h) ? 'true' : undefined);
 ---
@@ -18,26 +17,26 @@ const ruta = Astro.url.pathname, aqui = (h: string) => (ruta === h ? 'page' : h 
         <p>Tecnología, contenido, publicidad e inteligencia artificial para hacer crecer tu negocio.</p>
         <Redes />
       </div>
-      <div class="pie__sv"><h2>Servicios</h2><ul class="pie__s">{SERVICIOS.map((s) => <li><a href={enlace(s)}>{s.nombre}</a></li>)}</ul></div>
-      <div><h2>Contacto</h2>
+      <div class="pie__sv"><h2><span aria-hidden="true">🧰</span> Servicios</h2><ul class="pie__s">{SERVICIOS.map((s) => <li><a href={enlace(s)}><span aria-hidden="true">{marcaDe(s.slug)[0]}</span>{s.nombre}</a></li>)}</ul></div>
+      <div><h2><span aria-hidden="true">📞</span> Contacto</h2>
         <ul class="pie__c">
-          <li><WaIcono /><a href={wa(MENSAJE.general)} target="_blank" rel="noopener">{SITIO.telefono}</a></li>
-          <li><Icono n="correo" t={20} /><a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a></li>
-          <li><Icono n="lugar" t={20} /><span>{SITIO.direccion}<br />{SITIO.ciudad}</span></li>
-          <li><Icono n="hora" t={20} /><span>{SITIO.horario.map((h) => <>{h}<br /></>)}</span></li>
+          <li><span aria-hidden="true">💬</span><a href={wa(MENSAJE.general)} target="_blank" rel="noopener">{SITIO.telefono}</a></li>
+          <li><span aria-hidden="true">📧</span><a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a></li>
+          <li><span aria-hidden="true">📍</span><span>{SITIO.direccion}<br />{SITIO.ciudad}</span></li>
+          <li><span aria-hidden="true">🕘</span><span>{SITIO.horario.map((h) => <>{h}<br /></>)}</span></li>
         </ul>
       </div>
     </div>
-    <nav class="pie__n" aria-label="Enlaces del pie">{[["/nosotros/", "Nosotros"], ["/recursos/", "Recursos"], ["/contacto/", "Contacto"], ...(import.meta.env.PUBLIC_VERIFICAR === '1' ? [["/verificar/", "Verificar certificado"]] : []), ["/legal/datos-personales/", "Tratamiento de datos"], ["/legal/terminos/", "Términos"], ["/legal/cookies/", "Cookies"]].map(([h, t]) => <a href={h}>{t}</a>)}{MIDE && <button type="button" data-consentir>Preferencias de cookies</button>}</nav>
-    <p class="pie__l">© {new Date().getFullYear()} {SITIO.legal}. Todos los derechos reservados.</p>
+    <nav class="pie__n" aria-label="Enlaces del pie">{[["/nosotros/", "Nosotros"], ["/recursos/", "Recursos"], ["/contacto/", "Contacto"], ...(import.meta.env.PUBLIC_VERIFICAR === '1' ? [["/verificar/", "Verificar certificado"]] : []), ["/legal/datos-personales/", "Tratamiento de datos"], ["/legal/aviso-de-privacidad/", "Aviso de privacidad"], ["/legal/terminos/", "Términos"], ["/legal/retracto-y-pqrs/", "Retracto y PQRS"], ["/legal/cookies/", "Cookies"]].map(([h, t]) => <a href={h}>{t}</a>)}<button type="button" data-consentir><span aria-hidden="true">🍪</span> Preferencias de cookies</button><a href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></nav>
+    <p class="pie__l">© {new Date().getFullYear()} {SITIO.legal}{SITIO.nit && ` · NIT ${SITIO.nit}`}. Todos los derechos reservados.</p>
   </div>
 </footer>
 <div class="flotante"><Redes /></div>
 <a class="wa-fab" href={wa(MENSAJE.general)} target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><WaIcono /></a>
 <nav class="barra" aria-label="Accesos rápidos">
-  <a href="/" aria-current={aqui('/')}><House size={21} aria-hidden="true" />Inicio</a>
-  <a href="/servicios/" aria-current={aqui('/servicios/')}><LayoutGrid size={21} aria-hidden="true" />Servicios</a>
+  <a href="/" aria-current={aqui('/')}><i aria-hidden="true">🏠</i>Inicio</a>
+  <a href="/servicios/" aria-current={aqui('/servicios/')}><i aria-hidden="true">🧰</i>Servicios</a>
   <a class="barra__wa" href={wa(MENSAJE.general)} target="_blank" rel="noopener"><span><WaIcono /></span>Cotizar</a>
-  <a href="/sistema/" aria-current={aqui('/sistema/')}><Monitor size={21} aria-hidden="true" />Sistema</a>
+  <a href="/sistema/" aria-current={aqui('/sistema/')}><i aria-hidden="true">📊</i>Sistema</a>
   <button type="button" data-menu aria-expanded="false" aria-controls="menu-movil"><Menu size={21} aria-hidden="true" />Menú</button>
 </nav>

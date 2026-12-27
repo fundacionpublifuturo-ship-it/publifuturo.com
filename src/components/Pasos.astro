@@ -1,11 +1,13 @@
 ---
+import Emo from './Emo.astro';
 import { PASOS } from '../data/servicios';
-interface Props { lista?: { titulo: string; texto: string }[] }
-const { lista = PASOS } = Astro.props;
+import { RUEDA } from '../data/emojis';
+interface Props { lista?: { titulo?: string; texto: string }[]; emojis?: string[] }
+const { lista = PASOS, emojis = ['💬', '📝', '🛠️', '🤝'] } = Astro.props;
 ---
 <div class="pasos-w">
   <span class="pasos__linea" aria-hidden="true"><i data-linea></i></span>
   <ol class="pasos">
-    {lista.map((p, i) => <li data-reveal style={`--i:${i}`}><span class="pasos__n">{i + 1}</span><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}
+    {lista.map((p, i) => <li data-reveal style={`--i:${i}`}><span class="pasos__n"><Emo e={emojis[i] ?? '✨'} c={RUEDA[i % RUEDA.length]} num={i + 1} /></span>{p.titulo ? <><h3>{p.titulo}</h3><p>{p.texto}</p></> : <p class="pasos__s">{p.texto}</p>}</li>)}
   </ol>
 </div>

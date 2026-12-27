@@ -2,15 +2,21 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Portada from '../../components/Portada.astro';
+import { C } from '../../data/emojis';
+import { SITIO } from '../../data/sitio';
+import { migas } from '../../data/esquema';
 export const getStaticPaths = async () => (await getCollection('legal')).map((d) => ({ params: { slug: d.id }, props: { d } }));
 const { d } = Astro.props;
 const { Content } = await render(d);
+const todas: [string, string, string, string][] = [['datos-personales', '🔐', 'Datos personales', C.ambar], ['aviso-de-privacidad', '👀', 'Aviso de privacidad', C.cian], ['terminos', '📜', 'Términos', C.violeta], ['retracto-y-pqrs', '↩️', 'Retracto y PQRS', C.rosa], ['cookies', '🍪', 'Cookies', C.naranja]];
 ---
-<Base titulo={`${d.data.titulo} · PubliFuturo`} descripcion={d.data.descripcion} indexar={!d.data.borrador}>
+<Base titulo={`${d.data.titulo} · PubliFuturo`} descripcion={d.data.descripcion} indexar={!d.data.borrador} datos={[migas([d.data.titulo, `/legal/${d.id}/`])]}>
   <Portada ruta={[['Legal'], [d.data.titulo]]} titulo={d.data.titulo} compacta />
   <section class="sec sec--t"><div class="wrap prosa">
-    {d.data.borrador && <p class="aviso"><b>Borrador en revisión.</b> Este texto todavía no está vigente: falta la revisión de un abogado y completar el NIT.</p>}
-    <p class="prosa__f">Versión del <time datetime={d.data.version.toISOString().slice(0, 10)}>{d.data.version.toLocaleDateString('es-CO', { dateStyle: 'long', timeZone: 'UTC' })}</time></p>
+    <nav class="legal-n" aria-label="Textos legales">{todas.map(([id, e, t, c]) => <a href={`/legal/${id}/`} style={`--e:${c}`} aria-current={id === d.id ? 'page' : undefined}><span aria-hidden="true">{e}</span>{t}</a>)}</nav>
+    {d.data.borrador && <p class="aviso"><b>Borrador en revisión.</b> Este texto todavía no está vigente.</p>}
+    <p class="prosa__f">Versión del <time datetime={d.data.version.toISOString().slice(0, 10)}>{d.data.version.toLocaleDateString('es-CO', { dateStyle: 'long', timeZone: 'UTC' })}</time>{SITIO.nit && ` · ${SITIO.legal}, NIT ${SITIO.nit}`}</p>
     <Content />
+    {d.id === 'cookies' && <p><button type="button" class="btn" data-consentir>🍪 Cambiar mis preferencias</button></p>}
   </div></section>
 </Base>

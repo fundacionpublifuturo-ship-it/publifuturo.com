@@ -1,16 +1,17 @@
 ---
+import Emo from '../../components/Emo.astro';
 import { ARTICULOS as lista } from '../../data/articulos';
 import { ArrowRight } from '@lucide/astro';
 import Base from '../../layouts/Base.astro';
-import Icono from '../../components/Icono.astro';
 import Portada from '../../components/Portada.astro';
 import { SERVICIOS } from '../../data/servicios';
+import { marcaDe } from '../../data/emojis';
 import { migas } from '../../data/esquema';
 const serv = (x: string) => SERVICIOS.find((s) => s.slug === x) ?? SERVICIOS[0];
 ---
 <Base titulo="Recursos para vender y administrar mejor · PubliFuturo" descripcion="Guías cortas y prácticas para negocios colombianos: transferencias falsas, páginas web, inventario, ventas por WhatsApp y Meta Ads." datos={[migas(['Recursos', '/recursos/'])]}>
   <Portada ruta={[['Recursos']]} titulo="Guías para vender y administrar mejor." texto="Cortas, prácticas y pensadas para negocios colombianos." />
   <section class="sec hielo"><div class="wrap"><h2 class="sr">Artículos</h2>
-    <div class="recs">{lista.map((d, i) => <a class="card rec" href={`/recursos/${d.id}/`} data-reveal style={`--i:${i % 3}`} data-luz><span class="ico"><Icono n={serv(d.servicio).icono} t={24} /></span><h3>{d.titulo}</h3><p>{d.descripcion}</p><span class="rec__m">Leer la guía<ArrowRight size={18} aria-hidden="true" /></span></a>)}</div>
+    <div class="recs">{lista.map((d, i) => <a class="card rec" href={`/recursos/${d.id}/`} data-reveal style={`--i:${i % 3}`} data-luz><Emo e={marcaDe(serv(d.servicio).slug)[0]} c={marcaDe(serv(d.servicio).slug)[1]} /><h3>{d.titulo}</h3><p>{d.descripcion}</p><span class="rec__m">Leer la guía<ArrowRight size={18} aria-hidden="true" /></span></a>)}</div>
   </div></section>
 </Base>

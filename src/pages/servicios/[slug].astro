@@ -1,14 +1,17 @@
 ---
+import Emo from '../../components/Emo.astro';
 import { Image } from 'astro:assets';
 import { ArrowRight } from '@lucide/astro';
 import { CURSOS } from '../../data/remoto';
 import Base from '../../layouts/Base.astro';
-import Icono from '../../components/Icono.astro';
 import WaIcono from '../../components/WaIcono.astro';
 import Portada from '../../components/Portada.astro';
 import TarjetaServicio from '../../components/TarjetaServicio.astro';
 import Pasos from '../../components/Pasos.astro';
 import Preguntas from '../../components/Preguntas.astro';
+import Detalle from '../../components/Detalle.astro';
+import { DETALLES } from '../../data/detalles';
+import { RUEDA, marcaDe } from '../../data/emojis';
 import Cierre from '../../components/Cierre.astro';
 import bga from '../../assets/img/caso-electronics-bga.webp';
 import { MENSAJE, SITIO, cop, wa } from '../../data/sitio';
@@ -22,62 +25,70 @@ const p = s.pagina, f = p.flujo;
 const web = s.slug === 'desarrollo-web';
 const link = wa(MENSAJE.servicio(s.nombre));
 const datos = [
-  oferta(s.nombre, p.seoDescripcion, SITIO.url + enlace(s), s.desde, !!s.unidad),
+  oferta(s.nombre, p.seoDescripcion, SITIO.url + enlace(s), s.desde, !!s.unidad, p.incluye, s.slug),
   migas(['Servicios', '/servicios/'], [s.nombre, enlace(s)]),
   faq(p.preguntas),
 ];
 const pedido = [['tienda', 'Producto de ejemplo A', 2, 45000], ['inventario', 'Producto de ejemplo B', 1, 120000], ['ia', 'Producto de ejemplo C', 3, 30000]] as const;
 const total = pedido.reduce((a, x) => a + x[2] * x[3], 0);
-const portada = p.imagen ?? f?.imagen;
+const portada = p.imagen ?? f?.imagen, [em, co] = marcaDe(s.slug), d = DETALLES[s.slug];
 ---
-<Base titulo={p.seoTitulo} descripcion={p.seoDescripcion} datos={datos}>
-  <Portada ruta={[['Servicios', '/servicios/'], [s.corto]]} sobre={s.nombre} titulo={p.titular} texto={p.entrada}>
+<Base titulo={p.seoTitulo} descripcion={p.seoDescripcion} datos={datos} og={s.slug} acento={s.slug}>
+  <Portada ruta={[['Servicios', '/servicios/'], [s.corto]]} sobre={`${em} ${s.nombre}`} titulo={p.titular} texto={p.entrada}>
     {p.etiquetas && <ul class="tags entra" style="--d:.26s">{p.etiquetas.map((e) => <li>{e}</li>)}</ul>}
     <div class="fila entra" style="--d:.32s"><a class="btn" href={link} target="_blank" rel="noopener"><WaIcono />Cotizar por WhatsApp</a><a class="btn btn--v" href="#incluye">Ver qué incluye</a></div>
     <p class="precio entra" style="--d:.42s">Desde <b>{cop(s.desde)}</b>{s.unidad}</p>
     <Fragment slot="visual">
       {web ? <>
         <div class="tel tel--fijo flota"><Image src={bga} alt="Tienda web de Electronics BGA hecha por PubliFuturo, vista en un celular" widths={[300, 600]} sizes="250px" loading="eager" fetchpriority="high" /></div>
-        <div class="globo globo--1 entra" style="--d:.7s"><span class="ico ico--s ico--n"><Icono n="carrito" t={20} /></span><span><b>Carrito de compras</b><small>Desde cualquier equipo</small></span></div>
-        <div class="globo globo--2 entra" style="--d:.9s"><span class="ico ico--s ico--n"><Icono n="mensaje" t={20} /></span><span><b>Pedido en tu WhatsApp</b><small>Listo para cerrar la venta</small></span></div>
+        <div class="globo globo--1 entra" style="--d:.7s"><Emo n="carrito" s /><span><b>Carrito de compras</b><small>Desde cualquier equipo</small></span></div>
+        <div class="globo globo--2 entra" style="--d:.9s"><Emo n="mensaje" s /><span><b>Pedido en tu WhatsApp</b><small>Listo para cerrar la venta</small></span></div>
       </> : f?.celular ? <div class="tel tel--fijo flota"><Image src={f.imagen} alt={f.celular} widths={[300, 600]} sizes="250px" loading="eager" fetchpriority="high" /></div>
         : <Image src={portada!} alt="" widths={[420, 700, 1000]} sizes="(max-width: 999px) 88vw, 600px" loading="eager" fetchpriority="high" class="ilus entra" style="--d:.15s" />}
     </Fragment>
   </Portada>
 
+  <nav class="salta" aria-label="En esta página"><div class="wrap">{[['cambia', '🔄', 'Qué cambia'], ['incluye', '✨', 'Qué incluye'], ['detalle', '🔍', 'Por dentro'], ['guia', '🧭', 'Cómo elegir'], ['valor', '💰', 'Valor'], ['empezar', '🚀', 'Para empezar'], ['preguntas', '🤔', 'Preguntas']].map(([h, e, t]) => <a href={`#${h}`}><span aria-hidden="true">{e}</span>{t}</a>)}</div></nav>
+  <Detalle slug={s.slug} parte="cambia" />
+
   <section class="sec" id="incluye"><div class="wrap">
     <div class="cab" data-reveal><h2 data-emo="✨">{p.incluyeTitulo}</h2></div>
-    <div class:list={['bento', `bento--${p.incluye.length}`]}>{p.incluye.map((x, i) => <article class="card" data-reveal style={`--i:${i % 3}`}><span class="ico"><Icono n={x.icono} t={24} /></span><h3>{x.titulo}</h3><p>{x.texto}</p></article>)}</div>
-    {(web || p.nota) && <div class="card para" data-reveal><span class="ico"><Icono n={web ? 'campanas' : s.icono} t={24} /></span><p>{web ? <><b>Es para ti si…</b> {p.para.charAt(0).toLowerCase() + p.para.slice(1)}</> : p.nota}</p></div>}
+    <div class:list={['bento', `bento--${p.incluye.length}`]}>{p.incluye.map((x, i) => <article class="card" data-reveal style={`--i:${i % 3}`}><Emo n={x.icono} /><h3>{x.titulo}</h3><p>{x.texto}</p></article>)}</div>
+    {(web || p.nota) && <div class="card para" data-reveal><Emo e={web ? '🎯' : em} c={co} /><p>{web ? <><b>Es para ti si…</b> {p.para.charAt(0).toLowerCase() + p.para.slice(1)}</> : p.nota}</p></div>}
   </div></section>
 
   {web && <section class="sec hielo"><div class="wrap flujo">
     <div data-reveal><h2 data-emo="🛒">Del carrito, directo a WhatsApp.</h2><p class="ent">Cuando el cliente confirma su pedido, la tienda genera sola un resumen con tu marca y lo envía por WhatsApp.</p>
-      <ol><li>El cliente arma el carrito desde el celular o el computador.</li><li>Al confirmar se genera el resumen: fotos, cantidades, precios y total.</li><li>Llega a tu WhatsApp con nombre, ciudad, dirección y teléfono del cliente.</li><li>Se puede conectar con el sistema administrativo para seguir cada pedido.</li></ol></div>
+      <ol>{[['🛒', 'El cliente arma el carrito desde el celular o el computador.'], ['🧾', 'Al confirmar se genera el resumen: fotos, cantidades, precios y total.'], ['📲', 'Llega a tu WhatsApp con nombre, ciudad, dirección y teléfono del cliente.'], ['🚚', 'El envío y el valor final se confirman en el chat.'], ['🔗', 'Se puede conectar con el sistema administrativo para seguir cada pedido.']].map(([e, x], i) => <li><Emo e={e} c={RUEDA[i]} s num={i + 1} /><span>{x}</span></li>)}</ol></div>
     <div class="maqueta" data-secuencia><div class="pedido"><div class="pedido__h"><b>Resumen de pedido</b><small>Datos de ejemplo</small></div>
-      <ul>{pedido.map(([ic, n, c, v], i) => <li style={`--k:${i}`}><span class="ico"><Icono n={ic} t={20} /></span><span>{n}<small>{c} × {cop(v)}</small></span><b>{cop(c * v)}</b></li>)}</ul>
+      <ul>{pedido.map(([ic, n, c, v], i) => <li style={`--k:${i}`}><Emo n={ic} /><span>{n}<small>{c} × {cop(v)}</small></span><b>{cop(c * v)}</b></li>)}</ul>
       <p class="pedido__t" style="--k:3"><span>Total</span><span>{cop(total)}</span></p></div>
       <p class="burbuja" style="--k:5"><WaIcono />Hola, quiero confirmar este pedido.</p></div>
   </div></section>}
 
-  {s.slug === 'cursos' && CURSOS.length > 0 && <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2>Cursos disponibles.</h2></div><div class="recs recs--c">{CURSOS.map((c) => <a class="card rec" href={`/cursos/${c.slug}/`} data-luz><h3>{c.nombre}</h3><p>{c.resumen}</p><span class="rec__m">{c.horas} horas{c.precio > 0 && ` · ${cop(c.precio)}`}<ArrowRight size={18} aria-hidden="true" /></span></a>)}</div></div></section>}
+  {s.slug === 'cursos' && CURSOS.length > 0 && <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2 data-emo="🎓">Cursos disponibles.</h2></div><div class="recs recs--c">{CURSOS.map((c) => <a class="card rec" href={`/cursos/${c.slug}/`} data-luz><h3>{c.nombre}</h3><p>{c.resumen}</p><span class="rec__m">{c.horas} horas{c.precio > 0 && ` · ${cop(c.precio)}`}<ArrowRight size={18} aria-hidden="true" /></span></a>)}</div></div></section>}
 
-  {f && <section class="sec hielo"><div class="wrap flujo">
-    <div data-reveal><h2 data-emo="⚙️">{f.titulo}</h2><p class="ent">{f.texto}</p><ol>{f.pasos.map((x) => <li>{x}</li>)}</ol></div>
-    <div class:list={['maqueta maqueta--i', { 'maqueta--t': f.celular }]} data-reveal style="--i:2">{f.celular ? <div class="tel tel--fijo"><Image src={f.imagen} alt="" widths={[300, 600]} sizes="250px" /></div> : <Image src={f.imagen} alt="" widths={[420, 800]} sizes="(max-width: 999px) 90vw, 560px" />}</div>
+  <Detalle slug={s.slug} parte="fotos" />
+
+  {f && <section class="sec"><div class="wrap">
+    <div class="cab" data-reveal><h2 data-emo="⚙️">{f.titulo}</h2><p>{f.texto}</p></div>
+    <Pasos lista={f.pasos.map((texto) => ({ texto }))} emojis={d?.pasos} />
   </div></section>}
 
-  <section class="sec"><div class="wrap">
+  <Detalle slug={s.slug} parte="guia" />
+
+  <section class="sec hielo" id="valor"><div class="wrap">
     <div class="cab" data-reveal><h2 data-emo="🤝">{web ? 'Dos formas de contratar.' : 'Claro desde el inicio.'}</h2><p>El valor final se ajusta al alcance de tu {web ? 'proyecto' : 'negocio'}.</p></div>
     <div class="modos">
-      <article class="card modo modo--n" data-reveal><h3>{web ? 'Mensualidad' : 'Modalidad y valor'}</h3><p>{web ? 'Tu página web en funcionamiento con un pago mensual.' : p.modalidad}</p><strong><small>Desde</small> {cop(s.desde)} {s.unidad && <small>{s.unidad}</small>}</strong></article>
-      {web ? <article class="card modo" data-reveal style="--i:1"><h3>Pago único</h3><p>Pagas el desarrollo una vez y sumas un sostenimiento básico.</p><strong>A la medida</strong></article>
-        : <article class="card modo" data-reveal style="--i:1"><h3>Es para ti si…</h3><p class="modo__p">{p.para}</p></article>}
+      <article class="card modo modo--n" data-reveal><h3><span aria-hidden="true">💰</span> {web ? 'Mensualidad' : 'Modalidad y valor'}</h3><p>{web ? 'Tu página web en funcionamiento con un pago mensual.' : p.modalidad}</p><strong><small>Desde</small> {cop(s.desde)} {s.unidad && <small>{s.unidad}</small>}</strong></article>
+      {web ? <article class="card modo" data-reveal style="--i:1"><h3><span aria-hidden="true">🎁</span> Pago único</h3><p>Pagas el desarrollo una vez y sumas un sostenimiento básico.</p><strong>A la medida</strong></article>
+        : <article class="card modo" data-reveal style="--i:1"><h3><span aria-hidden="true">🙋</span> Es para ti si…</h3><p class="modo__p">{p.para}</p></article>}
     </div>
   </div></section>
 
+  <Detalle slug={s.slug} parte="inicio" />
   <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2 data-emo="🗺️">Cómo trabajamos.</h2></div><Pasos /></div></section>
-  <section class="sec"><div class="wrap faq-g"><h2 data-reveal data-emo="🤔">Preguntas frecuentes</h2><Preguntas lista={p.preguntas} /></div></section>
+  <section class="sec" id="preguntas"><div class="wrap faq-g"><h2 data-reveal data-emo="🤔">Preguntas frecuentes</h2><Preguntas lista={p.preguntas} /></div></section>
   <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2 data-emo="👀">También te puede servir.</h2></div><div class="rel">{p.relacionados.map((r) => <TarjetaServicio s={SERVICIOS.find((x) => x.slug === r)!} />)}</div></div></section>
   <div class="aire"></div>
   <Cierre titulo="Cuéntanos tu caso." texto="Te damos una propuesta a la medida." href={link} boton="Escribir ahora" />

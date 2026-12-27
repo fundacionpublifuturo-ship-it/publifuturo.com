@@ -19,7 +19,7 @@ No sirve subir los archivos a mano por la web de GitHub: son más de cien, en ca
 
 **Si algo sale mal:** Vercel → Deployments → la versión anterior → Instant Rollback. Vuelve en segundos.
 
-Los textos legales pueden salir como borrador: lo dicen en pantalla y Google no los indexa. Para darlos por vigentes, completar el NIT y poner `borrador: false` en `src/content/legal/`; ahí también hay que quitar `legal` del filtro del sitemap en `astro.config.mjs`.
+Los textos legales están vigentes desde el 27 de diciembre de 2026. Falta el NIT: se escribe una sola vez en `src/data/sitio.ts` (`nit`) y aparece en el pie y en cada texto. Conviene que los revise un abogado.
 
 ## Parte 2. El portal
 

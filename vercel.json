@@ -82,7 +82,7 @@
       ]
     },
     {
-      "source": "/(demo|demo.html)",
+      "source": "/(demo|demo.html|portafolio|portafolio.html|propuesta|propuesta.html)",
       "headers": [
         {
           "key": "X-Robots-Tag",

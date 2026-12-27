@@ -1,0 +1,10 @@
+---
+// Ficha de color con emoji. Decorativa: el texto de al lado siempre dice lo mismo.
+import { EMOJI } from '../data/emojis';
+import type { NombreIcono } from '../data/iconos';
+interface Props { n?: NombreIcono; e?: string; c?: string; s?: boolean; num?: number }
+const { n, s, num } = Astro.props;
+const [em, co] = n ? EMOJI[n] : ['', ''];
+const e = Astro.props.e ?? em, c = Astro.props.c ?? co;
+---
+<span class:list={['ico ico--e', { 'ico--s': s }]} style={`--e:${c}`} aria-hidden="true"><i>{e}</i>{num && <b>{num}</b>}</span>
