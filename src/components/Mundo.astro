@@ -8,7 +8,7 @@ const caras = anillos.flatMap(([lat, n], r) => Array.from({ length: n }, (_, i) 
 ---
 <section class="mundo" data-luz aria-labelledby="mundo-t">
   <div class="wrap mundo__g">
-    <div data-reveal><h2 id="mundo-t">Todo tu negocio, en un mismo mundo.</h2><p>Web, sistema, contenido y publicidad que trabajan conectados. Gíralo y mira algunas de las piezas que creamos.</p><a class="btn btn--v" href="/servicios/">Explorar los servicios</a></div>
+    <div data-reveal><h2 id="mundo-t" data-emo="🌎">Todo tu negocio, en un mismo mundo.</h2><p>Web, sistema, contenido y publicidad que trabajan conectados. Gíralo y mira algunas de las piezas que creamos.</p><a class="btn btn--v" href="/servicios/">Explorar los servicios</a></div>
     <div class="globo3d" data-mundo role="img" aria-label="Globo con imágenes de los servicios y pantallas del sistema de PubliFuturo"><i class="globo3d__n"></i><div class="globo3d__e">{caras.map((c) => <img src={c.src} alt="" width="240" height="240" loading="lazy" decoding="async" draggable="false" style={`--lat:${c.lat}deg;--lon:${c.lon.toFixed(1)}deg`} data-lat={c.lat} data-lon={c.lon.toFixed(1)} />)}</div></div>
   </div>
 </section>

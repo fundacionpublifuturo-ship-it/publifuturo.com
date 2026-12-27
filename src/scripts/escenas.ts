@@ -9,8 +9,10 @@ $$('[data-escena]').forEach((esc) => {
   const pasos = $$('[data-paso]', esc), vistas = $$('[data-vista]', esc);
   const n = pasos.length;
   const poner = (i: number) => { [pasos, vistas].forEach((l) => l.forEach((el, k) => { el.classList.toggle('is-on', k === i); el.classList.toggle('is-antes', k < i); })); pasos.forEach((p, k) => p.matches('button') && p.setAttribute('aria-pressed', String(k === i))); };
-  const st = ScrollTrigger.create({ trigger: esc, start: 'top top', end: 'bottom bottom', onUpdate: (s) => { poner(Math.min(n - 1, Math.floor(s.progress * n))); esc.style.setProperty('--p', s.progress.toFixed(4)); } });
-  pasos.forEach((p, i) => p.matches('button') && p.addEventListener('click', () => scrollTo({ top: st.start + ((i + 0.5) / n) * (st.end - st.start), behavior: 'smooth' })));
+  // En celular la escena no se fija: los pasos se eligen con un toque.
+  let st: ScrollTrigger | undefined;
+  gsap.matchMedia().add('(min-width: 641px)', () => { st = ScrollTrigger.create({ trigger: esc, start: 'top top', end: 'bottom bottom', onUpdate: (s) => { poner(Math.min(n - 1, Math.floor(s.progress * n))); esc.style.setProperty('--p', s.progress.toFixed(4)); } }); return () => { st = undefined; }; });
+  pasos.forEach((p, i) => p.matches('button') && p.addEventListener('click', () => (st ? scrollTo({ top: st.start + ((i + 0.5) / n) * (st.end - st.start), behavior: 'smooth' }) : poner(i))));
 });
 
 $$('[data-linea]').forEach((l) => gsap.fromTo(l, { scale: 0 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: l.parentElement!.parentElement!, start: 'top 75%', end: 'bottom 60%', scrub: 0.5 } }));

@@ -60,31 +60,31 @@ const desc = 'Punto de venta, inventario, caja, cartera, facturación y reportes
   </Portada>
 
   <section class="sec" id="modulos"><div class="wrap">
-    <div class="cab" data-reveal><h2>Módulos que se activan según tu negocio.</h2><p>Si no manejas servicio técnico o mayoristas, simplemente no aparecen.</p></div>
+    <div class="cab" data-reveal><h2 data-emo="🧩">Módulos que se activan según tu negocio.</h2><p>Si no manejas servicio técnico o mayoristas, simplemente no aparecen.</p></div>
     <div class="bento">{modulos.map(([i, t, x], k) => <article class="card" data-reveal style={`--i:${k % 3}`}><span class="ico"><Icono n={i} t={24} /></span><h3>{t}</h3><p>{x}</p></article>)}</div>
   </div></section>
 
   <section class="sec hielo"><div class="wrap flujo">
-    <div data-reveal><h2>Cada documento, en orden y al día.</h2>
+    <div data-reveal><h2 data-emo="🧾">Cada documento, en orden y al día.</h2>
       <ul class="checks"><li><Check size={20} aria-hidden="true" />Facturas POS con rango de numeración y control de resoluciones.</li><li><Check size={20} aria-hidden="true" />Anulaciones con reglas, notas crédito y débito.</li><li><Check size={20} aria-hidden="true" />Búsqueda por fecha, cliente, vendedor y medio de pago.</li><li><Check size={20} aria-hidden="true" />Exporta a PDF, Excel y Word.</li></ul>
       <p class="ent">La facturación electrónica se integra cuando aplica y el negocio la requiere; su alcance se define en el anexo técnico.</p></div>
     <div class="pc" data-reveal style="--i:2"><div class="pc__b"><i></i><i></i><i></i></div><Image src={facturas} alt="Pantalla de facturas y anulaciones, con datos de ejemplo" widths={[520, 900, 1400]} sizes="(max-width: 999px) 92vw, 580px" /></div>
   </div></section>
 
   <section class="sec"><div class="wrap">
-    <div class="cab" data-reveal><h2>No vendemos un software enlatado.</h2><p>Partimos de un sistema probado y lo ajustamos a cómo vende, cobra y controla su inventario cada empresa. Lo usamos en tiendas de tecnología y lo adaptamos a otros comercios, como ferreterías y negocios de consumo.</p></div>
+    <div class="cab" data-reveal><h2 data-emo="🎨">No vendemos un software enlatado.</h2><p>Partimos de un sistema probado y lo ajustamos a cómo vende, cobra y controla su inventario cada empresa. Lo usamos en tiendas de tecnología y lo adaptamos a otros comercios, como ferreterías y negocios de consumo.</p></div>
     <div class="bento">{base.map(([i, t, x], k) => <article class="card" data-reveal style={`--i:${k}`}><span class="ico"><Icono n={i} t={24} /></span><h3>{t}</h3><p>{x}</p></article>)}</div>
   </div></section>
 
-  <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2>Lo montamos sin parar tu negocio.</h2></div><Pasos lista={pasos} /></div></section>
+  <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2 data-emo="🛠️">Lo montamos sin parar tu negocio.</h2></div><Pasos lista={pasos} /></div></section>
 
   <section class="sec"><div class="wrap"><div class="demo" data-luz data-reveal>
-    <div><h2>Una demo real, con datos de ejemplo.</h2><p>Vende, cobra, cierra caja y mira los reportes. Son 20 módulos con 14 días de operación. Lo que hagas se guarda solo en tu navegador y puedes reiniciarla cuando quieras.</p></div>
+    <div><h2 data-emo="🎮">Una demo real, con datos de ejemplo.</h2><p>Vende, cobra, cierra caja y mira los reportes. Son 20 módulos con 14 días de operación. Lo que hagas se guarda solo en tu navegador y puedes reiniciarla cuando quieras.</p></div>
     <a class="btn btn--claro" href="/demo.html"><Play size={18} aria-hidden="true" />Abrir la demo</a>
   </div></div></section>
 
-  <section class="sec hielo"><div class="wrap faq-g"><h2 data-reveal>Preguntas frecuentes</h2><Preguntas lista={preguntas} /></div></section>
-  <section class="sec"><div class="wrap"><div class="cab" data-reveal><h2>También te puede servir.</h2></div><div class="rel">{['verificacion-pagos', 'desarrollo-web', 'automatizacion'].map((r) => <TarjetaServicio s={SERVICIOS.find((x) => x.slug === r)!} />)}</div></div></section>
+  <section class="sec hielo"><div class="wrap faq-g"><h2 data-reveal data-emo="🤔">Preguntas frecuentes</h2><Preguntas lista={preguntas} /></div></section>
+  <section class="sec"><div class="wrap"><div class="cab" data-reveal><h2 data-emo="👀">También te puede servir.</h2></div><div class="rel">{['verificacion-pagos', 'desarrollo-web', 'automatizacion'].map((r) => <TarjetaServicio s={SERVICIOS.find((x) => x.slug === r)!} />)}</div></div></section>
   <div class="aire"></div>
   <Cierre titulo="Míralo con tu marca." texto="Cuéntanos tu negocio y te mostramos una demo personalizada. Sin compromiso." href={link} boton="Pedir mi demo" />
   <script>if (document.documentElement.classList.contains('mov')) import('../scripts/perezoso');</script>

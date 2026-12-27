@@ -22,11 +22,11 @@ const hacemos: [string, string, string][] = [
     <div class="modos modos--p"><article class="card modo" data-reveal><h3>Nuestra misión</h3><p class="modo__p">{MISION}</p></article><article class="card modo" data-reveal style="--i:1"><h3>Nuestra visión</h3><p class="modo__p">{VISION}</p></article></div>
   </div></section>
   <section class="sec hielo"><div class="wrap">
-    <div class="cab" data-reveal><h2>Hacia dónde vamos.</h2></div>
+    <div class="cab" data-reveal><h2 data-emo="🧭">Hacia dónde vamos.</h2></div>
     <ul class="pilares pilares--g">{PILARES.map((p, i) => <li data-reveal style={`--i:${i}`}><span class="ico"><Icono n={p.i} t={24} /></span><b>{p.t}</b></li>)}</ul>
   </div></section>
   <section class="sec"><div class="wrap flujo">
-    <div data-reveal><h2>Lo que hacemos.</h2><ul class="verbos">{hacemos.map(([v, t, h]) => <li><a href={h}><b>{v}</b><span>{t}</span></a></li>)}</ul></div>
+    <div data-reveal><h2 data-emo="💪">Lo que hacemos.</h2><ul class="verbos">{hacemos.map(([v, t, h]) => <li><a href={h}><b>{v}</b><span>{t}</span></a></li>)}</ul></div>
     <div class="maqueta maqueta--i" data-reveal style="--i:2"><Image src={ensena} alt="" widths={[420, 800]} sizes="(max-width: 999px) 90vw, 560px" /></div>
   </div></section>
   <div class="aire"></div>

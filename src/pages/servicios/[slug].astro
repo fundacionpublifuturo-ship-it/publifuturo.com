@@ -46,13 +46,13 @@ const portada = p.imagen ?? f?.imagen;
   </Portada>
 
   <section class="sec" id="incluye"><div class="wrap">
-    <div class="cab" data-reveal><h2>{p.incluyeTitulo}</h2></div>
+    <div class="cab" data-reveal><h2 data-emo="✨">{p.incluyeTitulo}</h2></div>
     <div class:list={['bento', `bento--${p.incluye.length}`]}>{p.incluye.map((x, i) => <article class="card" data-reveal style={`--i:${i % 3}`}><span class="ico"><Icono n={x.icono} t={24} /></span><h3>{x.titulo}</h3><p>{x.texto}</p></article>)}</div>
     {(web || p.nota) && <div class="card para" data-reveal><span class="ico"><Icono n={web ? 'campanas' : s.icono} t={24} /></span><p>{web ? <><b>Es para ti si…</b> {p.para.charAt(0).toLowerCase() + p.para.slice(1)}</> : p.nota}</p></div>}
   </div></section>
 
   {web && <section class="sec hielo"><div class="wrap flujo">
-    <div data-reveal><h2>Del carrito, directo a WhatsApp.</h2><p class="ent">Cuando el cliente confirma su pedido, la tienda genera sola un resumen con tu marca y lo envía por WhatsApp.</p>
+    <div data-reveal><h2 data-emo="🛒">Del carrito, directo a WhatsApp.</h2><p class="ent">Cuando el cliente confirma su pedido, la tienda genera sola un resumen con tu marca y lo envía por WhatsApp.</p>
       <ol><li>El cliente arma el carrito desde el celular o el computador.</li><li>Al confirmar se genera el resumen: fotos, cantidades, precios y total.</li><li>Llega a tu WhatsApp con nombre, ciudad, dirección y teléfono del cliente.</li><li>Se puede conectar con el sistema administrativo para seguir cada pedido.</li></ol></div>
     <div class="maqueta" data-secuencia><div class="pedido"><div class="pedido__h"><b>Resumen de pedido</b><small>Datos de ejemplo</small></div>
       <ul>{pedido.map(([ic, n, c, v], i) => <li style={`--k:${i}`}><span class="ico"><Icono n={ic} t={20} /></span><span>{n}<small>{c} × {cop(v)}</small></span><b>{cop(c * v)}</b></li>)}</ul>
@@ -63,12 +63,12 @@ const portada = p.imagen ?? f?.imagen;
   {s.slug === 'cursos' && CURSOS.length > 0 && <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2>Cursos disponibles.</h2></div><div class="recs recs--c">{CURSOS.map((c) => <a class="card rec" href={`/cursos/${c.slug}/`} data-luz><h3>{c.nombre}</h3><p>{c.resumen}</p><span class="rec__m">{c.horas} horas{c.precio > 0 && ` · ${cop(c.precio)}`}<ArrowRight size={18} aria-hidden="true" /></span></a>)}</div></div></section>}
 
   {f && <section class="sec hielo"><div class="wrap flujo">
-    <div data-reveal><h2>{f.titulo}</h2><p class="ent">{f.texto}</p><ol>{f.pasos.map((x) => <li>{x}</li>)}</ol></div>
+    <div data-reveal><h2 data-emo="⚙️">{f.titulo}</h2><p class="ent">{f.texto}</p><ol>{f.pasos.map((x) => <li>{x}</li>)}</ol></div>
     <div class:list={['maqueta maqueta--i', { 'maqueta--t': f.celular }]} data-reveal style="--i:2">{f.celular ? <div class="tel tel--fijo"><Image src={f.imagen} alt="" widths={[300, 600]} sizes="250px" /></div> : <Image src={f.imagen} alt="" widths={[420, 800]} sizes="(max-width: 999px) 90vw, 560px" />}</div>
   </div></section>}
 
   <section class="sec"><div class="wrap">
-    <div class="cab" data-reveal><h2>{web ? 'Dos formas de contratar.' : 'Claro desde el inicio.'}</h2><p>El valor final se ajusta al alcance de tu {web ? 'proyecto' : 'negocio'}.</p></div>
+    <div class="cab" data-reveal><h2 data-emo="🤝">{web ? 'Dos formas de contratar.' : 'Claro desde el inicio.'}</h2><p>El valor final se ajusta al alcance de tu {web ? 'proyecto' : 'negocio'}.</p></div>
     <div class="modos">
       <article class="card modo modo--n" data-reveal><h3>{web ? 'Mensualidad' : 'Modalidad y valor'}</h3><p>{web ? 'Tu página web en funcionamiento con un pago mensual.' : p.modalidad}</p><strong><small>Desde</small> {cop(s.desde)} {s.unidad && <small>{s.unidad}</small>}</strong></article>
       {web ? <article class="card modo" data-reveal style="--i:1"><h3>Pago único</h3><p>Pagas el desarrollo una vez y sumas un sostenimiento básico.</p><strong>A la medida</strong></article>
@@ -76,9 +76,9 @@ const portada = p.imagen ?? f?.imagen;
     </div>
   </div></section>
 
-  <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2>Cómo trabajamos.</h2></div><Pasos /></div></section>
-  <section class="sec"><div class="wrap faq-g"><h2 data-reveal>Preguntas frecuentes</h2><Preguntas lista={p.preguntas} /></div></section>
-  <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2>También te puede servir.</h2></div><div class="rel">{p.relacionados.map((r) => <TarjetaServicio s={SERVICIOS.find((x) => x.slug === r)!} />)}</div></div></section>
+  <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2 data-emo="🗺️">Cómo trabajamos.</h2></div><Pasos /></div></section>
+  <section class="sec"><div class="wrap faq-g"><h2 data-reveal data-emo="🤔">Preguntas frecuentes</h2><Preguntas lista={p.preguntas} /></div></section>
+  <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2 data-emo="👀">También te puede servir.</h2></div><div class="rel">{p.relacionados.map((r) => <TarjetaServicio s={SERVICIOS.find((x) => x.slug === r)!} />)}</div></div></section>
   <div class="aire"></div>
   <Cierre titulo="Cuéntanos tu caso." texto="Te damos una propuesta a la medida." href={link} boton="Escribir ahora" />
   <script>if (document.documentElement.classList.contains('mov')) import('../../scripts/perezoso');</script>

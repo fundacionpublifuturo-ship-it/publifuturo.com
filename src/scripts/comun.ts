@@ -17,13 +17,13 @@ drop.addEventListener('focusout', (e) => { if (!drop.contains(e.relatedTarget as
 document.addEventListener('pointerdown', (e) => { if (!drop.contains(e.target as Node)) abrir(false); });
 
 // Menú de celular a pantalla completa
-const bur = $<HTMLButtonElement>('[data-burger]')!, mv = $('[data-movil]')!;
+const bur = $<HTMLButtonElement>('[data-burger]')!, mv = $('[data-movil]')!, menu = $('[data-menu]')!;
 const movil = (v: boolean) => {
-  mv.hidden = !v; bur.setAttribute('aria-expanded', String(v)); bur.setAttribute('aria-label', v ? 'Cerrar menú' : 'Abrir menú');
+  mv.hidden = !v; [bur, menu].forEach((b) => b.setAttribute('aria-expanded', String(v))); bur.setAttribute('aria-label', v ? 'Cerrar menú' : 'Abrir menú');
   document.documentElement.classList.toggle('menu-on', v);
   $('main')!.inert = v; $('footer')!.inert = v;
 };
-bur.addEventListener('click', () => movil(mv.hidden));
+[bur, menu].forEach((b) => b.addEventListener('click', () => movil(mv.hidden)));
 mv.addEventListener('click', (e) => (e.target as Element).closest('a') && movil(false));
 matchMedia('(min-width: 1000px)').addEventListener('change', (m) => m.matches && movil(false));
 addEventListener('keydown', (e) => {
@@ -56,10 +56,10 @@ if (import.meta.env.PUBLIC_FORMULARIO === '1') {
 
 // Videos de fondo, siempre mudos: se descargan al acercarse. Con movimiento reducido queda la imagen de portada.
 if (mov) {
-  const cerca = new Set<Element>();
-  // Las frases están apiladas: solo se reproduce (y se descarga) la que se ve.
-  const ajustar = (v: HTMLVideoElement) => { const f = v.closest('.frase'); if (cerca.has(v) && (!f || f.classList.contains('is-on'))) v.play().catch(() => {}); else v.pause(); };
-  const vv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) cerca.add(e.target); else cerca.delete(e.target); ajustar(e.target as HTMLVideoElement); }), { rootMargin: '20% 0px' });
+  const cerca = new Set<Element>(), fila = matchMedia('(max-width: 640px)');
+  // Solo se reproduce (y se descarga) la frase que se ve: apiladas en pantallas grandes, deslizables en celular.
+  const ajustar = (v: HTMLVideoElement) => { const f = v.closest('.frase'); if (cerca.has(v) && (!f || fila.matches || f.classList.contains('is-on'))) v.play().catch(() => {}); else v.pause(); };
+  const vv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && (!fila.matches || !e.target.closest('.frase') || e.intersectionRatio > 0.5)) cerca.add(e.target); else cerca.delete(e.target); ajustar(e.target as HTMLVideoElement); }), { rootMargin: '20% 0px', threshold: [0, 0.51] });
   const cambio = new MutationObserver((ms) => ms.forEach((m) => (m.target as Element).querySelectorAll<HTMLVideoElement>('[data-video]').forEach(ajustar)));
   $$('.frase').forEach((f) => cambio.observe(f, { attributes: true, attributeFilter: ['class'] }));
   $$('[data-video]').forEach((v) => vv.observe(v));

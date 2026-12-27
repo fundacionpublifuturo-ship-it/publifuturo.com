@@ -1,12 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import blanco from '../assets/img/logo-white.webp';
+import { House, LayoutGrid, Menu, Monitor } from '@lucide/astro';
 import Icono from './Icono.astro';
 import WaIcono from './WaIcono.astro';
 import Redes from './Redes.astro';
 import { MENSAJE, SITIO, wa } from '../data/sitio';
 import { MIDE } from '../data/medicion';
 import { SERVICIOS, enlace } from '../data/servicios';
+const ruta = Astro.url.pathname, aqui = (h: string) => (ruta === h ? 'page' : h !== '/' && ruta.startsWith(h) ? 'true' : undefined);
 ---
 <footer class="pie" id="contacto">
   <div class="wrap">
@@ -16,7 +18,7 @@ import { SERVICIOS, enlace } from '../data/servicios';
         <p>Tecnología, contenido, publicidad e inteligencia artificial para hacer crecer tu negocio.</p>
         <Redes />
       </div>
-      <div><h2>Servicios</h2><ul class="pie__s">{SERVICIOS.map((s) => <li><a href={enlace(s)}>{s.nombre}</a></li>)}</ul></div>
+      <div class="pie__sv"><h2>Servicios</h2><ul class="pie__s">{SERVICIOS.map((s) => <li><a href={enlace(s)}>{s.nombre}</a></li>)}</ul></div>
       <div><h2>Contacto</h2>
         <ul class="pie__c">
           <li><WaIcono /><a href={wa(MENSAJE.general)} target="_blank" rel="noopener">{SITIO.telefono}</a></li>
@@ -32,3 +34,10 @@ import { SERVICIOS, enlace } from '../data/servicios';
 </footer>
 <div class="flotante"><Redes /></div>
 <a class="wa-fab" href={wa(MENSAJE.general)} target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><WaIcono /></a>
+<nav class="barra" aria-label="Accesos rápidos">
+  <a href="/" aria-current={aqui('/')}><House size={21} aria-hidden="true" />Inicio</a>
+  <a href="/servicios/" aria-current={aqui('/servicios/')}><LayoutGrid size={21} aria-hidden="true" />Servicios</a>
+  <a class="barra__wa" href={wa(MENSAJE.general)} target="_blank" rel="noopener"><span><WaIcono /></span>Cotizar</a>
+  <a href="/sistema/" aria-current={aqui('/sistema/')}><Monitor size={21} aria-hidden="true" />Sistema</a>
+  <button type="button" data-menu aria-expanded="false" aria-controls="menu-movil"><Menu size={21} aria-hidden="true" />Menú</button>
+</nav>

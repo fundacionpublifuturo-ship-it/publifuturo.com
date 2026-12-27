@@ -59,6 +59,7 @@ const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type'
     <Revistero />
     <div class="wrap hero__g hero__g--o">
       <div class="hero__t">
+        <Mascota class="hero__m" emojis={['🚀', '💡', '💙']} sizes="150px" />
         <h1 aria-label="Hacemos crecer tu negocio digital."><span class="pal"><i>Hacemos</i></span> <span class="pal"><i>crecer</i></span><br /><span class="pal"><i>tu</i></span> <span class="pal"><i>negocio</i></span> <span class="pal pal--az"><i>digital.</i></span></h1>
         <p class="hero__p entra" style="--d:.55s">Tecnología, contenido, publicidad e inteligencia artificial en un solo aliado: desarrollamos, producimos, automatizamos y enseñamos.</p>
         <div class="fila entra" style="--d:.7s"><a class="btn" href={wa(MENSAJE.general)} target="_blank" rel="noopener"><WaIcono />Cotizar por WhatsApp</a><a class="btn btn--v" href="#servicios">Ver servicios<ArrowRight size={18} aria-hidden="true" /></a></div>
@@ -68,7 +69,7 @@ const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type'
 
   <section class="sec hielo con-flo" id="servicios"><Flotantes piezas={[{ t: 'esfera', x: 88, y: 6, m: 150, s: -60 }, { t: 'aro', x: 72, y: 13, m: 74, s: -130 }, { t: 'esfera', x: -3, y: 62, m: 110, s: -90 }, { t: 'placa', x: 94, y: 74, m: 84, s: -150, i: 'crece' }]} />
     <div class="wrap">
-      <div class="cab" data-reveal><h2>Todo lo que hacemos,<br />en una sola mirada.</h2><p>Los valores son «desde» y se ajustan al alcance de cada negocio.</p></div>
+      <div class="cab" data-reveal><h2 data-emo="🧰">Todo lo que hacemos,<br />en una sola mirada.</h2><p>Los valores son «desde» y se ajustan al alcance de cada negocio.</p></div>
       <div class="servs">{SERVICIOS.map((s, i) => <div data-reveal style={`--i:${i % 5}`}><TarjetaServicio s={s} /></div>)}</div>
     </div>
   </section>
@@ -85,7 +86,7 @@ const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type'
   <section class="escena sistema" id="sistema" data-escena style="--n:5">
     <div class="escena__fija"><div class="wrap sistema__g">
       <div class="sistema__t">
-        <h2>Todo tu negocio en un solo sistema.</h2>
+        <h2 data-emo="📊">Todo tu negocio en un solo sistema.</h2>
         <p class="ent">Módulos que se activan según tu operación, con tu logo y tus colores.</p>
         <div class="mods">{modulos.map((m, i) => <button type="button" class:list={['mod', { 'is-on': i === 0 }]} data-paso aria-pressed={String(i === 0)}><span class="ico ico--s"><Icono n={m.i} t={19} /></span><span><b>{m.n}</b><small>{m.t}</small></span></button>)}</div>
         <div class="fila"><a class="btn" href="/demo.html"><Play size={18} aria-hidden="true" />Probar la demo</a><a class="btn btn--b" href={wa(MENSAJE.sistema)} target="_blank" rel="noopener">Pedir demo personalizada</a></div>
@@ -99,7 +100,7 @@ const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type'
 
   <section class="sec">
     <div class="wrap"><div class="pagos" data-secuencia data-luz>
-      <div class="pagos__t"><h2>Cada transferencia, confirmada al instante.</h2><p>El sistema valida el pago, avisa en caja en alta voz y le reporta a gerencia por WhatsApp.</p>
+      <div class="pagos__t"><h2 data-emo="🔔">Cada transferencia, confirmada al instante.</h2><p>El sistema valida el pago, avisa en caja en alta voz y le reporta a gerencia por WhatsApp.</p>
         <ul class="avisos">
           <li><span class="ico ico--n"><Icono n="transferencia" /></span><span><b>Tu cliente paga por transferencia</b><small>El pago entra al sistema</small></span></li>
           <li><span class="ico ico--n"><Icono n="sonido" /></span><span><b>Suena el aviso en caja</b><small>Validado automáticamente</small></span><span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
@@ -114,7 +115,7 @@ const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type'
 
   <section class="sec" id="casos"><div class="wrap caso">
     <div class="caso__v" data-reveal><div class="tel tel--fijo"><Image src={bga} alt="Tienda web de Electronics BGA vista en un celular" widths={[300, 600]} sizes="280px" /></div></div>
-    <div data-reveal style="--i:1"><h2>Electronics BGA,<br />Bucaramanga.</h2><p class="ent">Tienda de accesorios y tecnología, con venta al detal y por mayor.</p>
+    <div data-reveal style="--i:1"><h2 data-emo="🛍️">Electronics BGA,<br />Bucaramanga.</h2><p class="ent">Tienda de accesorios y tecnología, con venta al detal y por mayor.</p>
       <p class="cifra"><b><span aria-hidden="true">+</span><span class="sr">Más de </span><span data-cuenta="140">140</span></b> productos con foto real en su tienda web</p>
       <ul class="lista"><li><Check size={20} aria-hidden="true" />Catálogo con pedido por WhatsApp.</li><li><Check size={20} aria-hidden="true" />Sistema administrativo con su marca en facturas, informes y PDF.</li><li><Check size={20} aria-hidden="true" />Usuarios por perfil: gerencia, caja y asesor.</li></ul></div>
   </div></section>
@@ -126,7 +127,7 @@ const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type'
     <div class="fund__v"><Mascota emojis={['💙', '🎓', '🌱']} sizes="(max-width: 999px) 200px, 400px" /></div>
   </div></section>
 
-  <section class="sec"><div class="wrap faq-g"><div data-reveal><h2>Preguntas frecuentes</h2><p class="ent">¿Tienes otra duda? Escríbenos al <a class="enl" href={wa(MENSAJE.general)} target="_blank" rel="noopener">{SITIO.telefono}</a>.</p></div><Preguntas lista={preguntas} /></div></section>
+  <section class="sec"><div class="wrap faq-g"><div data-reveal><h2 data-emo="🤔">Preguntas frecuentes</h2><p class="ent">¿Tienes otra duda? Escríbenos al <a class="enl" href={wa(MENSAJE.general)} target="_blank" rel="noopener">{SITIO.telefono}</a>.</p></div><Preguntas lista={preguntas} /></div></section>
 
   <Cierre titulo="¿No sabes cuál necesitas?" texto="Te asesoramos sin costo." href={wa(MENSAJE.general)} boton="Hablar con un asesor" />
   <script>if (document.documentElement.classList.contains('mov')) import('../scripts/perezoso'); else document.querySelectorAll<HTMLElement>('.sistema [data-paso]').forEach((b, i, l) => b.addEventListener('click', () => { const v = document.querySelectorAll('.sistema [data-vista]'); l.forEach((x, k) => { x.classList.toggle('is-on', k === i); x.setAttribute('aria-pressed', String(k === i)); v[k].classList.toggle('is-on', k === i); }); }));</script>
