@@ -1,6 +1,6 @@
 # Publicar el sitio nuevo
 
-`main` es lo que está en línea. El sitio nuevo vive en la rama `web-nueva`. Al llegar a `main`, Vercel publica solo.
+`main` es lo que está en línea. El sitio nuevo se trabaja en una rama aparte. Al llegar a `main`, Vercel publica solo.
 
 Se puede publicar en dos momentos: **primero el sitio** y **después el portal**. El sitio funciona completo sin la base de datos.
 
