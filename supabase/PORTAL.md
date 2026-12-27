@@ -1,6 +1,6 @@
 # Portal PubliFuturo: instalación en Supabase
 
-Nada de esto se ha aplicado todavía. Orden para el día de la publicación:
+Aplicado el 2026-12-27: pasos 1 a 5 y 9 (la dirección y la clave publicable van en `buildCommand` de `vercel.json`, no en variables de Vercel). Falta la primera persona de Dirección (6 y 7) y lo que sigue. Orden completo:
 
 1. **Copia de seguridad** del proyecto `ridywcwtoikfjrbrljmh`.
 2. **Authentication → Sign In / Providers:** apagar «Allow new users to sign up». Contraseña mínima de 12 caracteres y protección contra contraseñas filtradas, si el plan la incluye.

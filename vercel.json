@@ -1,5 +1,6 @@
 {
   "framework": "astro",
+  "buildCommand": "PUBLIC_SUPABASE_URL=https://ridywcwtoikfjrbrljmh.supabase.co PUBLIC_SUPABASE_KEY=sb_publishable_n3BwWtyCy79rS8AtHvFAHA_FjaDySjW npm run build",
   "redirects": [
     {
       "source": "/index.html",
