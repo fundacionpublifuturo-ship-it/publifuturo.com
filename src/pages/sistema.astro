@@ -1,5 +1,7 @@
 ---
 import Emo from '../components/Emo.astro';
+import Casos from '../components/Casos.astro';
+import { CASOS_SISTEMA } from '../data/casos';
 import { Image } from 'astro:assets';
 import { Play } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
@@ -82,6 +84,7 @@ const desc = 'Punto de venta, inventario, caja, cartera, facturación y reportes
   <section class="sec hielo"><div class="wrap">
     <div class="cab" data-reveal><h2 data-emo="🎨">No vendemos un software enlatado.</h2><p>Partimos de un sistema probado y lo ajustamos a cómo vende, cobra y controla su inventario cada empresa. Lo usamos en tiendas de tecnología y lo adaptamos a otros comercios, como ferreterías y negocios de consumo.</p></div>
     <div class="bento">{base.map(([i, t, x], k) => <article class="card" data-reveal style={`--i:${k}`}><Emo n={i} /><h3>{t}</h3><p>{x}</p></article>)}</div>
+    <div class="cab casos-m" data-reveal><h2 data-emo="🏪">Así lo usan nuestros clientes.</h2></div><Casos lista={CASOS_SISTEMA} />
   </div></section>
 
   <Detalle slug={s.slug} parte="inicio" />

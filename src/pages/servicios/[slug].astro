@@ -1,5 +1,8 @@
 ---
 import Emo from '../../components/Emo.astro';
+import Casos from '../../components/Casos.astro';
+import { CASOS_WEB } from '../../data/casos';
+import ubu from '../../assets/img/caso-ubu.webp';
 import { Image } from 'astro:assets';
 import { ArrowRight } from '@lucide/astro';
 import { CURSOS } from '../../data/remoto';
@@ -29,8 +32,6 @@ const datos = [
   migas(['Servicios', '/servicios/'], [s.nombre, enlace(s)]),
   faq(p.preguntas),
 ];
-const pedido = [['tienda', 'Producto de ejemplo A', 2, 45000], ['inventario', 'Producto de ejemplo B', 1, 120000], ['ia', 'Producto de ejemplo C', 3, 30000]] as const;
-const total = pedido.reduce((a, x) => a + x[2] * x[3], 0);
 const portada = p.imagen ?? f?.imagen, [em, co] = marcaDe(s.slug), d = DETALLES[s.slug];
 ---
 <Base titulo={p.seoTitulo} descripcion={p.seoDescripcion} datos={datos} og={s.slug} acento={s.slug}>
@@ -60,11 +61,10 @@ const portada = p.imagen ?? f?.imagen, [em, co] = marcaDe(s.slug), d = DETALLES[
   {web && <section class="sec hielo"><div class="wrap flujo">
     <div data-reveal><h2 data-emo="🛒">Del carrito, directo a WhatsApp.</h2><p class="ent">Cuando el cliente confirma su pedido, la tienda genera sola un resumen con tu marca y lo envía por WhatsApp.</p>
       <ol>{[['🛒', 'El cliente arma el carrito desde el celular o el computador.'], ['🧾', 'Al confirmar se genera el resumen: fotos, cantidades, precios y total.'], ['📲', 'Llega a tu WhatsApp con nombre, ciudad, dirección y teléfono del cliente.'], ['🚚', 'El envío y el valor final se confirman en el chat.'], ['🔗', 'Se puede conectar con el sistema administrativo para seguir cada pedido.']].map(([e, x], i) => <li><Emo e={e} c={RUEDA[i]} s num={i + 1} /><span>{x}</span></li>)}</ol></div>
-    <div class="maqueta" data-secuencia><div class="pedido"><div class="pedido__h"><b>Resumen de pedido</b><small>Datos de ejemplo</small></div>
-      <ul>{pedido.map(([ic, n, c, v], i) => <li style={`--k:${i}`}><Emo n={ic} /><span>{n}<small>{c} × {cop(v)}</small></span><b>{cop(c * v)}</b></li>)}</ul>
-      <p class="pedido__t" style="--k:3"><span>Total</span><span>{cop(total)}</span></p></div>
-      <p class="burbuja" style="--k:5"><WaIcono />Hola, quiero confirmar este pedido.</p></div>
+    <div class="maqueta"><Image src={ubu} alt="Resumen de pedido de UBU Latinoamérica con fotos, cantidades, precios y total; los datos del cliente están cubiertos" widths={[400, 800]} sizes="400px" class="pedido-r" /></div>
   </div></section>}
+
+  {web && <section class="sec" id="proyectos"><div class="wrap"><div class="cab" data-reveal><h2 data-emo="🏪">Negocios que ya tienen la suya.</h2></div><Casos lista={CASOS_WEB} /></div></section>}
 
   {s.slug === 'cursos' && CURSOS.length > 0 && <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2 data-emo="🎓">Cursos disponibles.</h2></div><div class="recs recs--c">{CURSOS.map((c) => <a class="card rec" href={`/cursos/${c.slug}/`} data-luz><h3>{c.nombre}</h3><p>{c.resumen}</p><span class="rec__m">{c.horas} horas{c.precio > 0 && ` · ${cop(c.precio)}`}<ArrowRight size={18} aria-hidden="true" /></span></a>)}</div></div></section>}
 

@@ -1,5 +1,7 @@
 ---
 import Emo from '../components/Emo.astro';
+import Casos from '../components/Casos.astro';
+import { CASOS_WEB } from '../data/casos';
 import { Image } from 'astro:assets';
 import { ArrowRight, Play, Check } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
@@ -117,7 +119,7 @@ const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type'
     <div data-reveal style="--i:1"><h2 data-emo="🛍️">Electronics BGA,<br />Bucaramanga.</h2><p class="ent">Tienda de accesorios y tecnología, con venta al detal y por mayor.</p>
       <p class="cifra"><b><span aria-hidden="true">+</span><span class="sr">Más de </span><span data-cuenta="140">140</span></b> productos con foto real en su tienda web</p>
       <ul class="lista"><li><Emo e="🛍️" c="#EC4899" s />Catálogo con pedido por WhatsApp.</li><li><Emo e="🧾" c="#F59E0B" s />Sistema administrativo con su marca en facturas, informes y PDF.</li><li><Emo e="👥" c="#8B5CF6" s />Usuarios por perfil: gerencia, caja y asesor.</li></ul></div>
-  </div></section>
+  </div><div class="wrap casos-m"><div class="cab" data-reveal><h2 data-emo="🏪">Más negocios con su web.</h2></div><Casos lista={CASOS_WEB} /></div></section>
 
   <section class="sec hielo" id="fundacion"><div class="wrap fund">
     <div class="fund__t"><div data-reveal><h2 data-emo="💙">Somos la Fundación PubliFuturo Colombia.</h2><p class="ent">Creemos en el talento colombiano como motor de transformación social.</p></div>

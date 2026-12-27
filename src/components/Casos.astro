@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import Emo from './Emo.astro';
+import { CASOS_SISTEMA, CASOS_WEB } from '../data/casos';
+interface Props { lista: typeof CASOS_WEB }
+const { lista } = Astro.props, sis = lista === CASOS_SISTEMA;
+---
+<ul class:list={['cs', { 'cs--2': sis }]} role="list" tabindex="0" aria-label="Proyectos de clientes">{lista.map((c, i) => <li class="cs__i" style={`--e:${c.c};--i:${i}`} data-reveal>
+  <div class="cs__v"><Image src={c.img} alt={`${sis ? 'Sistema administrativo' : 'Web'} de ${c.t} en un celular`} widths={[240, 480]} sizes="220px" /></div>
+  <div class="cs__t"><Emo e={c.e} c={c.c} s /><div><h3>{c.t}</h3><p>{c.x}</p></div></div>
+</li>)}</ul>
