@@ -1,0 +1,16 @@
+---
+// El astronauta de la marca, animado: flota, sube el pulgar, brilla el visor y suelta emojis. Decorativo.
+// El pulgar es una capa aparte; las dos imágenes salen de astro.webp con scripts/astronauta.cjs.
+import { Image } from 'astro:assets';
+import cuerpo from '../assets/img/astro-cuerpo.webp';
+import puno from '../assets/img/astro-puno.webp';
+interface Props { emojis?: string[]; class?: string; sizes?: string; prioridad?: boolean }
+const { emojis = [], class: clase, sizes = '(max-width: 760px) 220px, 400px', prioridad = false } = Astro.props;
+const img = { alt: '', widths: [220, 440, 720], sizes, loading: prioridad ? 'eager' : 'lazy', draggable: 'false' } as const;
+---
+<div class:list={['masc', 'flota', clase]} aria-hidden="true">
+  <Image src={cuerpo} {...img} fetchpriority={prioridad ? 'high' : undefined} class="masc__c" />
+  <Image src={puno} {...img} class="masc__p" />
+  <i class="masc__v"></i>
+  {emojis.map((e, i) => <span class={`emo emo--${i + 1}`}>{e}</span>)}
+</div>

@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import Portada from '../components/Portada.astro';
 import Cierre from '../components/Cierre.astro';
-import robot from '../assets/img/robot.webp';
+import Mascota from '../components/Mascota.astro';
 import ensena from '../assets/img/ai-14.webp';
 import { MENSAJE, MISION, PILARES, VISION, wa } from '../data/sitio';
 import { migas } from '../data/esquema';
@@ -15,7 +15,7 @@ const hacemos: [string, string, string][] = [
 ---
 <Base titulo="Fundación PubliFuturo Colombia · Quiénes somos" descripcion="Somos una fundación de Ibagué que impulsa a personas, emprendedores y comunidades con educación, tecnología e innovación. Conoce nuestra misión y visión." datos={[migas(['Nosotros', '/nosotros/'])]}>
   <Portada ruta={[['Nosotros']]} sobre="Fundación PubliFuturo Colombia" titulo="Creemos en el talento colombiano." texto="Es el motor de la transformación social. Por eso unimos tecnología, contenido y educación desde Ibagué.">
-    <Image slot="visual" src={robot} alt="Robot de PubliFuturo saludando" widths={[320, 560]} sizes="(max-width: 999px) 60vw, 400px" loading="eager" fetchpriority="high" class="flota nos__r" />
+    <Mascota slot="visual" emojis={['💙', '🚀', '💡']} sizes="(max-width: 999px) 60vw, 400px" class="nos__r" prioridad />
   </Portada>
   <section class="sec"><div class="wrap">
     <h2 class="sr">Misión y visión</h2>

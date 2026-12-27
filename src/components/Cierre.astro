@@ -1,11 +1,10 @@
 ---
-import { Image } from 'astro:assets';
-import astro from '../assets/img/astro.webp';
+import Mascota from './Mascota.astro';
 import WaIcono from './WaIcono.astro';
 interface Props { titulo: string; texto: string; href: string; boton: string }
 const { titulo, texto, href, boton } = Astro.props;
 ---
 <section class="sec cierre"><div class="wrap"><div class="cierre__in" data-luz>
   <div><h2>{titulo}</h2><p>{texto}</p><a class="btn btn--claro" href={href} target="_blank" rel="noopener"><WaIcono />{boton}</a></div>
-  <Image src={astro} alt="" widths={[320, 520]} sizes="(max-width: 760px) 220px, 400px" class="flota" />
+  <Mascota emojis={['💬', '👍', '✨']} />
 </div></div></section>

@@ -12,7 +12,7 @@ import Revistero from '../components/Revistero.astro';
 import Mundo from '../components/Mundo.astro';
 import Flotantes from '../components/Flotantes.astro';
 import { videoDe } from '../data/videos';
-import robot from '../assets/img/robot.webp';
+import Mascota from '../components/Mascota.astro';
 import desarrollo from '../assets/img/ai-10.webp';
 import produccion from '../assets/img/ai-04.webp';
 import automatiza from '../assets/img/ai-12.webp';
@@ -75,7 +75,7 @@ const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type'
 
   <section class="escena frases" data-escena style="--n:4" aria-label="Lo que hacemos">
     <div class="escena__fija"><div class="wrap frases__g">
-      {frases.map((f, i) => <div class:list={['frase', { 'is-on': i === 0 }]} data-paso><div class="frase__t"><h2><span>{f.v}</span></h2><p>{f.t}</p></div><div class="frase__i">{videoDe(f.k) ? <video class="frase__m" src={videoDe(f.k)} poster={`/video/inicio/${f.k}.webp`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video></video> : <Image src={f.img} alt="" widths={[420, 800]} sizes="(max-width: 760px) 92vw, 620px" />}</div></div>)}
+      {frases.map((f, i) => <div class:list={['frase', { 'is-on': i === 0 }]} data-paso><div class="frase__t"><h2><span>{f.v}</span></h2><p>{f.t}</p></div><div class="frase__i">{videoDe(f.k) ? <video class="frase__m" poster={`/video/inicio/${f.k}.webp`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video><source media="(max-width: 999px)" src={`/video/inicio/${f.k}-m.mp4`} type="video/mp4" /><source src={`/video/inicio/${f.k}.mp4`} type="video/mp4" /></video> : <Image src={f.img} alt="" widths={[420, 800]} sizes="(max-width: 760px) 92vw, 620px" />}</div></div>)}
       <span class="avance" aria-hidden="true"><i></i></span>
     </div></div>
   </section>
@@ -106,11 +106,11 @@ const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type'
           <li><span class="ico ico--n"><Icono n="mensaje" /></span><span><b>Gerencia recibe el WhatsApp</b><small>Y queda en el reporte del día</small></span><Check size={22} aria-hidden="true" class="ok" /></li>
         </ul>
         <a class="btn btn--claro" href={enlace(SERVICIOS[2])} target="_blank" rel="noopener">Cotizar verificación de pagos</a></div>
-      {videoDe('pagos') ? <video class="pagos__i frase__m" src={videoDe('pagos')} poster="/video/inicio/pagos.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video></video> : <Image src={pagos} alt="" widths={[420, 710]} sizes="(max-width: 999px) 90vw, 560px" class="pagos__i" />}
+      {videoDe('pagos') ? <video class="pagos__i frase__m" poster="/video/inicio/pagos.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video><source media="(max-width: 999px)" src="/video/inicio/pagos-m.mp4" type="video/mp4" /><source src="/video/inicio/pagos.mp4" type="video/mp4" /></video> : <Image src={pagos} alt="" widths={[420, 710]} sizes="(max-width: 999px) 90vw, 560px" class="pagos__i" />}
     </div></div>
   </section>
 
-  <section class="sec hielo"><div class="wrap"><div class="cab" data-reveal><h2>Del diagnóstico al resultado.</h2><p>Un proceso claro desde el inicio, sin sorpresas.</p></div><Pasos /></div></section>
+  <section class="sec hielo"><div class="wrap"><div class="cab cab--m"><div data-reveal><h2>Del diagnóstico al resultado.</h2><p>Un proceso claro desde el inicio, sin sorpresas.</p></div><Mascota emojis={['🚀', '✅']} sizes="(max-width: 999px) 120px, 210px" /></div><Pasos /></div></section>
 
   <section class="sec" id="casos"><div class="wrap caso">
     <div class="caso__v" data-reveal><div class="tel tel--fijo"><Image src={bga} alt="Tienda web de Electronics BGA vista en un celular" widths={[300, 600]} sizes="280px" /></div></div>
@@ -123,7 +123,7 @@ const datos = [{ '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type'
     <div class="fund__t"><div data-reveal><h2>Somos la Fundación PubliFuturo Colombia.</h2><p class="ent">Creemos en el talento colombiano como motor de transformación social.</p></div>
       <div class="fund__m"><article class="card" data-reveal><h3>Misión</h3><p>{MISION}</p></article><article class="card" data-reveal style="--i:1"><h3>Visión</h3><p>{VISION}</p></article></div>
       <ul class="pilares">{PILARES.map((p, i) => <li data-reveal style={`--i:${i}`}><span class="ico"><Icono n={p.i} /></span>{p.t}</li>)}</ul></div>
-    <div class="fund__v"><Image src={robot} alt="Robot de PubliFuturo que saluda" widths={[320, 560]} sizes="(max-width: 999px) 240px, 420px" class="flota" /></div>
+    <div class="fund__v"><Mascota emojis={['💙', '🎓', '🌱']} sizes="(max-width: 999px) 200px, 400px" /></div>
   </div></section>
 
   <section class="sec"><div class="wrap faq-g"><div data-reveal><h2>Preguntas frecuentes</h2><p class="ent">¿Tienes otra duda? Escríbenos al <a class="enl" href={wa(MENSAJE.general)} target="_blank" rel="noopener">{SITIO.telefono}</a>.</p></div><Preguntas lista={preguntas} /></div></section>

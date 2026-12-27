@@ -1,9 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import astro from '../assets/img/astro.webp';
+import Mascota from '../components/Mascota.astro';
 ---
 <Base titulo="Página no encontrada · PubliFuturo" descripcion="La dirección no existe o cambió." indexar={false}>
   <section class="sh hero no404"><div class="wrap sh__g"><div><h1><small>Error 404</small>Esta página se perdió en el espacio.</h1><p class="sh__p">La dirección no existe o cambió. Volvamos a un lugar conocido.</p><div class="fila"><a class="btn" href="/">Ir al inicio</a><a class="btn btn--v" href="/servicios/">Ver servicios</a></div></div>
-    <div class="sh__v"><Image src={astro} alt="" widths={[320, 600]} sizes="(max-width: 999px) 60vw, 440px" loading="eager" class="flota" /></div></div></section>
+    <div class="sh__v"><Mascota emojis={['🪐', '⭐', '🛸']} sizes="(max-width: 999px) 60vw, 440px" prioridad /></div></div></section>
 </Base>
