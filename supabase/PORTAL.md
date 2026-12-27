@@ -5,7 +5,7 @@ Aplicado el 2026-12-27: pasos 1 a 5 y 9 (la dirección y la clave publicable van
 1. **Copia de seguridad** del proyecto `ridywcwtoikfjrbrljmh`.
 2. **Authentication → Sign In / Providers:** apagar «Allow new users to sign up». Contraseña mínima de 12 caracteres y protección contra contraseñas filtradas, si el plan la incluye.
 3. **Authentication → Multi-Factor:** activar TOTP.
-4. **Authentication → URL Configuration:** Site URL `https://www.publifuturo.com` y redirección `https://www.publifuturo.com/admin/clave/`.
+4. **Authentication → URL Configuration:** Site URL y redirección, las dos `https://www.publifuturo.com/admin/clave/`.
 5. Aplicar `supabase/migrations/` en orden. No tocan `app_state`.
 6. **Primera persona de Dirección** (SQL Editor, una sola vez, con el correo real):
    ```sql
