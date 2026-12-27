@@ -4,7 +4,7 @@ descripcion: Cuándo puedes retractarte de una compra a distancia, en cuánto ti
 version: 2026-12-27
 borrador: false
 ---
-Esta página aplica a consumidores que contratan con la Fundación PubliFuturo Colombia, según la Ley 1480 de 2011 y la Ley 2439 de 2024.
+Esta página aplica a consumidores que contratan con PubliFuturo, según la Ley 1480 de 2011 y la Ley 2439 de 2024.
 
 ## 1. Derecho de retracto
 
@@ -13,15 +13,16 @@ Si contrataste a distancia, por ejemplo por la web o por WhatsApp, puedes arrepe
 El retracto no aplica en los casos que exceptúa la ley, entre ellos:
 
 - Servicios cuya prestación ya comenzó con tu acuerdo.
-- Bienes hechos según tus especificaciones o claramente personalizados.
+- Bienes de uso personal, perecederos o que no puedan devolverse por su naturaleza.
+- Bienes hechos según tus especificaciones o claramente personalizados, como un diseño, una web o un video hechos para tu marca.
 
 ## 2. Cómo pedirlo
 
-Escribe a [contacto@publifuturo.com](mailto:contacto@publifuturo.com) o al WhatsApp 312 842 2225 con tu nombre, el servicio contratado, la fecha y el medio de pago.
+Escribe a [contacto@publifuturo.com](mailto:contacto@publifuturo.com) o al WhatsApp 317 586 7861 con tu nombre, el servicio contratado, la fecha y el medio de pago.
 
 ## 3. Devolución del dinero
 
-Cuando el retracto procede, devolvemos lo pagado en máximo **15 días calendario** desde que lo ejerciste, siempre que hayas entregado los datos necesarios para el reembolso y devuelto el bien, si lo hubo.
+Cuando el retracto procede, devolvemos lo pagado en máximo **15 días calendario** desde que lo ejerciste, siempre que hayas entregado los datos necesarios para el reembolso y devuelto el bien, si lo hubo. No hacemos descuentos ni retenciones. Si hay que devolver un bien, el transporte corre por cuenta del consumidor.
 
 ## 4. Reversión del pago
 

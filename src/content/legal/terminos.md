@@ -1,6 +1,6 @@
 ---
 titulo: Términos y condiciones
-descripcion: Condiciones de uso del sitio y reglas generales para contratar servicios y cursos con la Fundación PubliFuturo Colombia.
+descripcion: Condiciones de uso del sitio y reglas generales para contratar servicios y cursos con PubliFuturo.
 version: 2026-12-27
 borrador: false
 ---
@@ -8,11 +8,11 @@ Estos términos regulan el uso de este sitio y las condiciones generales de nues
 
 ## 1. Quiénes somos
 
-Fundación PubliFuturo Colombia, con sede en la Cra. 6 #18-49, Ibagué, Tolima. Correo: [contacto@publifuturo.com](mailto:contacto@publifuturo.com).
+PubliFuturo es una marca operada por un comerciante persona natural con matrícula mercantil. Sus datos de identificación y contacto están al inicio de esta página.
 
 ## 2. Precios
 
-Los valores publicados son «desde», en pesos colombianos, y sirven como referencia. El valor final depende del alcance y queda por escrito en la propuesta.
+Los valores publicados son «desde», en pesos colombianos, y sirven como referencia. El valor final depende del alcance y queda por escrito en la propuesta, con el precio total y los impuestos que correspondan.
 
 ## 3. Cómo se contrata
 
@@ -21,9 +21,11 @@ Los valores publicados son «desde», en pesos colombianos, y sirven como refere
 3. El trabajo empieza cuando apruebas la propuesta y pagas el anticipo.
 4. Cada servicio se acompaña de un contrato y un documento de requerimientos con alcance, entregas y modalidad de pago.
 
+Los medios de pago y el tiempo de entrega se informan antes de que contrates. Después de tu pedido o tu pago te enviamos una confirmación con el detalle, a más tardar el día calendario siguiente. Tu silencio nunca se toma como aceptación.
+
 ## 4. Mensualidades
 
-Las mensualidades cubren lo descrito en la propuesta. La fecha de pago, la duración, la renovación y la forma de cancelar se acuerdan en el contrato.
+Las mensualidades cubren lo descrito en la propuesta. La fecha de pago, la duración mínima, la renovación y la forma de cancelar se acuerdan en el contrato.
 
 ## 5. Cambios y revisiones
 
@@ -35,11 +37,11 @@ Entregar a tiempo la información, los textos, las imágenes y los accesos neces
 
 ## 7. Propiedad del trabajo
 
-Tu marca, tus contenidos y tus datos siguen siendo tuyos. La entrega y el uso de los diseños, el código y los materiales producidos se rigen por el contrato de cada servicio. Las plataformas y licencias de terceros conservan sus propias condiciones.
+Tu marca, tus contenidos y tus datos siguen siendo tuyos. La entrega y el uso de los diseños, el código y los materiales producidos se rigen por el contrato de cada servicio. Las plataformas y licencias de terceros conservan sus propias condiciones. Más detalle en [Propiedad intelectual, imagen e IA](/legal/propiedad-intelectual/).
 
 ## 8. Campañas publicitarias y masivas
 
-Las plataformas de anuncios y mensajería tienen reglas propias y pueden aprobar, limitar o rechazar una campaña. No garantizamos un número de ventas. En envíos masivos, el cliente responde por contar con la autorización de las personas de su lista.
+Las plataformas de anuncios y mensajería tienen reglas propias y pueden aprobar, limitar o rechazar una campaña. No garantizamos un número de ventas. En envíos masivos, el cliente responde por contar con la autorización de las personas de su lista. Consulta las [condiciones de mensajes y campañas masivas](/legal/campanas-masivas/).
 
 ## 9. Facturación electrónica
 
@@ -47,11 +49,11 @@ El sistema administrativo genera documentos de control. La facturación electró
 
 ## 10. Demo del sistema
 
-La demo es gratuita, usa datos de ejemplo y guarda lo que haces solo en tu navegador. Sus documentos no tienen validez ante la DIAN. No ingreses información real de tu negocio.
+La demo es gratuita, usa datos de ejemplo y guarda lo que haces solo en tu navegador. Sus documentos no tienen validez ante la DIAN. No ingreses información real de tu negocio. Consulta las [condiciones del sistema](/legal/sistema/).
 
 ## 11. Cursos
 
-El contenido, la modalidad, el valor, las fechas y las condiciones de matrícula, cambio y reembolso de cada curso se informan antes de inscribirte.
+El contenido, la modalidad, el valor, las fechas y las condiciones de matrícula, cambio y reembolso de cada curso se informan antes de inscribirte. Consulta las [condiciones de cursos y certificados](/legal/cursos/).
 
 ## 12. Retracto y garantías
 
@@ -63,7 +65,7 @@ No está permitido usar el sitio para actividades ilegales, afectar su funcionam
 
 ## 14. Peticiones, quejas y reclamos
 
-Escríbenos a [contacto@publifuturo.com](mailto:contacto@publifuturo.com) o al WhatsApp 312 842 2225. También puedes acudir a la [Superintendencia de Industria y Comercio](https://www.sic.gov.co/).
+Escríbenos a [contacto@publifuturo.com](mailto:contacto@publifuturo.com) o al WhatsApp 317 586 7861. También puedes acudir a la [Superintendencia de Industria y Comercio](https://www.sic.gov.co/).
 
 ## 15. Ley aplicable
 

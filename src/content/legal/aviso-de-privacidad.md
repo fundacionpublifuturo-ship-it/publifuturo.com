@@ -1,6 +1,6 @@
 ---
 titulo: Aviso de privacidad
-descripcion: Versión corta de cómo la Fundación PubliFuturo Colombia usa tus datos personales y dónde consultar la política completa.
+descripcion: Versión corta de cómo PubliFuturo usa tus datos personales y dónde consultar la política completa.
 version: 2026-12-27
 borrador: false
 ---
@@ -8,7 +8,7 @@ Este es el resumen. La versión completa está en la [política de tratamiento d
 
 ## Quién usa tus datos
 
-La Fundación PubliFuturo Colombia, con sede en la Cra. 6 #18-49, Ibagué, Tolima. Correo: [contacto@publifuturo.com](mailto:contacto@publifuturo.com). WhatsApp: 312 842 2225.
+PubliFuturo, por medio del titular identificado al inicio de esta página.
 
 ## Para qué los usamos
 

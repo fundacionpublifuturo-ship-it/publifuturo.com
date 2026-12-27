@@ -1,0 +1,13 @@
+---
+// Quién responde por el sitio: sale en todos los textos legales con los datos de sitio.ts.
+import { SITIO, wa, MENSAJE } from '../data/sitio';
+---
+<dl class="resp">
+  <div><dt>Marca</dt><dd>{SITIO.nombre}</dd></div>
+  {SITIO.titular && <div><dt>Titular</dt><dd>{SITIO.titular}</dd></div>}
+  <div><dt>Calidad</dt><dd>Comerciante persona natural, con matrícula mercantil</dd></div>
+  <div><dt>NIT</dt><dd>{SITIO.nit}</dd></div>
+  <div><dt>Dirección</dt><dd>{SITIO.direccion}, {SITIO.ciudad}, Colombia</dd></div>
+  <div><dt>WhatsApp</dt><dd><a href={wa(MENSAJE.general)} target="_blank" rel="noopener">{SITIO.telefono}</a></dd></div>
+  <div><dt>Correo</dt><dd><a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a></dd></div>
+</dl>

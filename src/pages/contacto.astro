@@ -11,7 +11,7 @@ const version = (await getEntry('legal', 'datos-personales'))!.data.version.toIS
 const guarda = import.meta.env.PUBLIC_FORMULARIO === '1' && import.meta.env.PUBLIC_SUPABASE_URL ? { 'data-api': import.meta.env.PUBLIC_SUPABASE_URL, 'data-llave': import.meta.env.PUBLIC_SUPABASE_KEY, 'data-version': version } : null;
 const mapa = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Cra. 6 #18-49, Ibagué, Tolima, Colombia');
 ---
-<Base titulo="Contacto · PubliFuturo en Ibagué, Tolima" descripcion="Escríbenos por WhatsApp al 312 842 2225 y un asesor te responde el mismo día hábil. Estamos en la Cra. 6 #18-49, Ibagué, Tolima." datos={[migas(['Contacto', '/contacto/'])]}>
+<Base titulo="Contacto · PubliFuturo en Ibagué, Tolima" descripcion={`Escríbenos por WhatsApp al ${SITIO.telefono} y un asesor te responde el mismo día hábil. Estamos en la ${SITIO.direccion}, ${SITIO.ciudad}.`} datos={[migas(['Contacto', '/contacto/'])]}>
   <Portada ruta={[['Contacto']]} titulo="Hablemos de tu negocio." texto="Escríbenos por WhatsApp y un asesor te responde el mismo día hábil." />
   <section class="sec hielo"><div class="wrap cont">
     <form class="card form" data-contacto data-wa={SITIO.whatsapp} {...(guarda ?? {})} novalidate>

@@ -1,6 +1,6 @@
 ---
 titulo: Política de tratamiento de datos personales
-descripcion: Cómo la Fundación PubliFuturo Colombia recoge, usa y protege los datos personales, y cómo ejercer tus derechos.
+descripcion: Cómo PubliFuturo recoge, usa y protege los datos personales, y cómo ejercer tus derechos.
 version: 2026-12-27
 borrador: false
 ---
@@ -8,10 +8,7 @@ Esta política explica cómo tratamos los datos personales, según la Ley 1581 d
 
 ## 1. Responsable
 
-- **Nombre:** Fundación PubliFuturo Colombia
-- **Dirección:** Cra. 6 #18-49, Ibagué, Tolima
-- **Correo:** [contacto@publifuturo.com](mailto:contacto@publifuturo.com)
-- **Teléfono y WhatsApp:** 312 842 2225
+El responsable del tratamiento es el titular de PubliFuturo, comerciante persona natural, con los datos que aparecen al inicio de esta página. Atendemos tus solicitudes por ese correo y ese WhatsApp.
 
 ## 2. Qué datos tratamos
 
@@ -46,7 +43,7 @@ Tratamos tus datos con tu autorización previa, expresa e informada, salvo en lo
 
 ## 6. Cómo ejercerlos
 
-Escribe a [contacto@publifuturo.com](mailto:contacto@publifuturo.com) con tu nombre, un medio de contacto y lo que solicitas. Atiende las solicitudes la administración de la Fundación.
+Escribe a [contacto@publifuturo.com](mailto:contacto@publifuturo.com) con tu nombre, un medio de contacto y lo que solicitas. Atiende las solicitudes el área administrativa de PubliFuturo.
 
 - **Consultas:** respondemos en máximo 10 días hábiles. Si no es posible, te avisamos el motivo y respondemos en máximo 5 días hábiles más.
 - **Reclamos:** respondemos en máximo 15 días hábiles, prorrogables hasta por 8 días hábiles más con aviso previo. Si al reclamo le falta información, te la pedimos en los 5 días siguientes.
@@ -54,6 +51,8 @@ Escribe a [contacto@publifuturo.com](mailto:contacto@publifuturo.com) con tu nom
 ## 7. Terceros
 
 Usamos proveedores de tecnología para operar, por ejemplo de alojamiento, bases de datos, correo y mensajería. Algunos pueden estar fuera de Colombia y tratan los datos por encargo nuestro, para las finalidades de esta política. No vendemos datos personales.
+
+**Datos de tus propios clientes.** Si usas nuestro sistema, tu tienda o tus campañas con datos de tus clientes, tú eres el responsable de esos datos y nosotros los tratamos por encargo tuyo: solo para prestarte el servicio, con reserva y siguiendo tus instrucciones.
 
 ## 8. Niños, niñas y adolescentes
 
@@ -65,4 +64,4 @@ Aplicamos medidas técnicas, humanas y administrativas razonables para proteger 
 
 ## 10. Vigencia
 
-Esta política rige desde el 27 de diciembre de 2026. Las bases de datos se conservan mientras la Fundación preste sus servicios o la ley lo exija. Si hacemos cambios importantes, los anunciaremos en esta página.
+Esta política rige desde el 27 de diciembre de 2026. Las bases de datos se conservan mientras PubliFuturo preste sus servicios o la ley lo exija. Si hacemos cambios importantes, los anunciaremos en esta página.

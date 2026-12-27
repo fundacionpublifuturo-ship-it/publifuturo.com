@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Portada from '../../components/Portada.astro';
+import Emo from '../../components/Emo.astro';
+import Responsable from '../../components/Responsable.astro';
+import { LEGALES } from '../../data/legales';
+import { migas } from '../../data/esquema';
+const textos = await getCollection('legal');
+---
+<Base titulo="Textos legales · PubliFuturo" descripcion="Términos, tratamiento de datos, cookies, retracto, PQRS y condiciones de cada servicio de PubliFuturo." datos={[migas(['Textos legales', '/legal/'])]}>
+  <Portada ruta={[['Textos legales']]} titulo="Todo claro y por escrito." texto="Quiénes somos, cómo contratas y qué derechos tienes." compacta />
+  <section class="sec sec--t"><div class="wrap"><Responsable /><ul class="leg" role="list">{LEGALES.map(([id, e, , c]) => { const d = textos.find((x) => x.id === id)!.data; return <li style={`--e:${c}`}><Emo e={e} c={c} /><div><h2><a href={`/legal/${id}/`}>{d.titulo}</a></h2><p>{d.descripcion}</p></div></li>; })}</ul></div></section>
+</Base>

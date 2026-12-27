@@ -27,8 +27,8 @@ const ruta = Astro.url.pathname, aqui = (h: string) => (ruta === h ? 'page' : h 
         </ul>
       </div>
     </div>
-    <nav class="pie__n" aria-label="Enlaces del pie">{[["/nosotros/", "Nosotros"], ["/recursos/", "Recursos"], ["/contacto/", "Contacto"], ...(import.meta.env.PUBLIC_VERIFICAR === '1' ? [["/verificar/", "Verificar certificado"]] : []), ["/legal/datos-personales/", "Tratamiento de datos"], ["/legal/aviso-de-privacidad/", "Aviso de privacidad"], ["/legal/terminos/", "Términos"], ["/legal/retracto-y-pqrs/", "Retracto y PQRS"], ["/legal/cookies/", "Cookies"]].map(([h, t]) => <a href={h}>{t}</a>)}<button type="button" data-consentir><span aria-hidden="true">🍪</span> Preferencias de cookies</button><a href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></nav>
-    <p class="pie__l">© {new Date().getFullYear()} {SITIO.legal}{SITIO.nit && ` · NIT ${SITIO.nit}`}. Todos los derechos reservados.</p>
+    <nav class="pie__n" aria-label="Enlaces del pie">{[["/nosotros/", "Nosotros"], ["/recursos/", "Recursos"], ["/contacto/", "Contacto"], ...(import.meta.env.PUBLIC_VERIFICAR === '1' ? [["/verificar/", "Verificar certificado"]] : []), ["/legal/datos-personales/", "Tratamiento de datos"], ["/legal/aviso-de-privacidad/", "Aviso de privacidad"], ["/legal/terminos/", "Términos"], ["/legal/retracto-y-pqrs/", "Retracto y PQRS"], ["/legal/cookies/", "Cookies"], ["/legal/", "Todos los textos legales"]].map(([h, t]) => <a href={h}>{t}</a>)}<button type="button" data-consentir><span aria-hidden="true">🍪</span> Preferencias de cookies</button><a href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></nav>
+    <p class="pie__l">© {new Date().getFullYear()} {SITIO.nombre}{SITIO.titular && ` · ${SITIO.titular}`} · NIT {SITIO.nit}. Todos los derechos reservados.</p>
   </div>
 </footer>
 <div class="flotante"><Redes /></div>

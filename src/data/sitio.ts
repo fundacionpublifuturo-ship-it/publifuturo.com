@@ -2,11 +2,11 @@ import type { NombreIcono } from './iconos';
 // Datos de contacto y mensajes de WhatsApp: se cambian solo aquí.
 export const SITIO = {
   nombre: 'PubliFuturo',
-  legal: 'Fundación PubliFuturo Colombia',
-  nit: '', // al escribirlo aparece en el pie y en los textos legales
+  titular: '', // nombre completo de la matrícula mercantil: al escribirlo aparece en los textos legales y en el pie
+  nit: '1104942239-3',
   url: 'https://www.publifuturo.com',
-  telefono: '312 842 2225',
-  whatsapp: '573128422225',
+  telefono: '317 586 7861',
+  whatsapp: '573175867861',
   correo: 'contacto@publifuturo.com',
   direccion: 'Cra. 6 #18-49',
   ciudad: 'Ibagué, Tolima',

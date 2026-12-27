@@ -4,7 +4,7 @@ import { SERVICIOS, enlace } from '../data/servicios';
 import { ARTICULOS } from '../data/articulos';
 export const GET = () => new Response(`# ${SITIO.nombre}
 
-> ${SITIO.legal}. Desarrollo web, sistemas administrativos, publicidad, contenido, inteligencia artificial y formación para negocios de Ibagué y toda Colombia.
+> ${SITIO.nombre}, NIT ${SITIO.nit}. Desarrollo web, sistemas administrativos, publicidad, contenido, inteligencia artificial y formación para negocios de Ibagué y toda Colombia.
 
 - Dirección: ${SITIO.direccion}, ${SITIO.ciudad}, Colombia
 - WhatsApp: ${SITIO.telefono}

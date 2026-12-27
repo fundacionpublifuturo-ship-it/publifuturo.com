@@ -14,7 +14,7 @@ const col = acento && MARCA[acento];
 const canonica = new URL(Astro.url.pathname, SITIO.url).href;
 const general = SITIO.url + '/og-portada.jpg', og = propia && existsSync(`public/og/${propia}.jpg`) ? `${SITIO.url}/og/${propia}.jpg` : general;
 const negocio = {
-  '@type': ['ProfessionalService', 'NGO'], '@id': SITIO.url + '/#organizacion', name: SITIO.nombre, legalName: SITIO.legal, url: SITIO.url, image: general, logo: SITIO.url + '/apple-touch-icon.png',
+  '@type': 'ProfessionalService', '@id': SITIO.url + '/#organizacion', name: SITIO.nombre, ...(SITIO.titular && { legalName: SITIO.titular }), taxID: SITIO.nit, url: SITIO.url, image: general, logo: SITIO.url + '/apple-touch-icon.png',
   telephone: '+' + SITIO.whatsapp, email: SITIO.correo, sameAs: REDES.map((r) => r.url),
   address: { '@type': 'PostalAddress', streetAddress: SITIO.direccion, addressLocality: 'Ibagué', addressRegion: 'Tolima', addressCountry: 'CO' },
   openingHoursSpecification: [
