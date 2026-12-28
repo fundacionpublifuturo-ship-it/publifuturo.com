@@ -6,7 +6,7 @@ import { MENSAJE, SITIO, wa } from '../../data/sitio';
 import { migas } from '../../data/esquema';
 export const getStaticPaths = () => (import.meta.env.PUBLIC_VERIFICAR === '1' && import.meta.env.PUBLIC_SUPABASE_URL ? [{ params: { todo: undefined } }] : []);
 ---
-<Base titulo="Verificar un certificado · PubliFuturo" descripcion="Confirma si un certificado de la Fundación PubliFuturo Colombia es auténtico con el código que aparece impreso en él." datos={[migas(['Verificar certificado', '/verificar/'])]}>
+<Base titulo="Verificar un certificado · PubliFuturo" descripcion="Confirma si un certificado de PubliFuturo es auténtico con el código que aparece impreso en él." datos={[migas(['Verificar certificado', '/verificar/'])]}>
   <Portada ruta={[['Verificar certificado']]} titulo="¿Es auténtico este certificado?" texto="Escribe el código que aparece junto al sello. Empieza por PF y tiene 12 letras y números." />
   <section class="sec hielo"><div class="wrap ver">
     <form class="card form" data-ver data-api={import.meta.env.PUBLIC_SUPABASE_URL} data-llave={import.meta.env.PUBLIC_SUPABASE_KEY} novalidate><div class="campo"><label for="v-codigo">Código del certificado</label><input id="v-codigo" name="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required /></div><button class="btn" type="submit">Verificar</button></form>
@@ -27,7 +27,7 @@ export const getStaticPaths = () => (import.meta.env.PUBLIC_VERIFICAR === '1' &&
       try {
         const x = await fetch(f.dataset.api + '/rest/v1/rpc/verificar_certificado', { method: 'POST', headers: { 'content-type': 'application/json', apikey: f.dataset.llave! }, body: JSON.stringify({ p_codigo: codigo }) }); if (!x.ok) throw 0;
         const d = await x.json(); if (!d) pon('res--no', 'No encontramos ese código.', [], 'Revisa que esté completo. Si el problema sigue, escríbenos.');
-        else if (d.anulado) pon('res--no', 'Este certificado fue anulado.', [['Código', d.codigo]], 'La Fundación lo dejó sin validez.');
+        else if (d.anulado) pon('res--no', 'Este certificado fue anulado.', [['Código', d.codigo]], 'PubliFuturo lo dejó sin validez.');
         else pon('res--si', 'Certificado auténtico.', [['A nombre de', d.nombre], ['Documento', d.documento], ['Curso', d.curso], ['Horas cursadas', `${d.horas} de ${d.horas_programa}`], ['Expedido', new Date(d.fecha + 'T12:00:00').toLocaleDateString('es-CO', { dateStyle: 'long' })], ['Código', d.codigo]]);
       } catch { pon('res--no', 'No pudimos verificar ahora.', [], 'Inténtalo de nuevo en un momento.'); } finally { b.disabled = false; }
     }

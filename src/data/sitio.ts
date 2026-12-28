@@ -29,7 +29,7 @@ export const MENSAJE = {
 export const cop = (n: number) => '$' + n.toLocaleString('es-CO');
 
 export const MISION = 'Impulsar el desarrollo de personas, emprendedores y comunidades a través de la educación, la tecnología y la innovación, para generar oportunidades reales y un futuro con más equidad en Colombia.';
-export const VISION = 'Ser una fundación referente en Colombia por su impacto en la educación, la innovación y el emprendimiento, reconocida por generar oportunidades que mejoren la calidad de vida de las personas y contribuyan al desarrollo sostenible de nuestras comunidades.';
+export const VISION = 'Ser un referente en Colombia por su impacto en la educación, la innovación y el emprendimiento, reconocido por generar oportunidades que mejoren la calidad de vida de las personas y contribuyan al desarrollo sostenible de nuestras comunidades.';
 export const PILARES: { i: NombreIcono; t: string }[] = [
   { i: 'libro', t: 'Comunidades más preparadas' }, { i: 'crece', t: 'Emprendedores más fuertes' },
   { i: 'alianza', t: 'Jóvenes con más oportunidades' }, { i: 'brote', t: 'Un futuro más sustentable' },
